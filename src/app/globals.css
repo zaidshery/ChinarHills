@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chinar-blue: #0E3F86;
+  --color-chinar-red: #E64545;
+  --color-soft-cream: #F7F2EA;
+  --color-charcoal: #2D2E33;
+  --color-mist-grey: #D9D5CE;
+  --color-accent-gold: #C8A25A;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+}
+
+:root {
+  --background: #F7F2EA;
+  --foreground: #2D2E33;
+  --card: #FFFFFF;
+  --card-foreground: #2D2E33;
+  --popover: #FFFFFF;
+  --popover-foreground: #2D2E33;
+  --primary: #0E3F86;
+  --primary-foreground: #FFFFFF;
+  --secondary: #F7F2EA;
+  --secondary-foreground: #0E3F86;
+  --muted: #D9D5CE;
+  --muted-foreground: #5F6065;
+  --accent: #C8A25A;
+  --accent-foreground: #2D2E33;
+  --destructive: #E64545;
+  --border: #D9D5CE;
+  --input: #D9D5CE;
+  --ring: #0E3F86;
+  --radius: 0.5rem;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(200, 162, 90, 0.14), transparent 36%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--primary);
+  font-family: var(--font-heading), serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+::selection {
+  background: rgba(230, 69, 69, 0.18);
+  color: var(--foreground);
+}
