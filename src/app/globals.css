@@ -23,12 +23,13 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-chinar-blue: #0E3F86;
+  --color-primary-navy: #021332;
   --color-chinar-red: #E64545;
-  --color-soft-cream: #F7F2EA;
+  --color-brand-white: #FFFFFF;
   --color-charcoal: #2D2E33;
   --color-mist-grey: #D9D5CE;
   --color-accent-gold: #C8A25A;
+  --color-footer-navy: #021332;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -36,24 +37,25 @@
 }
 
 :root {
-  --background: #F7F2EA;
+  --background: #FFFFFF;
   --foreground: #2D2E33;
   --card: #FFFFFF;
   --card-foreground: #2D2E33;
   --popover: #FFFFFF;
   --popover-foreground: #2D2E33;
-  --primary: #0E3F86;
+  --primary: #021332;
   --primary-foreground: #FFFFFF;
-  --secondary: #F7F2EA;
-  --secondary-foreground: #0E3F86;
+  --secondary: #FFFFFF;
+  --secondary-foreground: #021332;
   --muted: #D9D5CE;
   --muted-foreground: #2D2E33;
   --accent: #C8A25A;
   --accent-foreground: #2D2E33;
+  --footer-navy: #021332;
   --destructive: #E64545;
   --border: #D9D5CE;
   --input: #D9D5CE;
-  --ring: #0E3F86;
+  --ring: #021332;
   --radius: 0.5rem;
 }
 
@@ -68,9 +70,7 @@ html {
 body {
   overflow-x: hidden;
   min-height: 100vh;
-  background:
-    linear-gradient(135deg, rgba(200, 162, 90, 0.14), transparent 36%),
-    var(--background);
+  background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body), sans-serif;
 }

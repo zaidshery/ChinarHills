@@ -7,10 +7,10 @@ import { heroHighlights, siteContent } from "@/data/site-content";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden bg-soft-cream">
+    <section className="relative overflow-hidden bg-white">
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(circle_at_16%_20%,rgba(200,162,90,0.18),transparent_28%),linear-gradient(135deg,rgba(14,63,134,0.08),transparent_40%)]"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_16%_20%,rgba(200,162,90,0.18),transparent_28%),linear-gradient(135deg,rgba(2,19,50,0.08),transparent_40%)]"
       />
       <div className="site-container relative grid min-h-[calc(100vh-6rem)] gap-12 py-14 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:py-20">
         <div className="max-w-3xl">
@@ -53,8 +53,8 @@ export function Hero() {
                 <Compass className="size-6 text-accent" aria-hidden="true" />
               </div>
             </div>
-            <div className="aspect-[4/3] bg-soft-cream p-5 sm:p-7">
-              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-md border border-accent/60 bg-[linear-gradient(135deg,rgba(14,63,134,0.12),rgba(247,242,234,0.72)),repeating-linear-gradient(90deg,rgba(200,162,90,0.24)_0,rgba(200,162,90,0.24)_1px,transparent_1px,transparent_44px),repeating-linear-gradient(0deg,rgba(217,213,206,0.55)_0,rgba(217,213,206,0.55)_1px,transparent_1px,transparent_44px)] p-5 sm:p-6">
+            <div className="aspect-[4/3] bg-white p-5 sm:p-7">
+              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-md border border-accent/60 bg-[linear-gradient(135deg,rgba(2,19,50,0.12),rgba(255,255,255,0.72)),repeating-linear-gradient(90deg,rgba(200,162,90,0.24)_0,rgba(200,162,90,0.24)_1px,transparent_1px,transparent_44px),repeating-linear-gradient(0deg,rgba(217,213,206,0.55)_0,rgba(217,213,206,0.55)_1px,transparent_1px,transparent_44px)] p-5 sm:p-6">
                 <div
                   aria-hidden="true"
                   className="absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full border border-accent/50"
@@ -72,7 +72,7 @@ export function Hero() {
                     href={null}
                     variant="body"
                     sizes="210px"
-                    imageClassName="opacity-95"
+                    imageClassName="w-[142px] sm:w-[178px] opacity-95"
                   />
                 </div>
                 <div className="relative">

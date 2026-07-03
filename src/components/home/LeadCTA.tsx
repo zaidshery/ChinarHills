@@ -4,7 +4,7 @@ import { CTAButton } from "@/components/brand/CTAButton";
 
 export function LeadCTA() {
   return (
-    <section className="section-y bg-soft-cream">
+    <section className="section-y bg-white">
       <div className="site-container">
         <div className="relative overflow-hidden rounded-lg border border-accent bg-primary p-6 text-primary-foreground shadow-2xl md:p-10">
           <div
@@ -17,10 +17,10 @@ export function LeadCTA() {
               <p className="mb-3 text-sm font-semibold uppercase text-accent">
                 Enquiry
               </p>
-              <h2 className="text-4xl leading-tight text-soft-cream md:text-5xl">
+              <h2 className="text-4xl leading-tight text-white md:text-5xl">
                 Plan a Refined Site Visit
               </h2>
-              <p className="mt-5 text-base leading-8 text-soft-cream">
+              <p className="mt-5 text-base leading-8 text-white">
                 Speak with the project team once final contact details are
                 confirmed, then experience Chinar Hills in person.
               </p>

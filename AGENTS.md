@@ -29,7 +29,7 @@ Premium Living. Timeless Values. Rooted in Nature.
 Important:
 - Always use 105.5 Acres as the final project size.
 - Do not use 103 Acres anywhere.
-- Do not mix old green-heavy branding with the new official navy/red/cream/gold brand kit.
+- Do not mix old green-heavy branding with the new official navy/red/white/gold brand kit.
 - The brand must feel premium, not loud or cheap.
 
 ## 3. Official Brand Colors
@@ -38,9 +38,9 @@ Use these official brand colors from the Chinar Hills brand kit.
 
 ### Primary Colors
 
-Chinar Blue: #0E3F86  
+Primary Navy: #021332
 Chinar Red: #E64545  
-Soft Cream: #F7F2EA  
+White: #FFFFFF
 Charcoal: #2D2E33
 
 ### Supporting Colors
@@ -50,11 +50,12 @@ Accent Gold: #C8A25A
 
 ### Usage Rules
 
-Chinar Blue:
+Primary Navy:
 - Main brand color
 - Header text
 - Buttons
 - Footer background
+- Major brand surfaces
 - Navigation
 - Admin UI primary color
 
@@ -65,10 +66,11 @@ Chinar Red:
 - Important labels
 - Small attention accents only
 
-Soft Cream:
+White:
 - Main website background
-- Premium section background
-- Brand kit-inspired canvas feel
+- Card surface
+- Logo canvas
+- Clean spacing color
 
 Charcoal:
 - Body text
@@ -78,7 +80,7 @@ Charcoal:
 
 Mist Grey:
 - Borders
-- Subtle backgrounds
+- Subtle background sections
 - Dividers
 - Form borders
 - Secondary UI surfaces
@@ -111,7 +113,7 @@ Suggested CSS:
 - font-family: "Cormorant Garamond", serif
 - font-weight: 500 or 600
 - letter-spacing: 0.04em for large headings
-- color: #0E3F86
+- color: #021332
 
 ### Body Text
 
@@ -151,11 +153,11 @@ Suggested CSS:
 ## 5. Logo Usage System
 
 The Chinar Hills logo uses:
-- Blue Chinar leaf
+- Primary Navy Chinar leaf
 - Red Chinar leaf
 - Roofline/home motif
 - Premium serif-style wordmark
-- Blue "CHINAR"
+- Primary Navy "CHINAR"
 - Red "HILLS"
 
 ### Official Logo Variants Needed
@@ -202,10 +204,10 @@ Do not place text, buttons, borders, or other elements too close to the logo.
 ### Background Control
 
 Allowed:
-- Full color logo on Soft Cream #F7F2EA
-- White logo on Chinar Blue #0E3F86
+- Full color logo on White #FFFFFF
+- White logo on Primary Navy #021332
 - Navy logo on Mist Grey #D9D5CE
-- Icon-only version on cream, white, or navy
+- Icon-only version on white, Mist Grey, or navy
 
 Not allowed:
 - Do not stretch the logo.
@@ -231,7 +233,7 @@ Use these brand kit elements consistently:
 
 4. Leaf-vein Pattern
    - Very subtle background texture
-   - Use with low opacity on cream background
+   - Use with low opacity on white or subtle Mist Grey background
 
 5. Gold Icon Line Style
    - Use for amenities and trust icons
@@ -412,10 +414,10 @@ The homepage must include:
   - WhatsApp Brochure
 
 Header style:
-- Soft Cream background
+- White background
 - Thin Mist Grey or Gold border
-- Chinar Blue navigation
-- Red or Blue active state
+- Primary Navy navigation
+- Red active state
 - Premium spacing
 - Sticky header optional
 
@@ -445,7 +447,7 @@ CTA buttons:
 
 Design:
 - Use premium real estate background
-- Use cream/navy/gold overlay
+- Use white/navy/gold overlay
 - No text inside image
 - Use real HTML text for SEO
 - Mobile-first layout
@@ -792,7 +794,7 @@ public/
 ## 15. UI Design Rules
 
 Overall UI direction:
-- Cream background
+- White background
 - Navy typography
 - Red accent for brand emphasis
 - Gold for premium dividers and icons
@@ -803,13 +805,13 @@ Overall UI direction:
 - Modern sans-serif body
 
 Buttons:
-- Primary button: Chinar Blue background, white text
-- Secondary button: Soft Cream background, Chinar Blue text, gold border
+- Primary button: Primary Navy background, white text
+- Secondary button: White background, Primary Navy text, gold border
 - WhatsApp button: can use green only for WhatsApp CTA, but do not make it part of core brand palette
 - Important CTA accent can use Chinar Red
 
 Cards:
-- Cream or white background
+- White background
 - Subtle border using Mist Grey
 - Gold hover line
 - Soft shadow only
@@ -817,7 +819,7 @@ Cards:
 
 Admin Dashboard:
 - Clean, functional, premium
-- Use Chinar Blue as primary admin color
+- Use Primary Navy as primary admin color
 - Use Red only for warnings/destructive actions
 - Use Gold minimally
 - Data tables must be readable and fast

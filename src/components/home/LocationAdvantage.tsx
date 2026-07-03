@@ -5,7 +5,7 @@ import { locationAdvantages, siteContent } from "@/data/site-content";
 
 export function LocationAdvantage() {
   return (
-    <section className="section-y bg-soft-cream">
+    <section className="section-y bg-muted/20">
       <div className="site-container">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch">
           <div>
@@ -36,7 +36,7 @@ export function LocationAdvantage() {
           </div>
 
           <div className="overflow-hidden rounded-lg border border-accent bg-card shadow-xl">
-            <div className="relative grid aspect-[16/10] min-h-80 place-items-center overflow-hidden bg-[linear-gradient(135deg,rgba(14,63,134,0.12),rgba(247,242,234,0.75)),repeating-linear-gradient(45deg,rgba(200,162,90,0.22)_0,rgba(200,162,90,0.22)_1px,transparent_1px,transparent_34px)] p-6 text-center">
+            <div className="relative grid aspect-[16/10] min-h-80 place-items-center overflow-hidden bg-[linear-gradient(135deg,rgba(2,19,50,0.12),rgba(255,255,255,0.75)),repeating-linear-gradient(45deg,rgba(200,162,90,0.22)_0,rgba(200,162,90,0.22)_1px,transparent_1px,transparent_34px)] p-6 text-center">
               <div
                 aria-hidden="true"
                 className="absolute left-10 top-10 h-32 w-52 rounded-[100%] border border-primary/30"

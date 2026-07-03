@@ -24,7 +24,7 @@ export function AmenityCard({
     >
       <CardHeader className="space-y-5 p-6">
         {icon ? (
-          <div className="flex size-12 items-center justify-center rounded-md border border-accent text-accent transition-colors group-hover:bg-soft-cream">
+          <div className="flex size-12 items-center justify-center rounded-md border border-accent text-accent transition-colors group-hover:bg-muted/30">
             {icon}
           </div>
         ) : null}

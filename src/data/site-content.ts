@@ -1,7 +1,7 @@
 export const brandColors = {
-  chinarBlue: "#0E3F86",
+  primaryNavy: "#021332",
   chinarRed: "#E64545",
-  softCream: "#F7F2EA",
+  white: "#FFFFFF",
   charcoal: "#2D2E33",
   mistGrey: "#D9D5CE",
   accentGold: "#C8A25A",

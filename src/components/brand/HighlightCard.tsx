@@ -30,7 +30,7 @@ export function HighlightCard({
         <div className="flex items-center justify-between gap-4">
           <Badge variant="outline">{label}</Badge>
           {icon ? (
-            <div className="grid size-12 place-items-center rounded-md border border-accent text-accent transition-colors group-hover:bg-soft-cream">
+            <div className="grid size-12 place-items-center rounded-md border border-accent text-accent transition-colors group-hover:bg-muted/30">
               {icon}
             </div>
           ) : null}

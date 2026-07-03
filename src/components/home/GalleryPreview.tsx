@@ -40,8 +40,8 @@ export function GalleryPreview() {
                 <div
                   className={
                     isFeature
-                      ? "grid aspect-[4/3] place-items-center border-b border-mist-grey bg-[linear-gradient(135deg,rgba(14,63,134,0.12),rgba(247,242,234,0.80)),repeating-linear-gradient(45deg,rgba(200,162,90,0.20)_0,rgba(200,162,90,0.20)_1px,transparent_1px,transparent_32px)] lg:aspect-auto lg:h-full lg:min-h-96"
-                      : "grid aspect-[4/3] place-items-center border-b border-mist-grey bg-soft-cream"
+                    ? "grid aspect-[4/3] place-items-center border-b border-mist-grey bg-[linear-gradient(135deg,rgba(2,19,50,0.12),rgba(255,255,255,0.80)),repeating-linear-gradient(45deg,rgba(200,162,90,0.20)_0,rgba(200,162,90,0.20)_1px,transparent_1px,transparent_32px)] lg:aspect-auto lg:h-full lg:min-h-96"
+                      : "grid aspect-[4/3] place-items-center border-b border-mist-grey bg-muted/20"
                   }
                 >
                   <div className="grid size-16 place-items-center rounded-lg border border-accent bg-card text-accent shadow-sm">

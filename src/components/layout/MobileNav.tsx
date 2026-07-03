@@ -20,17 +20,20 @@ export function MobileNav() {
     <Sheet>
       <SheetTrigger asChild>
         <Button
-          variant="outline"
+          variant="ghost"
           size="icon"
-          className="lg:hidden"
+          className="size-10 rounded-full border border-accent/35 bg-white/80 text-primary hover:bg-card hover:text-chinar-red lg:hidden"
           aria-label="Open navigation menu"
         >
-          <Menu className="size-5" aria-hidden="true" />
+          <Menu className="size-4.5" aria-hidden="true" />
         </Button>
       </SheetTrigger>
-      <SheetContent side="right" className="bg-soft-cream">
+      <SheetContent side="right" className="bg-white">
         <SheetHeader>
-          <Logo variant="horizontal" sizes="210px" />
+          <Logo
+            variant="horizontal"
+            sizes="210px"
+          />
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SheetDescription className="sr-only">
             {siteContent.name} primary navigation menu

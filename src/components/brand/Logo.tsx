@@ -30,25 +30,25 @@ const logoAssets: Record<
     src: "/images/brand/logo/chinar-hills-horizontal.png",
     width: 2048,
     height: 682,
-    imageClassName: "w-[188px] sm:w-[214px] lg:w-[232px]",
+    imageClassName: "w-[160px] sm:w-[190px] lg:w-[238px] xl:w-[252px]",
   },
   body: {
     src: "/images/brand/logo/chinar-hills-body.png",
     width: 2048,
     height: 682,
-    imageClassName: "w-[170px] sm:w-[210px]",
+    imageClassName: "w-[150px] sm:w-[190px]",
   },
   footer: {
     src: "/images/brand/logo/chinar-hills-footer.png",
     width: 2048,
     height: 682,
-    imageClassName: "w-[210px] sm:w-[250px]",
+    imageClassName: "w-[200px] sm:w-[238px]",
   },
   icon: {
     src: "/images/brand/logo/chinar-hills-icon.png",
     width: 1254,
     height: 1254,
-    imageClassName: "w-12",
+    imageClassName: "w-10 sm:w-11",
   },
   loading: {
     src: "/images/brand/logo/chinar-hills-loading.png",
@@ -59,31 +59,19 @@ const logoAssets: Record<
 };
 
 function LogoFallback({ variant }: { variant: LogoVariant }) {
-  const iconOnly = variant === "icon";
   const onDark = variant === "footer";
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-3 text-primary",
-        onDark && "text-soft-cream",
+        "inline-flex items-center gap-3 font-heading font-semibold text-primary",
+        onDark && "text-white",
       )}
     >
-      <span className="relative grid size-12 place-items-center rounded-md border border-accent bg-soft-cream text-sm font-bold text-primary shadow-sm">
-        <span className="absolute -top-1 left-3 size-3 rotate-45 rounded-sm bg-primary" />
-        <span className="absolute -top-1 right-3 size-3 rotate-45 rounded-sm bg-chinar-red" />
-        CH
+      <span className="text-2xl leading-none">Chinar</span>
+      <span className={cn("text-2xl leading-none text-chinar-red", onDark && "text-accent")}>
+        Hills
       </span>
-      {!iconOnly ? (
-        <span className="leading-none">
-          <span className="block font-heading text-3xl font-semibold leading-none">
-            Chinar
-          </span>
-          <span className="block font-heading text-2xl font-semibold leading-none text-chinar-red">
-            Hills
-          </span>
-        </span>
-      ) : null}
     </span>
   );
 }
@@ -120,7 +108,7 @@ export function Logo({
 
   const wrapperClassName = cn(
     "inline-flex shrink-0 items-center",
-    variant === "icon" && "size-12 justify-center",
+    variant === "icon" && "size-11 justify-center",
     className,
   );
 

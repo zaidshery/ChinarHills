@@ -15,10 +15,10 @@ export function FinalCTA() {
       <div className="site-container">
         <div className="relative mx-auto max-w-3xl text-center">
           <BrandDivider className="justify-center" />
-          <h2 className="mt-8 text-4xl leading-tight text-soft-cream md:text-6xl">
+          <h2 className="mt-8 text-4xl leading-tight text-white md:text-6xl">
             Experience Chinar Hills in person.
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-soft-cream">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-white">
             Visit planning is ready for the next phase once final contact
             details are confirmed.
           </p>

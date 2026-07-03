@@ -14,7 +14,7 @@ const amenityIcons = [Trees, Route, Lightbulb, ShieldCheck, Users, CircleCheck];
 
 export function AmenitiesPreview() {
   return (
-    <section className="section-y bg-soft-cream">
+    <section className="section-y bg-white">
       <div className="site-container">
         <SectionHeading
           eyebrow="Amenities Preview"

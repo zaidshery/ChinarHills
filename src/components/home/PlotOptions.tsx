@@ -4,7 +4,7 @@ import { plotOptions } from "@/data/site-content";
 
 export function PlotOptions() {
   return (
-    <section className="section-y bg-soft-cream">
+    <section className="section-y bg-muted/20">
       <div className="site-container">
         <SectionHeading
           eyebrow="Plot Options"

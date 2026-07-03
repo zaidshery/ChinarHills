@@ -3,7 +3,7 @@ import { faqPreview } from "@/data/site-content";
 
 export function FAQPreview() {
   return (
-    <section className="section-y bg-soft-cream">
+    <section className="section-y bg-muted/20">
       <div className="site-container">
         <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
