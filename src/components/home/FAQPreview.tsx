@@ -1,0 +1,35 @@
+import { BrandDivider } from "@/components/brand/BrandDivider";
+import { faqPreview } from "@/data/site-content";
+
+export function FAQPreview() {
+  return (
+    <section className="section-y bg-soft-cream">
+      <div className="site-container">
+        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <p className="mb-3 text-sm font-semibold uppercase text-chinar-red">
+              FAQ
+            </p>
+            <h2 className="text-4xl leading-tight md:text-5xl">
+              Useful Answers Before Your Visit
+            </h2>
+            <BrandDivider className="mt-6" />
+          </div>
+          <div className="grid gap-4">
+            {faqPreview.map((faq) => (
+              <article
+                key={faq.question}
+                className="rounded-lg border border-mist-grey bg-card p-5 shadow-sm"
+              >
+                <h3 className="text-xl leading-snug">{faq.question}</h3>
+                <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                  {faq.answer}
+                </p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

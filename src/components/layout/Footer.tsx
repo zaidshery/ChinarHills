@@ -1,0 +1,66 @@
+import Link from "next/link";
+import { BrandDivider } from "@/components/brand/BrandDivider";
+import { CTAButton } from "@/components/brand/CTAButton";
+import { Logo } from "@/components/brand/Logo";
+import { Separator } from "@/components/ui/separator";
+import { quickLinks, siteContent } from "@/data/site-content";
+
+export function Footer() {
+  return (
+    <footer className="border-t border-accent/50 bg-primary text-primary-foreground">
+      <div className="site-container py-12">
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
+          <div>
+            <Logo variant="footer" className="text-primary-foreground" />
+            <p className="mt-6 max-w-md text-sm leading-7 text-soft-cream">
+              {siteContent.location}
+            </p>
+            <p className="mt-4 text-sm font-semibold text-soft-cream">
+              {siteContent.contactLabel}
+            </p>
+          </div>
+
+          <nav aria-label="Footer quick links">
+            <h2 className="font-body text-sm font-semibold uppercase text-soft-cream">
+              Quick Links
+            </h2>
+            <ul className="mt-5 grid gap-3 text-sm">
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-soft-cream transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div>
+            <h2 className="font-body text-sm font-semibold uppercase text-soft-cream">
+              Brochure
+            </h2>
+            <p className="mt-5 text-sm leading-7 text-soft-cream">
+              Request the brochure and site visit details after contact
+              information is confirmed.
+            </p>
+            <CTAButton href="/contact" variant="outline" className="mt-5">
+              WhatsApp Brochure
+            </CTAButton>
+          </div>
+        </div>
+
+        <BrandDivider className="my-8 text-accent" />
+        <p className="font-heading text-3xl text-soft-cream">
+          {siteContent.brandLine}
+        </p>
+        <Separator className="my-6 bg-soft-cream/25" />
+        <p className="text-xs leading-6 text-soft-cream">
+          {siteContent.legalDisclaimer}
+        </p>
+      </div>
+    </footer>
+  );
+}
