@@ -3,9 +3,17 @@ import { CTAButton } from "@/components/brand/CTAButton";
 
 export function FinalCTA() {
   return (
-    <section className="section-y bg-primary text-primary-foreground">
+    <section className="relative overflow-hidden bg-primary py-16 text-primary-foreground md:py-24">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-accent"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(200,162,90,0.22),transparent_34%)]"
+      />
       <div className="site-container">
-        <div className="mx-auto max-w-3xl text-center">
+        <div className="relative mx-auto max-w-3xl text-center">
           <BrandDivider className="justify-center" />
           <h2 className="mt-8 text-4xl leading-tight text-soft-cream md:text-6xl">
             Experience Chinar Hills in person.

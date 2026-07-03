@@ -30,7 +30,7 @@ export function MobileNav() {
       </SheetTrigger>
       <SheetContent side="right" className="bg-soft-cream">
         <SheetHeader>
-          <Logo variant="header" />
+          <Logo variant="horizontal" sizes="210px" />
           <SheetTitle className="sr-only">Navigation</SheetTitle>
           <SheetDescription className="sr-only">
             {siteContent.name} primary navigation menu
@@ -42,7 +42,7 @@ export function MobileNav() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="block rounded-md px-3 py-3 text-sm font-semibold text-primary transition-colors hover:bg-muted hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="block rounded-md border border-transparent px-3 py-3 text-sm font-semibold text-primary transition-colors hover:border-accent hover:bg-card hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {link.label}
                 </Link>

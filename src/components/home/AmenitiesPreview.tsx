@@ -21,7 +21,7 @@ export function AmenitiesPreview() {
           title="Premium Township Comforts"
           description="These amenities are shown as preview content and remain pending final client confirmation."
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {amenitiesPreview.map((amenity, index) => {
             const Icon = amenityIcons[index];
 
@@ -35,6 +35,10 @@ export function AmenitiesPreview() {
             );
           })}
         </div>
+        <p className="mt-6 max-w-3xl text-sm leading-7 text-muted-foreground">
+          Amenities shown above are subject to final client confirmation and
+          will be updated once approved specifications are available.
+        </p>
       </div>
     </section>
   );

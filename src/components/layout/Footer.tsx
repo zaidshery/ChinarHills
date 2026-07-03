@@ -8,11 +8,11 @@ import { quickLinks, siteContent } from "@/data/site-content";
 export function Footer() {
   return (
     <footer className="border-t border-accent/50 bg-primary text-primary-foreground">
-      <div className="site-container py-12">
-        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
+      <div className="site-container py-12 md:py-16">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr_0.85fr] lg:gap-14">
           <div>
-            <Logo variant="footer" className="text-primary-foreground" />
-            <p className="mt-6 max-w-md text-sm leading-7 text-soft-cream">
+            <Logo variant="footer" className="max-w-fit" sizes="250px" />
+            <p className="mt-7 max-w-md text-sm leading-7 text-soft-cream">
               {siteContent.location}
             </p>
             <p className="mt-4 text-sm font-semibold text-soft-cream">
@@ -24,7 +24,7 @@ export function Footer() {
             <h2 className="font-body text-sm font-semibold uppercase text-soft-cream">
               Quick Links
             </h2>
-            <ul className="mt-5 grid gap-3 text-sm">
+            <ul className="mt-5 grid gap-3 text-sm sm:grid-cols-2 lg:grid-cols-1">
               {quickLinks.map((link) => (
                 <li key={link.href}>
                   <Link
@@ -42,7 +42,7 @@ export function Footer() {
             <h2 className="font-body text-sm font-semibold uppercase text-soft-cream">
               Brochure
             </h2>
-            <p className="mt-5 text-sm leading-7 text-soft-cream">
+            <p className="mt-5 max-w-sm text-sm leading-7 text-soft-cream">
               Request the brochure and site visit details after contact
               information is confirmed.
             </p>

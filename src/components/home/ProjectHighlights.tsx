@@ -1,4 +1,11 @@
-import { Building2, CircleCheck, MapPin, Route, Trees, Users } from "lucide-react";
+import {
+  Building2,
+  CircleCheck,
+  MapPin,
+  Route,
+  Trees,
+  Users,
+} from "lucide-react";
 import { HighlightCard } from "@/components/brand/HighlightCard";
 import { SectionHeading } from "@/components/brand/SectionHeading";
 import { projectHighlights } from "@/data/site-content";
@@ -14,7 +21,7 @@ export function ProjectHighlights() {
           title="A Premium Address, Planned With Care"
           description="A concise overview of the Chinar Hills positioning, with verified claims kept separate from pending client data."
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {projectHighlights.map((highlight, index) => {
             const Icon = highlightIcons[index];
 
@@ -25,6 +32,7 @@ export function ProjectHighlights() {
                 title={highlight.title}
                 description={highlight.description}
                 icon={<Icon className="size-6" aria-hidden="true" />}
+                className={index === 0 ? "lg:row-span-2 lg:flex lg:flex-col lg:justify-between" : undefined}
               />
             );
           })}

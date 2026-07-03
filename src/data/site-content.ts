@@ -60,7 +60,7 @@ export const projectHighlights = [
     label: "Scale",
     title: "105.5 Acres Township",
     description:
-      "A large planned residential township footprint for premium living on Indore Bypass.",
+      "The primary scale anchor for Chinar Hills, designed to feel open, composed, and township-led.",
   },
   {
     label: "Plots",
@@ -158,21 +158,21 @@ export const amenitiesPreview = [
 export const galleryPreview = [
   {
     category: "Site Photos",
-    description: "Future DigitalOcean Spaces images for verified site photos.",
+    description: "Verified site imagery will be placed here after client approval.",
   },
   {
     category: "Construction Progress",
     description:
-      "Future DigitalOcean Spaces images for construction update galleries.",
+      "A prepared space for future progress visuals and verified updates.",
   },
   {
     category: "Amenities",
-    description: "Future DigitalOcean Spaces images for confirmed amenities.",
+    description: "Amenity visuals will appear here after the final list is confirmed.",
   },
   {
     category: "Location",
     description:
-      "Future DigitalOcean Spaces images for the location and approach visuals.",
+      "Location and approach visuals will be added after verified assets are available.",
   },
 ] as const;
 

@@ -11,7 +11,7 @@ export function PlotOptions() {
           title="Residential Plot Sizes"
           description="Only 1350 sq.ft is confirmed client-provided data. Other sizes are shown as placeholders pending confirmation, with no pricing displayed."
         />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-12 grid gap-5 lg:grid-cols-[1.1fr_0.9fr_0.9fr_0.9fr]">
           {plotOptions.map((plot) => (
             <PlotCard
               key={plot.size}

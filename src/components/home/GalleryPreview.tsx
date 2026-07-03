@@ -1,5 +1,4 @@
 import { Camera, Construction, Images, Map } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { galleryPreview } from "@/data/site-content";
 
 const galleryIcons = [Camera, Construction, Images, Map];
@@ -8,7 +7,7 @@ export function GalleryPreview() {
   return (
     <section className="section-y bg-background">
       <div className="site-container">
-        <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div className="max-w-3xl">
           <div className="max-w-2xl">
             <p className="mb-3 text-sm font-semibold uppercase text-chinar-red">
               Gallery Preview
@@ -17,29 +16,45 @@ export function GalleryPreview() {
               Prepared for Future Project Visuals
             </h2>
             <p className="mt-5 text-base leading-8 text-muted-foreground">
-              Gallery cards are structured for future DigitalOcean Spaces images
-              once verified assets are available.
+              A visual frame for verified project imagery, designed to receive
+              approved site, progress, amenity, and location assets later.
             </p>
           </div>
-          <Badge variant="outline">DigitalOcean Ready</Badge>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Future gallery images should be served from DigitalOcean Spaces. */}
+        <div className="mt-12 grid gap-5 lg:grid-cols-4 lg:grid-rows-2">
           {galleryPreview.map((item, index) => {
             const Icon = galleryIcons[index];
+            const isFeature = index === 0;
 
             return (
               <article
                 key={item.category}
-                className="group overflow-hidden rounded-lg border border-mist-grey bg-card shadow-sm"
+                className={
+                  isFeature
+                    ? "group overflow-hidden rounded-lg border border-accent bg-card shadow-md lg:col-span-2 lg:row-span-2"
+                    : "group overflow-hidden rounded-lg border border-mist-grey bg-card shadow-sm"
+                }
               >
-                <div className="grid aspect-[4/3] place-items-center border-b border-mist-grey bg-soft-cream">
-                  <div className="grid size-16 place-items-center rounded-lg border border-accent text-accent">
-                    <Icon className="size-7" aria-hidden="true" />
+                <div
+                  className={
+                    isFeature
+                      ? "grid aspect-[4/3] place-items-center border-b border-mist-grey bg-[linear-gradient(135deg,rgba(14,63,134,0.12),rgba(247,242,234,0.80)),repeating-linear-gradient(45deg,rgba(200,162,90,0.20)_0,rgba(200,162,90,0.20)_1px,transparent_1px,transparent_32px)] lg:aspect-auto lg:h-full lg:min-h-96"
+                      : "grid aspect-[4/3] place-items-center border-b border-mist-grey bg-soft-cream"
+                  }
+                >
+                  <div className="grid size-16 place-items-center rounded-lg border border-accent bg-card text-accent shadow-sm">
+                    <Icon
+                      className={isFeature ? "size-8" : "size-7"}
+                      aria-hidden="true"
+                    />
                   </div>
                 </div>
-                <div className="p-5">
-                  <h3 className="text-2xl">{item.category}</h3>
+                <div className={isFeature ? "p-7" : "p-5"}>
+                  <h3 className={isFeature ? "text-3xl" : "text-2xl"}>
+                    {item.category}
+                  </h3>
                   <p className="mt-3 text-sm leading-7 text-muted-foreground">
                     {item.description}
                   </p>

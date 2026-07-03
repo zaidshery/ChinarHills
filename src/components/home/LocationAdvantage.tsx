@@ -7,7 +7,7 @@ export function LocationAdvantage() {
   return (
     <section className="section-y bg-soft-cream">
       <div className="site-container">
-        <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-stretch">
+        <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch">
           <div>
             <p className="mb-3 text-sm font-semibold uppercase text-chinar-red">
               Location Advantage
@@ -20,11 +20,11 @@ export function LocationAdvantage() {
               route details will be added after client confirmation.
             </p>
             <BrandDivider className="mt-6" />
-            <div className="mt-8 grid gap-3">
+            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               {locationAdvantages.map((item) => (
                 <div
                   key={item}
-                  className="flex items-center gap-3 rounded-md border border-mist-grey bg-card p-4"
+                  className="flex items-center gap-3 rounded-md border border-mist-grey bg-card p-4 shadow-sm"
                 >
                   <Navigation className="size-5 text-accent" aria-hidden="true" />
                   <span className="text-sm font-semibold text-foreground">
@@ -35,8 +35,16 @@ export function LocationAdvantage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-lg border border-mist-grey bg-card shadow-sm">
-            <div className="grid aspect-[16/10] min-h-80 place-items-center bg-[linear-gradient(135deg,rgba(14,63,134,0.10),rgba(247,242,234,0.75)),repeating-linear-gradient(45deg,rgba(200,162,90,0.22)_0,rgba(200,162,90,0.22)_1px,transparent_1px,transparent_34px)] p-6 text-center">
+          <div className="overflow-hidden rounded-lg border border-accent bg-card shadow-xl">
+            <div className="relative grid aspect-[16/10] min-h-80 place-items-center overflow-hidden bg-[linear-gradient(135deg,rgba(14,63,134,0.12),rgba(247,242,234,0.75)),repeating-linear-gradient(45deg,rgba(200,162,90,0.22)_0,rgba(200,162,90,0.22)_1px,transparent_1px,transparent_34px)] p-6 text-center">
+              <div
+                aria-hidden="true"
+                className="absolute left-10 top-10 h-32 w-52 rounded-[100%] border border-primary/30"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute bottom-10 right-8 h-40 w-40 rounded-full border border-accent/50"
+              />
               <div>
                 <div className="mx-auto grid size-16 place-items-center rounded-lg bg-primary text-primary-foreground">
                   <MapPin className="size-8" aria-hidden="true" />
@@ -49,7 +57,7 @@ export function LocationAdvantage() {
                 </p>
               </div>
             </div>
-            <div className="border-t border-mist-grey p-6">
+            <div className="border-t border-mist-grey p-6 md:p-7">
               <p className="text-sm font-semibold uppercase text-chinar-red">
                 Address
               </p>
