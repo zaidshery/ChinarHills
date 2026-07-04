@@ -35,7 +35,7 @@ function SheetOverlay({
     <SheetPrimitive.Overlay
       data-slot="sheet-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-charcoal/45 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+        "fixed inset-0 z-50 bg-charcoal/45 opacity-0 transition-opacity duration-300 ease-out data-[state=open]:opacity-100 motion-reduce:transition-none",
         className,
       )}
       {...props}
@@ -57,21 +57,21 @@ function SheetContent({
       <SheetPrimitive.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed z-50 gap-4 bg-background p-6 shadow-lg transition ease-in-out data-[state=closed]:duration-300 data-[state=open]:duration-500",
+          "fixed z-50 gap-4 bg-background p-6 opacity-0 shadow-lg transition-[opacity,transform] duration-300 ease-out data-[state=open]:opacity-100 motion-reduce:transition-none",
           side === "right" &&
-            "inset-y-0 right-0 h-full w-80 border-l border-mist-grey data-[state=closed]:slide-out-to-right data-[state=open]:slide-in-from-right sm:w-96",
+            "inset-y-0 right-0 h-full w-80 translate-x-full border-l border-mist-grey data-[state=open]:translate-x-0 sm:w-96",
           side === "left" &&
-            "inset-y-0 left-0 h-full w-80 border-r border-mist-grey data-[state=closed]:slide-out-to-left data-[state=open]:slide-in-from-left sm:w-96",
+            "inset-y-0 left-0 h-full w-80 -translate-x-full border-r border-mist-grey data-[state=open]:translate-x-0 sm:w-96",
           side === "top" &&
-            "inset-x-0 top-0 h-auto border-b border-mist-grey data-[state=closed]:slide-out-to-top data-[state=open]:slide-in-from-top",
+            "inset-x-0 top-0 h-auto -translate-y-full border-b border-mist-grey data-[state=open]:translate-y-0",
           side === "bottom" &&
-            "inset-x-0 bottom-0 h-auto border-t border-mist-grey data-[state=closed]:slide-out-to-bottom data-[state=open]:slide-in-from-bottom",
+            "inset-x-0 bottom-0 h-auto translate-y-full border-t border-mist-grey data-[state=open]:translate-y-0",
           className,
         )}
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="absolute right-4 top-4 rounded-md text-primary opacity-80 transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring disabled:pointer-events-none">
+        <SheetPrimitive.Close className="absolute right-4 top-4 grid size-10 place-items-center rounded-md text-primary transition-colors hover:bg-[#F5F7FA] hover:text-[#D7262D] focus:outline-none focus:ring-2 focus:ring-ring disabled:pointer-events-none">
           <X className="size-5" aria-hidden="true" />
           <span className="sr-only">Close navigation menu</span>
         </SheetPrimitive.Close>

@@ -6,9 +6,12 @@ import { Button } from "@/components/ui/button";
 import { CTAButton } from "@/components/brand/CTAButton";
 
 export function Header() {
+  const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "";
+  const phoneHref = `tel:${contactPhone.replace(/[^\d+]/g, "")}`;
+
   return (
-    <header className="sticky top-0 z-50 border-b border-accent/35 bg-white/94 shadow-[0_8px_24px_rgba(45,46,51,0.055)] backdrop-blur-xl">
-      <div className="site-container grid min-h-[76px] grid-cols-[44px_1fr_44px] items-center gap-2 py-2 lg:min-h-[92px] lg:grid-cols-[auto_1fr_auto] lg:gap-6 lg:py-3">
+    <header className="sticky top-0 z-50 border-b border-mist-grey/80 bg-white shadow-[0_6px_18px_rgba(45,46,51,0.045)] backdrop-blur-xl lg:border-accent/35 lg:bg-white/94 lg:shadow-[0_8px_24px_rgba(45,46,51,0.055)]">
+      <div className="site-container grid min-h-[80px] grid-cols-[44px_1fr_44px] items-center gap-2 py-2 lg:min-h-[92px] lg:grid-cols-[auto_1fr_auto] lg:gap-6 lg:py-3">
         <div className="flex justify-start lg:hidden">
           <MobileNav />
         </div>
@@ -24,8 +27,8 @@ export function Header() {
           <Logo
             variant="horizontal"
             priority
-            sizes="164px"
-            imageClassName="w-[156px] sm:w-[172px]"
+            sizes="180px"
+            imageClassName="h-[46px] w-auto sm:h-12"
           />
         </div>
 
@@ -50,10 +53,10 @@ export function Header() {
             asChild
             variant="ghost"
             size="icon"
-            className="size-10 rounded-full border border-accent/35 bg-white/80 text-primary hover:bg-card hover:text-chinar-red"
+            className="size-11 rounded-md p-0 text-primary hover:bg-[#F5F7FA] hover:text-[#D7262D] active:opacity-75"
           >
-            <a href="/contact" aria-label="Enquire about Chinar Hills">
-              <PhoneCall className="size-4" aria-hidden="true" />
+            <a href={phoneHref} aria-label="Call Chinar Hills">
+              <PhoneCall className="size-[21px]" aria-hidden="true" />
             </a>
           </Button>
         </div>
