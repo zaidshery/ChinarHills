@@ -94,6 +94,7 @@ h6 {
 
 @layer utilities {
   .site-container {
+    box-sizing: border-box;
     width: 100%;
     max-width: 80rem;
     margin-inline: auto;
