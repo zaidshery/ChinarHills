@@ -14,7 +14,7 @@ const highlightIcons = [Building2, CircleCheck, Route, Trees, MapPin, Users];
 
 export function ProjectHighlights() {
   return (
-    <section className="section-y bg-background">
+    <section id="highlights" className="bg-background pb-16 pt-8 md:pb-[5.5rem] md:pt-10 lg:py-[5.5rem]">
       <div className="site-container">
         <SectionHeading
           eyebrow="Project Highlights"

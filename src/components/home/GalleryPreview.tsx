@@ -5,7 +5,7 @@ const galleryIcons = [Camera, Construction, Images, Map];
 
 export function GalleryPreview() {
   return (
-    <section className="section-y bg-background">
+    <section id="gallery" className="section-y bg-background">
       <div className="site-container">
         <div className="max-w-3xl">
           <div className="max-w-2xl">

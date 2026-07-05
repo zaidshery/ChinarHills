@@ -5,7 +5,7 @@ import { locationAdvantages, siteContent } from "@/data/site-content";
 
 export function LocationAdvantage() {
   return (
-    <section className="section-y bg-muted/20">
+    <section id="location" className="section-y bg-muted/20">
       <div className="site-container">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-stretch">
           <div>

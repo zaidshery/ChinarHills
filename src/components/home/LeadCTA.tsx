@@ -4,7 +4,7 @@ import { CTAButton } from "@/components/brand/CTAButton";
 
 export function LeadCTA() {
   return (
-    <section className="section-y bg-white">
+    <section id="contact" className="section-y bg-white">
       <div className="site-container">
         <div className="relative overflow-hidden rounded-lg border border-accent bg-primary p-6 text-primary-foreground shadow-2xl md:p-10">
           <div

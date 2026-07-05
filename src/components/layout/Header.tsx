@@ -2,63 +2,63 @@ import { PhoneCall } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { NavLinks } from "@/components/layout/NavLinks";
-import { Button } from "@/components/ui/button";
 import { CTAButton } from "@/components/brand/CTAButton";
+import { GoldOrnament } from "@/components/brand/GoldOrnament";
 
 export function Header() {
   const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "";
-  const phoneHref = `tel:${contactPhone.replace(/[^\d+]/g, "")}`;
+  const phoneHref = contactPhone
+    ? `tel:${contactPhone.replace(/[^\d+]/g, "")}`
+    : "#contact";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-mist-grey/80 bg-white shadow-[0_6px_18px_rgba(45,46,51,0.045)] backdrop-blur-xl lg:border-accent/35 lg:bg-white/94 lg:shadow-[0_8px_24px_rgba(45,46,51,0.055)]">
-      <div className="site-container grid min-h-[80px] grid-cols-[44px_1fr_44px] items-center gap-2 py-2 lg:min-h-[92px] lg:grid-cols-[auto_1fr_auto] lg:gap-6 lg:py-3">
-        <div className="flex justify-start lg:hidden">
+    <header className="sticky top-0 z-50 border-b border-mist-grey/75 bg-white/98 shadow-[0_6px_18px_rgba(45,46,51,0.04)] backdrop-blur-xl lg:border-accent/30 lg:shadow-[0_8px_22px_rgba(45,46,51,0.05)]">
+      {/* Main header row */}
+      <div className="site-container grid min-h-[64px] grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 py-2 sm:min-h-[68px] xl:flex xl:min-h-[74px] xl:justify-between xl:gap-5 xl:py-2.5">
+        {/* Hamburger Menu Trigger (Tablet + Mobile) */}
+        <div className="flex justify-start xl:hidden">
           <MobileNav />
         </div>
 
-        <div className="hidden lg:block">
-          <Logo
-            variant="horizontal"
-            priority
-            sizes="252px"
-          />
-        </div>
-        <div className="flex justify-center lg:hidden">
-          <Logo
-            variant="horizontal"
-            priority
-            sizes="180px"
-            imageClassName="h-[46px] w-auto sm:h-12"
-          />
+        {/* Logo Left */}
+        <Logo
+          variant="horizontal"
+          priority
+          sizes="(max-width: 640px) 156px, (max-width: 1024px) 176px, 224px"
+          imageClassName="h-[36px] w-auto sm:h-[39px] xl:h-[44px]"
+          className="justify-self-center xl:justify-self-auto"
+        />
+
+        {/* Navigation Center (Desktop only) */}
+        <NavLinks className="mx-auto hidden flex-1 justify-center xl:flex" />
+
+        {/* Phone CTA (Tablet + Mobile) */}
+        <div className="flex justify-end xl:hidden">
+          <a
+            href={phoneHref}
+            aria-label={contactPhone ? "Call Chinar Hills" : "Contact Chinar Hills"}
+            className="grid size-11 place-items-center rounded-md text-primary transition-colors hover:bg-[#F5F7FA] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:opacity-75"
+          >
+            <PhoneCall className="size-[21px]" aria-hidden="true" />
+          </a>
         </div>
 
-        <NavLinks className="hidden justify-center lg:flex" />
-
-        <div className="hidden items-center gap-3 lg:flex">
-          <CTAButton href="/contact" size="sm">
-            Enquire
-          </CTAButton>
+        {/* Action CTA Right (Desktop only) */}
+        <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
+          {/* Book Site Visit Red CTA */}
           <CTAButton
-            href="/contact"
-            variant="outline"
-            size="sm"
-            className="hidden xl:inline-flex"
+            href="#contact"
+            className="h-10 rounded-lg bg-chinar-red px-5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_8px_18px_rgba(230,69,69,0.18)] hover:bg-chinar-red/90"
           >
-            WhatsApp Brochure
+            Book Site Visit
           </CTAButton>
         </div>
+      </div>
 
-        <div className="flex justify-end lg:hidden">
-          <Button
-            asChild
-            variant="ghost"
-            size="icon"
-            className="size-11 rounded-md p-0 text-primary hover:bg-[#F5F7FA] hover:text-[#D7262D] active:opacity-75"
-          >
-            <a href={phoneHref} aria-label="Call Chinar Hills">
-              <PhoneCall className="size-[21px]" aria-hidden="true" />
-            </a>
-          </Button>
+      {/* Centered Gold Leaf Ornament (Desktop only, absolutely positioned over border) */}
+      <div className="pointer-events-none absolute left-0 right-0 -bottom-[8px] hidden xl:block">
+        <div className="flex justify-center">
+          <GoldOrnament showLines={false} className="scale-90 bg-white px-2.5" />
         </div>
       </div>
     </header>

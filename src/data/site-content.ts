@@ -30,12 +30,11 @@ export const siteContent = {
 
 export const navLinks = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/about" },
-  { label: "Plots", href: "/plots" },
-  { label: "Amenities", href: "/amenities" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Location", href: "/location" },
-  { label: "Contact", href: "/contact" },
+  { label: "Project Highlights", href: "#highlights" },
+  { label: "Amenities", href: "#amenities" },
+  { label: "Location", href: "#location" },
+  { label: "Gallery", href: "#gallery" },
+  { label: "Contact", href: "#contact" },
 ] as const;
 
 export const quickLinks = [

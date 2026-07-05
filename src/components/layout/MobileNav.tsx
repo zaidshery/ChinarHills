@@ -57,7 +57,7 @@ export function MobileNav() {
         <Button
           variant="ghost"
           size="icon"
-          className="size-11 rounded-md p-0 text-primary hover:bg-[#F5F7FA] hover:text-primary active:opacity-75 lg:hidden"
+          className="size-11 rounded-md p-0 text-primary hover:bg-[#F5F7FA] hover:text-primary active:opacity-75 xl:hidden"
           aria-label="Open navigation menu"
           aria-controls={drawerId}
           aria-expanded={open}

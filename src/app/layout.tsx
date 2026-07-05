@@ -5,6 +5,9 @@ import { Header } from "@/components/layout/Header";
 import { siteContent } from "@/data/site-content";
 import "./globals.css";
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+const openGraphImage = "/images/chinar-hills/og/chinar-hills-og.webp";
+
 const headingFont = Cormorant_Garamond({
   subsets: ["latin"],
   variable: "--font-heading",
@@ -20,12 +23,37 @@ const bodyFont = Montserrat({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${siteContent.name} | ${siteContent.projectArea} of Premium Township Living`,
     template: `%s | ${siteContent.name}`,
   },
   description:
     "Chinar Hills is a premium residential township on Indore Bypass near Sage University.",
+  openGraph: {
+    title: `${siteContent.name} | ${siteContent.projectArea} of Premium Township Living`,
+    description:
+      "Chinar Hills is a premium residential township on Indore Bypass near Sage University.",
+    url: siteUrl,
+    siteName: siteContent.name,
+    images: [
+      {
+        url: openGraphImage,
+        width: 1200,
+        height: 630,
+        alt: "Chinar Hills entrance gate near Sage University, Indore",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteContent.name} | ${siteContent.projectArea} of Premium Township Living`,
+    description:
+      "Chinar Hills is a premium residential township on Indore Bypass near Sage University.",
+    images: [openGraphImage],
+  },
   icons: {
     icon: [
       {
@@ -71,7 +99,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col" suppressHydrationWarning>
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />

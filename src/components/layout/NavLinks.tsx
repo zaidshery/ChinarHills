@@ -14,7 +14,7 @@ export function NavLinks({ className }: NavLinksProps) {
 
   return (
     <nav aria-label="Primary navigation" className={className}>
-      <ul className="flex items-center gap-2 xl:gap-3">
+      <ul className="flex items-center justify-center gap-1 xl:gap-2">
         {navLinks.map((link) => {
           const isActive =
             link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -25,9 +25,9 @@ export function NavLinks({ className }: NavLinksProps) {
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
                 className={cn(
-                  "relative rounded-md px-2.5 py-2 text-sm font-semibold text-primary transition-colors hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-3",
+                  "relative inline-flex h-10 items-center whitespace-nowrap rounded-full px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors hover:bg-[#F8F5EF] hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring xl:px-3.5 xl:text-[12px]",
                   isActive &&
-                    "bg-white text-chinar-red after:absolute after:inset-x-3 after:-bottom-1 after:h-px after:bg-accent",
+                    "bg-white text-chinar-red after:absolute after:bottom-1 after:left-1/2 after:h-px after:w-6 after:-translate-x-1/2 after:bg-accent-gold",
                 )}
               >
                 {link.label}
