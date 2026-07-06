@@ -1,42 +1,344 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  ArrowRight,
   Building2,
+  CalendarCheck,
+  ChevronLeft,
+  ChevronRight,
   CircleCheck,
-  MapPin,
+  Home,
   Route,
   Trees,
-  Users,
 } from "lucide-react";
-import { HighlightCard } from "@/components/brand/HighlightCard";
-import { SectionHeading } from "@/components/brand/SectionHeading";
+import { GoldOrnament } from "@/components/brand/GoldOrnament";
 import { projectHighlights } from "@/data/site-content";
+import { cn } from "@/lib/utils";
 
-const highlightIcons = [Building2, CircleCheck, Route, Trees, MapPin, Users];
+const highlightIcons = [
+  Building2,
+  Home,
+  Route,
+  Trees,
+  CircleCheck,
+  CalendarCheck,
+] as const;
 
 export function ProjectHighlights() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const scrollerRef = useRef<HTMLUListElement | null>(null);
+  const cardRefs = useRef<Array<HTMLLIElement | null>>([]);
+  const animationFrameRef = useRef<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof window !== "undefined" && !("IntersectionObserver" in window),
+  );
+
+  const updateActiveIndex = useCallback(() => {
+    const scroller = scrollerRef.current;
+
+    if (!scroller) {
+      return;
+    }
+
+    const maxScrollLeft = scroller.scrollWidth - scroller.clientWidth;
+
+    if (scroller.scrollLeft <= 2) {
+      setActiveIndex(0);
+      return;
+    }
+
+    if (maxScrollLeft - scroller.scrollLeft <= 2) {
+      setActiveIndex(projectHighlights.length - 1);
+      return;
+    }
+
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+
+    cardRefs.current.forEach((card, index) => {
+      if (!card) {
+        return;
+      }
+
+      const distance = Math.abs(card.offsetLeft - scroller.scrollLeft);
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    setActiveIndex(closestIndex);
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) {
+      return;
+    }
+
+    if (!("IntersectionObserver" in window)) {
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
+      },
+      {
+        rootMargin: "0px 0px -15% 0px",
+        threshold: 0.18,
+      },
+    );
+
+    observer.observe(section);
+
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+
+    if (!scroller) {
+      return;
+    }
+
+    const handleScroll = () => {
+      if (animationFrameRef.current !== null) {
+        window.cancelAnimationFrame(animationFrameRef.current);
+      }
+
+      animationFrameRef.current = window.requestAnimationFrame(updateActiveIndex);
+    };
+
+    updateActiveIndex();
+    scroller.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", updateActiveIndex);
+
+    return () => {
+      scroller.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", updateActiveIndex);
+
+      if (animationFrameRef.current !== null) {
+        window.cancelAnimationFrame(animationFrameRef.current);
+      }
+    };
+  }, [updateActiveIndex]);
+
+  const scrollToCard = (index: number) => {
+    const nextIndex = Math.min(Math.max(index, 0), projectHighlights.length - 1);
+    const card = cardRefs.current[nextIndex];
+
+    card?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+      inline: "start",
+    });
+  };
+
   return (
-    <section id="highlights" className="bg-background pb-16 pt-8 md:pb-[5.5rem] md:pt-10 lg:py-[5.5rem]">
-      <div className="site-container">
-        <SectionHeading
-          eyebrow="Project Highlights"
-          title="A Premium Address, Planned With Care"
-          description="A concise overview of the Chinar Hills positioning, with verified claims kept separate from pending client data."
+    <section
+      ref={sectionRef}
+      id="highlights"
+      className="relative overflow-hidden bg-[#FDFBF7] py-14 sm:py-16 lg:min-h-[720px] lg:py-[4.5rem]"
+    >
+      <div className="absolute inset-0" aria-hidden="true">
+        <picture className="absolute inset-0 block">
+          <source
+            media="(min-width: 1024px)"
+            srcSet="/images/project-highlights-bg-desktop.webp"
+          />
+          <source
+            media="(min-width: 640px)"
+            srcSet="/images/project-highlights-bg-tablet.webp"
+          />
+          <img
+            src="/images/project-highlights-bg-mobile.webp"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className={cn(
+              "h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out motion-reduce:scale-100",
+              isVisible ? "scale-100" : "scale-[1.04]",
+            )}
+          />
+        </picture>
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-0 bg-gradient-to-b from-white/46 via-[#FDFBF7]/24 to-[#FDFBF7]/42 transition-opacity duration-[1400ms] ease-out",
+            isVisible ? "opacity-100" : "opacity-80",
+          )}
         />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      </div>
+
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent-gold/45 to-transparent"
+      />
+
+      <div className="site-container relative z-10">
+        <div
+          className={cn(
+            "mx-auto max-w-4xl text-center transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100",
+            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+          )}
+        >
+          <GoldOrnament className="mb-7 gap-6 [&>span]:w-20 [&>span]:bg-accent-gold/70 [&>svg]:size-6 sm:[&>span]:w-24 lg:[&>span]:w-28" />
+          <h2 className="text-5xl font-medium leading-none tracking-wide text-primary sm:text-6xl lg:text-[5rem]">
+            Project Highlights
+          </h2>
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-7 flex items-center justify-center gap-4 text-accent-gold"
+          >
+            <span className="h-px w-28 bg-accent-gold/70 sm:w-40 lg:w-52" />
+            <span className="size-2.5 rotate-45 bg-accent-gold" />
+            <span className="h-px w-28 bg-accent-gold/70 sm:w-40 lg:w-52" />
+          </div>
+          <p className="mx-auto mt-7 max-w-4xl text-base leading-8 text-charcoal/78 sm:text-lg sm:leading-9">
+            105.5 acres of thoughtfully planned residential township living near
+            Sage University, Indore.
+          </p>
+        </div>
+      </div>
+
+      <div
+        className={cn(
+          "relative z-10 mt-9 transition-all duration-700 ease-out sm:mt-11 lg:mt-12 motion-reduce:translate-y-0 motion-reduce:opacity-100",
+          isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
+        )}
+      >
+        <ul
+          ref={scrollerRef}
+          className="flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto scroll-smooth px-4 pb-5 [-ms-overflow-style:none] [scrollbar-width:none] sm:scroll-px-6 sm:gap-5 sm:px-6 lg:scroll-px-12 lg:gap-3 lg:px-12 xl:scroll-px-12 xl:gap-3.5 xl:px-12 2xl:scroll-px-12 2xl:px-12 [&::-webkit-scrollbar]:hidden"
+        >
           {projectHighlights.map((highlight, index) => {
-            const Icon = highlightIcons[index];
+            const Icon = highlightIcons[index] ?? CircleCheck;
 
             return (
-              <HighlightCard
+              <li
                 key={highlight.title}
-                label={highlight.label}
-                title={highlight.title}
-                description={highlight.description}
-                icon={<Icon className="size-6" aria-hidden="true" />}
-                className={index === 0 ? "lg:row-span-2 lg:flex lg:flex-col lg:justify-between" : undefined}
-              />
+                ref={(node) => {
+                  cardRefs.current[index] = node;
+                }}
+                className={cn(
+                  "group min-w-[78%] snap-start overflow-hidden rounded-lg border border-white/65 bg-white/88 shadow-[0_14px_28px_rgba(2,19,50,0.10)] backdrop-blur-md transition-[opacity,transform,border-color,box-shadow] duration-700 ease-out hover:-translate-y-1 hover:border-accent-gold/80 hover:shadow-[0_18px_34px_rgba(2,19,50,0.16)] sm:min-w-[43%] lg:min-w-[15.5rem] xl:min-w-[16rem] 2xl:min-w-[16.5rem] motion-reduce:translate-y-0 motion-reduce:opacity-100",
+                  isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+                )}
+                style={{
+                  transitionDelay: isVisible ? `${120 + index * 90}ms` : "0ms",
+                }}
+              >
+                <div className="relative h-44 overflow-hidden bg-mist-grey sm:h-52 lg:h-40 xl:h-44">
+                  <Image
+                    src={highlight.imageSrc}
+                    alt={highlight.imageAlt}
+                    fill
+                    priority={index < 3}
+                    sizes="(max-width: 640px) 78vw, (max-width: 1024px) 43vw, 16rem"
+                    className="object-cover transition duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-primary/20 to-transparent" />
+                </div>
+
+                <div className="relative px-5 pb-5 pt-8 text-center sm:px-6 lg:px-4">
+                  <div className="absolute left-1/2 top-0 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-accent-gold bg-white text-accent-gold shadow-[0_8px_18px_rgba(2,19,50,0.08)] sm:size-14 lg:size-12">
+                    <Icon className="size-5 stroke-[1.6] sm:size-6 lg:size-5" aria-hidden="true" />
+                  </div>
+                  <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-accent-gold">
+                    {highlight.label}
+                  </p>
+                  <h3 className="mt-2.5 text-[1.45rem] font-semibold leading-tight text-primary sm:text-[1.55rem] lg:text-[1.32rem]">
+                    {highlight.title}
+                  </h3>
+                  <div
+                    aria-hidden="true"
+                    className="mx-auto mt-3 flex items-center justify-center gap-2 text-accent-gold"
+                  >
+                    <span className="h-px w-8 bg-accent-gold/55" />
+                    <span className="size-1.5 rotate-45 bg-accent-gold" />
+                    <span className="h-px w-8 bg-accent-gold/55" />
+                  </div>
+                  <p className="mt-3.5 text-[13px] leading-6 text-charcoal/72 lg:text-[12px] lg:leading-5">
+                    {highlight.description}
+                  </p>
+                </div>
+              </li>
             );
           })}
+        </ul>
+      </div>
+
+      <div
+        className={cn(
+          "site-container relative z-10 mt-4 flex flex-col items-center gap-7 transition-all duration-700 ease-out sm:mt-5 motion-reduce:translate-y-0 motion-reduce:opacity-100",
+          isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+        )}
+      >
+        <div className="flex items-center justify-center gap-5">
+          <button
+            type="button"
+            aria-label="Show previous project highlight"
+            disabled={activeIndex === 0}
+            onClick={() => scrollToCard(activeIndex - 1)}
+            className={cn(
+              "grid size-11 place-items-center rounded-full border border-accent-gold bg-white text-accent-gold shadow-sm transition hover:bg-[#FDFBF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              activeIndex === 0 && "cursor-not-allowed opacity-45 hover:bg-white",
+            )}
+          >
+            <ChevronLeft className="size-5" aria-hidden="true" />
+          </button>
+
+          <div className="flex items-center justify-center gap-3">
+            {projectHighlights.map((highlight, index) => (
+              <button
+                key={highlight.title}
+                type="button"
+                aria-label={`Show ${highlight.title}`}
+                aria-current={activeIndex === index ? "true" : undefined}
+                onClick={() => scrollToCard(index)}
+                className={cn(
+                  "size-3 rounded-full bg-mist-grey transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+                  activeIndex === index &&
+                    "scale-110 bg-accent-gold shadow-[0_0_0_4px_rgba(200,162,90,0.16)]",
+                )}
+              />
+            ))}
+          </div>
+
+          <button
+            type="button"
+            aria-label="Show next project highlight"
+            disabled={activeIndex === projectHighlights.length - 1}
+            onClick={() => scrollToCard(activeIndex + 1)}
+            className={cn(
+              "grid size-11 place-items-center rounded-full border border-accent-gold bg-white text-accent-gold shadow-sm transition hover:bg-[#FDFBF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
+              activeIndex === projectHighlights.length - 1 &&
+                "cursor-not-allowed opacity-45 hover:bg-white",
+            )}
+          >
+            <ChevronRight className="size-5" aria-hidden="true" />
+          </button>
         </div>
+
+        <Link
+          href="#contact"
+          className="inline-flex h-12 w-full max-w-[22rem] items-center justify-center gap-3 rounded-md bg-chinar-red px-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-white shadow-[0_16px_28px_rgba(230,69,69,0.20)] transition hover:-translate-y-0.5 hover:bg-chinar-red/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 sm:w-auto sm:min-w-[18rem]"
+        >
+          Book Site Visit
+          <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
       </div>
     </section>
   );

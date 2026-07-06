@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Camera, Construction, Images, Map } from "lucide-react";
 import { galleryPreview } from "@/data/site-content";
 
@@ -7,8 +8,8 @@ export function GalleryPreview() {
   return (
     <section id="gallery" className="section-y bg-background">
       <div className="site-container">
-        <div className="max-w-3xl">
-          <div className="max-w-2xl">
+        <div className="mx-auto max-w-3xl text-center">
+          <div className="mx-auto max-w-2xl">
             <p className="mb-3 text-sm font-semibold uppercase text-chinar-red">
               Gallery Preview
             </p>
@@ -22,7 +23,6 @@ export function GalleryPreview() {
           </div>
         </div>
 
-        {/* Future gallery images should be served from DigitalOcean Spaces. */}
         <div className="mt-12 grid gap-5 lg:grid-cols-4 lg:grid-rows-2">
           {galleryPreview.map((item, index) => {
             const Icon = galleryIcons[index];
@@ -33,23 +33,40 @@ export function GalleryPreview() {
                 key={item.category}
                 className={
                   isFeature
-                    ? "group overflow-hidden rounded-lg border border-accent bg-card shadow-md lg:col-span-2 lg:row-span-2"
+                    ? "group overflow-hidden rounded-lg border border-accent bg-card shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg lg:col-span-2 lg:row-span-2"
                     : "group overflow-hidden rounded-lg border border-mist-grey bg-card shadow-sm"
                 }
               >
                 <div
                   className={
                     isFeature
-                    ? "grid aspect-[4/3] place-items-center border-b border-mist-grey bg-[linear-gradient(135deg,rgba(2,19,50,0.12),rgba(255,255,255,0.80)),repeating-linear-gradient(45deg,rgba(200,162,90,0.20)_0,rgba(200,162,90,0.20)_1px,transparent_1px,transparent_32px)] lg:aspect-auto lg:h-full lg:min-h-96"
-                      : "grid aspect-[4/3] place-items-center border-b border-mist-grey bg-muted/20"
+                      ? "relative aspect-[4/3] overflow-hidden border-b border-mist-grey bg-muted/20 lg:aspect-auto lg:h-full lg:min-h-96"
+                      : "relative aspect-[4/3] overflow-hidden border-b border-mist-grey bg-muted/20"
                   }
                 >
-                  <div className="grid size-16 place-items-center rounded-lg border border-accent bg-card text-accent shadow-sm">
-                    <Icon
-                      className={isFeature ? "size-8" : "size-7"}
-                      aria-hidden="true"
+                  {item.imageSrc ? (
+                    <Image
+                      src={item.imageSrc}
+                      alt={item.imageAlt}
+                      fill
+                      sizes={
+                        isFeature
+                          ? "(max-width: 1024px) 100vw, 50vw"
+                          : "(max-width: 1024px) 50vw, 25vw"
+                      }
+                      className="object-cover transition duration-500 group-hover:scale-105"
                     />
-                  </div>
+                  ) : (
+                    <div className="grid h-full place-items-center bg-[linear-gradient(135deg,rgba(2,19,50,0.12),rgba(255,255,255,0.80)),repeating-linear-gradient(45deg,rgba(200,162,90,0.20)_0,rgba(200,162,90,0.20)_1px,transparent_1px,transparent_32px)]">
+                      <div className="grid size-16 place-items-center rounded-lg border border-accent bg-card text-accent shadow-sm">
+                        <Icon
+                          className={isFeature ? "size-8" : "size-7"}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </div>
+                  )}
+                  <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-primary-navy/18 to-transparent" />
                 </div>
                 <div className={isFeature ? "p-7" : "p-5"}>
                   <h3 className={isFeature ? "text-3xl" : "text-2xl"}>

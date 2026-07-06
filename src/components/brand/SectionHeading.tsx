@@ -25,7 +25,12 @@ export function SectionHeading({
           {eyebrow}
         </p>
       ) : null}
-      <h2 className="max-w-4xl text-3xl leading-tight sm:text-4xl md:text-5xl">
+      <h2
+        className={cn(
+          "max-w-4xl text-3xl leading-tight sm:text-4xl md:text-5xl",
+          centered && "mx-auto",
+        )}
+      >
         {title}
       </h2>
       {description ? (

@@ -58,36 +58,48 @@ export const projectHighlights = [
   {
     label: "Scale",
     title: "105.5 Acres Township",
+    imageSrc: "/images/chinar-hills/hero/gate-large-desktop.webp",
+    imageAlt: "Aerial view of Chinar Hills entrance and township landscaping",
     description:
       "The primary scale anchor for Chinar Hills, designed to feel open, composed, and township-led.",
   },
   {
     label: "Plots",
     title: "Premium Residential Plots",
+    imageSrc: "/images/chinar-hills/gallery/gate-entrance.webp",
+    imageAlt: "Chinar Hills entrance gate and planned residential approach",
     description:
       "Plot-led living planned for families seeking a refined address rooted in nature.",
   },
   {
     label: "Access",
     title: "Indore Bypass Connectivity",
+    imageSrc: "/images/chinar-hills/hero/gate-desktop.webp",
+    imageAlt: "Chinar Hills township approach on Indore Bypass",
     description:
       "Positioned on Main Bypass Road with convenient access toward Indore city routes.",
   },
   {
     label: "Nature",
     title: "Nature-Inspired Living",
+    imageSrc: "/images/chinar-hills/gallery/gate-original-enhanced.webp",
+    imageAlt: "Green landscaped surroundings at Chinar Hills",
     description:
       "A calm township direction with green open spaces and a premium residential feel.",
   },
   {
     label: "Planning",
     title: "Planned Infrastructure",
+    imageSrc: "/images/chinar-hills/hero/gate-tablet.webp",
+    imageAlt: "Planned avenue and entry landscaping at Chinar Hills",
     description:
       "Infrastructure details will be confirmed as client-approved project data is finalized.",
   },
   {
     label: "Visit",
     title: "Site Visit Assistance",
+    imageSrc: "/images/chinar-hills/gallery/gate-thumbnail.webp",
+    imageAlt: "Chinar Hills site entrance preview for visit enquiries",
     description:
       "A site visit flow is prepared for the next phase once contact details are confirmed.",
   },
@@ -95,28 +107,22 @@ export const projectHighlights = [
 
 export const plotOptions = [
   {
-    size: "1350 sq.ft",
-    description:
-      "Client-provided plot size for residential plot enquiries at Chinar Hills.",
-    status: "Confirmed client-provided size",
-  },
-  {
     size: "1000 sq.ft",
     description:
-      "Placeholder option retained for future CMS/client confirmation.",
-    status: "To be confirmed",
+      "Ideal for compact family living with a refined township address.",
+    status: "Sample option pending client confirmation",
   },
   {
     size: "1500 sq.ft",
     description:
-      "Placeholder option retained for future CMS/client confirmation.",
-    status: "To be confirmed",
+      "Balanced for comfortable residential planning and everyday ease.",
+    status: "Sample option pending client confirmation",
   },
   {
     size: "1800 sq.ft",
     description:
-      "Placeholder option retained for future CMS/client confirmation.",
-    status: "To be confirmed",
+      "Spacious option for premium living with room to plan thoughtfully.",
+    status: "Sample option pending client confirmation",
   },
 ] as const;
 
@@ -124,31 +130,43 @@ export const plotOptions = [
 export const amenitiesPreview = [
   {
     title: "Garden / Park",
+    imageSrc: "",
+    imageAlt: "Garden and park amenity at Chinar Hills",
     description:
       "Green space preview for future confirmation in the final amenities list.",
   },
   {
     title: "Wide Roads",
+    imageSrc: "",
+    imageAlt: "Wide internal road amenity at Chinar Hills",
     description:
       "Internal road details are pending final project confirmation.",
   },
   {
     title: "Street Lights",
+    imageSrc: "",
+    imageAlt: "Street lighting amenity at Chinar Hills",
     description:
       "Lighting details are shown as a planned amenity preview pending confirmation.",
   },
   {
     title: "Security / CCTV",
+    imageSrc: "",
+    imageAlt: "Security and CCTV amenity at Chinar Hills",
     description:
       "Security features are pending final client-approved specifications.",
   },
   {
     title: "Community Hall",
+    imageSrc: "",
+    imageAlt: "Community hall amenity at Chinar Hills",
     description:
       "Community space preview pending confirmation from the client.",
   },
   {
     title: "Walking / Jogging Track",
+    imageSrc: "",
+    imageAlt: "Walking and jogging track amenity at Chinar Hills",
     description:
       "Lifestyle amenity preview pending final township amenity confirmation.",
   },
@@ -157,19 +175,27 @@ export const amenitiesPreview = [
 export const galleryPreview = [
   {
     category: "Site Photos",
+    imageSrc: "",
+    imageAlt: "Verified Chinar Hills site photo",
     description: "Verified site imagery will be placed here after client approval.",
   },
   {
     category: "Construction Progress",
+    imageSrc: "",
+    imageAlt: "Chinar Hills construction progress visual",
     description:
       "A prepared space for future progress visuals and verified updates.",
   },
   {
     category: "Amenities",
+    imageSrc: "",
+    imageAlt: "Chinar Hills amenity visual",
     description: "Amenity visuals will appear here after the final list is confirmed.",
   },
   {
     category: "Location",
+    imageSrc: "",
+    imageAlt: "Chinar Hills location and approach visual",
     description:
       "Location and approach visuals will be added after verified assets are available.",
   },

@@ -98,7 +98,7 @@ export function Hero() {
         <div className="flex flex-1 min-h-0">
 
           {/* LEFT: Content panel - narrower, clean cream bg */}
-          <div className="relative z-10 flex w-[34%] min-w-[360px] shrink-0 items-start bg-[#FDFBF7] px-8 pb-4 pt-8 shadow-[10px_0_26px_rgba(253,251,247,0.72)] xl:w-[33%] xl:px-12 xl:pt-10 2xl:w-[32%]">
+          <div className="relative z-10 flex w-[34%] min-w-[360px] shrink-0 items-start bg-[#FDFBF7] px-8 pb-4 pt-3 shadow-[10px_0_26px_rgba(253,251,247,0.72)] xl:w-[33%] xl:px-12 xl:pt-4 2xl:w-[32%]">
             <div className="w-full max-w-sm xl:max-w-md">
 
               {/* Location pin */}
