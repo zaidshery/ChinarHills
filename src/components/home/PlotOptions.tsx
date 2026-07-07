@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { CTAButton } from "@/components/brand/CTAButton";
 import { plotOptions } from "@/data/site-content";
+import { revealDelay } from "@/lib/reveal";
 
 const featureItems = [
   { label: "Ideal for family homes", icon: Home },
@@ -39,7 +40,7 @@ const locationHighlights = [
 
 export function PlotOptions() {
   return (
-    <section className="section-y relative overflow-hidden bg-brand-white">
+    <section id="plots" className="section-y relative overflow-hidden bg-brand-white">
       <Image
         src="/images/project-highlights-bg-desktop.webp"
         alt=""
@@ -75,6 +76,7 @@ export function PlotOptions() {
               key={plot.size}
               plot={plot}
               optionNumber={index + 1}
+              revealIndex={index}
             />
           ))}
         </div>
@@ -86,16 +88,22 @@ export function PlotOptions() {
 type PlotOptionBrochureCardProps = {
   plot: (typeof plotOptions)[number];
   optionNumber: number;
+  revealIndex: number;
 };
 
 function PlotOptionBrochureCard({
   plot,
   optionNumber,
+  revealIndex,
 }: PlotOptionBrochureCardProps) {
   const paddedOption = String(optionNumber).padStart(2, "0");
 
   return (
-    <article className="relative overflow-hidden rounded-lg border border-mist-grey bg-brand-white p-4 shadow-xl shadow-primary-navy/10 sm:p-5">
+    <article
+      data-reveal-stagger
+      style={revealDelay(revealIndex, 110)}
+      className="relative overflow-hidden rounded-lg border border-mist-grey bg-brand-white p-4 shadow-xl shadow-primary-navy/10 sm:p-5"
+    >
       <div className="absolute inset-x-0 top-0 h-1 bg-accent-gold" />
       <div className="grid gap-5">
         <div className="space-y-3">
