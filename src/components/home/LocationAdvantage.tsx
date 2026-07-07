@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { locationAdvantages, siteContent } from "@/data/site-content";
+import { revealDelay } from "@/lib/reveal";
 
 const locationVisuals = [
   {
@@ -101,7 +102,11 @@ export function LocationAdvantage() {
       </div>
 
       <div className="site-container relative max-w-7xl">
-        <div className="mx-auto max-w-5xl text-center animate-fade-rise">
+        <div
+          data-reveal-stagger
+          style={revealDelay(0)}
+          className="mx-auto max-w-5xl text-center"
+        >
           <div className="flex items-center justify-center gap-4 text-accent-gold">
             <span className="hidden h-px w-20 bg-accent-gold sm:block" />
             <Leaf className="size-5 animate-float-slow" aria-hidden="true" />
@@ -136,8 +141,9 @@ export function LocationAdvantage() {
             return (
               <article
                 key={fact.label}
-                className="group grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg border border-mist-grey bg-white/92 p-5 text-left shadow-[0_12px_35px_rgba(2,19,50,0.10)] backdrop-blur animate-fade-rise"
-                style={{ animationDelay: `${120 + index * 90}ms` }}
+                data-reveal-stagger
+                style={revealDelay(index, 90, 120)}
+                className="group grid grid-cols-[auto_1fr] items-center gap-4 rounded-lg border border-mist-grey bg-white/92 p-5 text-left shadow-[0_12px_35px_rgba(2,19,50,0.10)] backdrop-blur"
               >
                 <div className="grid size-12 place-items-center rounded-md border border-accent-gold text-accent-gold transition-transform duration-300 group-hover:scale-105">
                   <Icon className="size-7" aria-hidden="true" />
@@ -156,7 +162,11 @@ export function LocationAdvantage() {
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[0.9fr_1.1fr] xl:gap-6">
-          <div className="rounded-[1rem] border border-mist-grey bg-white/95 p-5 shadow-[0_16px_45px_rgba(2,19,50,0.10)] backdrop-blur sm:p-7 lg:p-8 animate-fade-rise">
+          <div
+            data-reveal-stagger
+            style={revealDelay(0, 120, 240)}
+            className="rounded-[1rem] border border-mist-grey bg-white/95 p-5 shadow-[0_16px_45px_rgba(2,19,50,0.10)] backdrop-blur sm:p-7 lg:p-8"
+          >
             <div className="divide-y divide-mist-grey/70">
               {locationAdvantages.map((item, index) => {
                 const Icon = locationIcons[index] ?? MapPin;
@@ -165,7 +175,6 @@ export function LocationAdvantage() {
                   <article
                     key={item.title}
                     className="group grid grid-cols-[auto_1fr] gap-4 py-5 first:pt-0 last:pb-0 transition-transform duration-300 hover:translate-x-1"
-                    style={{ animationDelay: `${80 + index * 90}ms` }}
                   >
                     <div className="grid size-14 place-items-center rounded-full border border-accent-gold text-accent-gold transition-transform duration-300 group-hover:scale-105">
                       <Icon className="size-7" aria-hidden="true" />
@@ -201,7 +210,11 @@ export function LocationAdvantage() {
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-[1rem] border border-mist-grey bg-white p-1.5 shadow-[0_18px_55px_rgba(2,19,50,0.13)] animate-fade-rise" style={{ animationDelay: "160ms" }}>
+          <div
+            data-reveal-stagger
+            style={revealDelay(1, 120, 240)}
+            className="overflow-hidden rounded-[1rem] border border-mist-grey bg-white p-1.5 shadow-[0_18px_55px_rgba(2,19,50,0.13)]"
+          >
             <div className="grid grid-cols-6 gap-1.5">
               {locationVisuals.map((visual) => (
                 <div

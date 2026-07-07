@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Camera, Construction, Images, Map } from "lucide-react";
 import { galleryPreview } from "@/data/site-content";
+import { revealDelay } from "@/lib/reveal";
 
 const galleryIcons = [Camera, Construction, Images, Map];
 
@@ -31,6 +32,8 @@ export function GalleryPreview() {
             return (
               <article
                 key={item.category}
+                data-reveal-stagger
+                style={revealDelay(index, 90)}
                 className={
                   isFeature
                     ? "group overflow-hidden rounded-lg border border-accent bg-card shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg lg:col-span-2 lg:row-span-2"

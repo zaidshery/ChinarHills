@@ -1,6 +1,7 @@
 import { CalendarCheck, FileText, PhoneCall } from "lucide-react";
 import { BrandDivider } from "@/components/brand/BrandDivider";
 import { CTAButton } from "@/components/brand/CTAButton";
+import { revealDelay } from "@/lib/reveal";
 
 export function LeadCTA() {
   return (
@@ -12,12 +13,16 @@ export function LeadCTA() {
             className="absolute right-0 top-0 h-full w-1/2 bg-[linear-gradient(135deg,rgba(200,162,90,0.22),transparent_55%)]"
           />
           <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
-            <div className="max-w-2xl">
+            <div
+              data-reveal-stagger
+              style={revealDelay(0)}
+              className="max-w-2xl"
+            >
               <BrandDivider className="mb-6" />
               <p className="mb-3 text-sm font-semibold uppercase text-accent">
                 Enquiry
               </p>
-              <h2 className="text-4xl leading-tight text-white md:text-5xl">
+              <h2 className="text-4xl leading-tight !text-white md:text-5xl">
                 Plan a Refined Site Visit
               </h2>
               <p className="mt-5 text-base leading-8 text-white">
@@ -25,8 +30,12 @@ export function LeadCTA() {
                 confirmed, then experience Chinar Hills in person.
               </p>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3 lg:min-w-96 lg:grid-cols-1">
-              <CTAButton href="/contact">
+            <div
+              data-reveal-stagger
+              style={revealDelay(1, 120)}
+              className="grid gap-3 sm:grid-cols-3 lg:min-w-96 lg:grid-cols-1"
+            >
+              <CTAButton href="/contact" variant="secondary">
                 <CalendarCheck className="size-4" aria-hidden="true" />
                 Book Site Visit
               </CTAButton>

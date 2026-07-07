@@ -9,6 +9,7 @@ import {
 import { AmenityCard } from "@/components/brand/AmenityCard";
 import { SectionHeading } from "@/components/brand/SectionHeading";
 import { amenitiesPreview } from "@/data/site-content";
+import { revealDelay } from "@/lib/reveal";
 
 const amenityIcons = [Trees, Route, Lightbulb, ShieldCheck, Users, CircleCheck];
 
@@ -27,14 +28,19 @@ export function AmenitiesPreview() {
             const Icon = amenityIcons[index];
 
             return (
-              <AmenityCard
+              <div
                 key={amenity.title}
-                title={amenity.title}
-                description={amenity.description}
-                imageSrc={amenity.imageSrc}
-                imageAlt={amenity.imageAlt}
-                icon={<Icon className="size-5" aria-hidden="true" />}
-              />
+                data-reveal-stagger
+                style={revealDelay(index, 80)}
+              >
+                <AmenityCard
+                  title={amenity.title}
+                  description={amenity.description}
+                  imageSrc={amenity.imageSrc}
+                  imageAlt={amenity.imageAlt}
+                  icon={<Icon className="size-5" aria-hidden="true" />}
+                />
+              </div>
             );
           })}
         </div>
