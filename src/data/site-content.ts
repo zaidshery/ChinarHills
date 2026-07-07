@@ -202,10 +202,36 @@ export const galleryPreview = [
 ] as const;
 
 export const locationAdvantages = [
-  "Main Bypass Road",
-  "Near Sage University",
-  "Indore connectivity",
-  "Address details available for enquiry",
+  {
+    title: "Prime Connectivity",
+    description:
+      "Direct access to Main Bypass Road for everyday travel and residential convenience.",
+  },
+  {
+    title: "Education Access",
+    description:
+      "Near Sage University, supporting family-focused planning and education access.",
+  },
+  {
+    title: "Calm Township",
+    description:
+      "A composed township environment rooted in nature, openness, and refined living.",
+  },
+  {
+    title: "Lifestyle Convenience",
+    description:
+      "Lifestyle destinations and everyday essentials can be highlighted after verification.",
+  },
+  {
+    title: "Growth Potential",
+    description:
+      "A premium address on a growing Indore corridor with long-term residential relevance.",
+  },
+  {
+    title: "Medical Access",
+    description:
+      "Healthcare references can be added here after final client confirmation.",
+  },
 ] as const;
 
 export const faqPreview = [
