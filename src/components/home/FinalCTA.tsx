@@ -1,6 +1,7 @@
-import { BrandDivider } from "@/components/brand/BrandDivider";
+import { CenteredSectionHeader } from "@/components/brand/CenteredSectionHeader";
 import { CTAButton } from "@/components/brand/CTAButton";
 import { revealDelay } from "@/lib/reveal";
+import { BadgeCheck, MessageCircle, MapPinned } from "lucide-react";
 
 export function FinalCTA() {
   return (
@@ -17,28 +18,67 @@ export function FinalCTA() {
         className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(200,162,90,0.22),transparent_34%)]"
       />
       <div className="site-container">
-        <div className="relative mx-auto max-w-3xl text-center">
+        <div className="relative mx-auto max-w-5xl text-center">
           <div data-reveal-stagger style={revealDelay(0)}>
-            <BrandDivider className="justify-center" />
+            <CenteredSectionHeader
+              eyebrow="Plan Your Visit"
+              title="See Chinar Hills before you decide."
+              description="If you are looking for a premium plot investment or a future family address in Indore, book a site visit and explore the township in person."
+              className="max-w-4xl"
+              titleClassName="text-4xl leading-tight !text-white md:text-6xl"
+              descriptionClassName="max-w-3xl text-white/[0.78]"
+              eyebrowClassName="text-accent tracking-[0.35em]"
+              ornamentClassName="justify-center"
+              accentLineClassName="bg-accent/75"
+            />
           </div>
-          <h2
+          <div
             data-reveal-stagger
-            style={revealDelay(1, 100)}
-            className="mt-8 text-4xl leading-tight !text-white md:text-6xl"
+            style={revealDelay(2, 90)}
+            className="mx-auto mt-8 grid max-w-4xl gap-4 md:grid-cols-3"
           >
-            Experience Chinar Hills in person.
-          </h2>
-          <p
+            <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-left">
+              <BadgeCheck className="size-5 text-accent-gold" />
+              <p className="mt-3 text-sm font-semibold text-white">
+                Verified details
+              </p>
+              <p className="mt-2 text-sm leading-7 text-white/70">
+                105.5 Acres township information shared clearly and honestly.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-left">
+              <MapPinned className="size-5 text-accent-gold" />
+              <p className="mt-3 text-sm font-semibold text-white">
+                Indore Bypass location
+              </p>
+              <p className="mt-2 text-sm leading-7 text-white/70">
+                Near Sage University with practical road connectivity.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-4 text-left">
+              <MessageCircle className="size-5 text-accent-gold" />
+              <p className="mt-3 text-sm font-semibold text-white">
+                Enquiry-first support
+              </p>
+              <p className="mt-2 text-sm leading-7 text-white/70">
+                Book a visit, ask for the brochure, or request plot guidance.
+              </p>
+            </div>
+          </div>
+          <div
             data-reveal-stagger
-            style={revealDelay(2, 100)}
-            className="mx-auto mt-5 max-w-2xl text-base leading-8 text-white"
+            style={revealDelay(3, 100)}
+            className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
-            Visit planning is ready for the next phase once final contact
-            details are confirmed.
-          </p>
-          <div data-reveal-stagger style={revealDelay(3, 100)}>
-            <CTAButton href="/contact" variant="outline" className="mt-8">
+            <CTAButton href="/contact" variant="outline" className="min-w-44">
               Book Site Visit
+            </CTAButton>
+            <CTAButton
+              href="/plots"
+              variant="secondary"
+              className="min-w-44 bg-white text-primary-navy hover:bg-white/95"
+            >
+              View Plot Options
             </CTAButton>
           </div>
         </div>

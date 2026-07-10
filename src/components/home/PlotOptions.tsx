@@ -9,6 +9,7 @@ import {
   Route,
   Trees,
 } from "lucide-react";
+import { CenteredSectionHeader } from "@/components/brand/CenteredSectionHeader";
 import { CTAButton } from "@/components/brand/CTAButton";
 import { plotOptions } from "@/data/site-content";
 import { revealDelay } from "@/lib/reveal";
@@ -52,23 +53,13 @@ export function PlotOptions() {
       <div className="absolute inset-0 bg-brand-white/82" />
 
       <div className="site-container relative">
-        <div className="mx-auto mb-10 max-w-3xl text-center">
-          <div className="flex items-center justify-center gap-3">
-            <span className="h-px w-14 bg-accent-gold" />
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-accent-gold">
-              Plot Options
-            </p>
-            <span className="h-px w-14 bg-accent-gold" />
-          </div>
-          <h2 className="mt-5 text-4xl leading-[1.05] sm:text-5xl lg:text-6xl">
-            Build Your Future at Chinar Hills
-          </h2>
-          <p className="mt-5 text-sm leading-7 text-charcoal sm:text-base sm:leading-8">
-            Three premium plot option cards prepared for enquiries. Final
-            availability, pricing, and inventory will be updated after client
-            confirmation.
-          </p>
-        </div>
+        <CenteredSectionHeader
+          eyebrow="Plot Options"
+          title="Build Your Future at Chinar Hills"
+          description="Three premium plot option cards prepared for enquiries. Final availability, pricing, and inventory will be updated after client confirmation."
+          titleClassName="text-4xl leading-[1.05] text-primary-navy sm:text-5xl lg:text-6xl"
+          descriptionClassName="max-w-3xl text-charcoal sm:text-base sm:leading-8"
+        />
 
         <div className="grid gap-6 lg:grid-cols-3">
           {plotOptions.map((plot, index) => (

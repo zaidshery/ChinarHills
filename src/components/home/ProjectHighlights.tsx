@@ -14,7 +14,7 @@ import {
   Route,
   Trees,
 } from "lucide-react";
-import { GoldOrnament } from "@/components/brand/GoldOrnament";
+import { CenteredSectionHeader } from "@/components/brand/CenteredSectionHeader";
 import { projectHighlights } from "@/data/site-content";
 import { cn } from "@/lib/utils";
 
@@ -150,7 +150,7 @@ export function ProjectHighlights() {
     <section
       ref={sectionRef}
       id="highlights"
-      className="relative overflow-hidden bg-[#FDFBF7] py-14 sm:py-16 lg:min-h-[720px] lg:py-[4.5rem]"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#FDFBF7_0%,#FFFFFF_100%)] py-14 sm:py-16 lg:min-h-[720px] lg:py-[4.5rem]"
     >
       <div className="absolute inset-0" aria-hidden="true">
         <picture className="absolute inset-0 block">
@@ -176,8 +176,8 @@ export function ProjectHighlights() {
         <div
           aria-hidden="true"
           className={cn(
-            "absolute inset-0 bg-gradient-to-b from-white/46 via-[#FDFBF7]/24 to-[#FDFBF7]/42 transition-opacity duration-[1400ms] ease-out",
-            isVisible ? "opacity-100" : "opacity-80",
+            "absolute inset-0 bg-[linear-gradient(180deg,rgba(255,252,245,0.26)_0%,rgba(255,252,245,0.18)_16%,rgba(255,255,255,0.54)_48%,rgba(255,255,255,0.88)_100%)] transition-opacity duration-[1400ms] ease-out",
+            isVisible ? "opacity-100" : "opacity-82",
           )}
         />
       </div>
@@ -190,32 +190,23 @@ export function ProjectHighlights() {
       <div className="site-container relative z-10">
         <div
           className={cn(
-            "mx-auto max-w-4xl text-center transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100",
+            "transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100",
             isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
           )}
         >
-          <GoldOrnament className="mb-7 gap-6 [&>span]:w-20 [&>span]:bg-accent-gold/70 [&>svg]:size-6 sm:[&>span]:w-24 lg:[&>span]:w-28" />
-          <h2 className="text-5xl font-medium leading-none tracking-wide text-primary sm:text-6xl lg:text-[5rem]">
-            Project Highlights
-          </h2>
-          <div
-            aria-hidden="true"
-            className="mx-auto mt-7 flex items-center justify-center gap-4 text-accent-gold"
-          >
-            <span className="h-px w-28 bg-accent-gold/70 sm:w-40 lg:w-52" />
-            <span className="size-2.5 rotate-45 bg-accent-gold" />
-            <span className="h-px w-28 bg-accent-gold/70 sm:w-40 lg:w-52" />
-          </div>
-          <p className="mx-auto mt-7 max-w-4xl text-base leading-8 text-charcoal/78 sm:text-lg sm:leading-9">
-            105.5 acres of thoughtfully planned residential township living near
-            Sage University, Indore.
-          </p>
+          <CenteredSectionHeader
+            eyebrow="Project Highlights"
+            title="Project Highlights"
+            description="105.5 acres of thoughtfully planned residential township living near Sage University, Indore."
+            titleClassName="text-4xl leading-[0.98] text-primary-navy sm:text-6xl lg:text-7xl"
+            descriptionClassName="max-w-4xl text-charcoal/78 sm:text-lg sm:leading-9"
+          />
         </div>
       </div>
 
       <div
         className={cn(
-          "relative z-10 mt-9 transition-all duration-700 ease-out sm:mt-11 lg:mt-12 motion-reduce:translate-y-0 motion-reduce:opacity-100",
+          "relative z-10 mt-9 transition-all duration-700 ease-out sm:mt-11 lg:hidden motion-reduce:translate-y-0 motion-reduce:opacity-100",
           isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
         )}
       >
@@ -282,7 +273,7 @@ export function ProjectHighlights() {
 
       <div
         className={cn(
-          "site-container relative z-10 mt-4 flex flex-col items-center gap-7 transition-all duration-700 ease-out sm:mt-5 motion-reduce:translate-y-0 motion-reduce:opacity-100",
+          "site-container relative z-10 mt-4 flex flex-col items-center gap-7 transition-all duration-700 ease-out sm:mt-5 lg:hidden motion-reduce:translate-y-0 motion-reduce:opacity-100",
           isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
         )}
       >
@@ -339,6 +330,63 @@ export function ProjectHighlights() {
           Book Site Visit
           <ArrowRight className="size-4" aria-hidden="true" />
         </Link>
+      </div>
+
+      <div
+        className={cn(
+          "relative z-10 mt-10 hidden transition-all duration-700 ease-out lg:block motion-reduce:translate-y-0 motion-reduce:opacity-100",
+          isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+        )}
+      >
+        <div className="site-container">
+          <div className="mx-auto grid max-w-7xl gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {projectHighlights.map((highlight, index) => {
+              const Icon = highlightIcons[index] ?? CircleCheck;
+
+              return (
+                <article
+                  key={highlight.title}
+                  className="group overflow-hidden rounded-lg border border-white/65 bg-white/92 shadow-[0_14px_28px_rgba(2,19,50,0.10)] backdrop-blur-md transition-[transform,border-color,box-shadow] duration-700 ease-out hover:-translate-y-1 hover:border-accent-gold/80 hover:shadow-[0_18px_34px_rgba(2,19,50,0.16)]"
+                >
+                  <div className="relative h-44 overflow-hidden bg-mist-grey sm:h-52 xl:h-44">
+                    <Image
+                      src={highlight.imageSrc}
+                      alt={highlight.imageAlt}
+                      fill
+                      priority={index < 3}
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-primary/20 to-transparent" />
+                  </div>
+
+                  <div className="relative px-5 pb-5 pt-8 text-center sm:px-6">
+                    <div className="absolute left-1/2 top-0 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-accent-gold bg-white text-accent-gold shadow-[0_8px_18px_rgba(2,19,50,0.08)] sm:size-14">
+                      <Icon className="size-5 stroke-[1.6] sm:size-6" aria-hidden="true" />
+                    </div>
+                    <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-accent-gold">
+                      {highlight.label}
+                    </p>
+                    <h3 className="mt-2.5 text-[1.45rem] font-semibold leading-tight text-primary sm:text-[1.55rem]">
+                      {highlight.title}
+                    </h3>
+                    <div
+                      aria-hidden="true"
+                      className="mx-auto mt-3 flex items-center justify-center gap-2 text-accent-gold"
+                    >
+                      <span className="h-px w-8 bg-accent-gold/55" />
+                      <span className="size-1.5 rotate-45 bg-accent-gold" />
+                      <span className="h-px w-8 bg-accent-gold/55" />
+                    </div>
+                    <p className="mt-3.5 text-[13px] leading-6 text-charcoal/72">
+                      {highlight.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </section>
   );

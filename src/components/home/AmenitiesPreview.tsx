@@ -7,7 +7,7 @@ import {
   Users,
 } from "lucide-react";
 import { AmenityCard } from "@/components/brand/AmenityCard";
-import { SectionHeading } from "@/components/brand/SectionHeading";
+import { CenteredSectionHeader } from "@/components/brand/CenteredSectionHeader";
 import { amenitiesPreview } from "@/data/site-content";
 import { revealDelay } from "@/lib/reveal";
 
@@ -17,11 +17,12 @@ export function AmenitiesPreview() {
   return (
     <section id="amenities" className="section-y bg-white">
       <div className="site-container">
-        <SectionHeading
+        <CenteredSectionHeader
           eyebrow="Amenities Preview"
           title="Premium Township Comforts"
           description="These amenities are shown as preview content and remain pending final client confirmation."
-          align="center"
+          titleClassName="text-4xl leading-tight text-primary-navy md:text-5xl"
+          descriptionClassName="text-muted-foreground"
         />
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {amenitiesPreview.map((amenity, index) => {

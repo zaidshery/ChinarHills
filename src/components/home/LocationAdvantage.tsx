@@ -11,6 +11,7 @@ import {
   TrendingUp,
   Umbrella,
 } from "lucide-react";
+import { CenteredSectionHeader } from "@/components/brand/CenteredSectionHeader";
 import { cn } from "@/lib/utils";
 import { locationAdvantages, siteContent } from "@/data/site-content";
 import { revealDelay } from "@/lib/reveal";
@@ -85,7 +86,7 @@ export function LocationAdvantage() {
   return (
     <section
       id="location"
-      className="relative overflow-hidden border-y border-mist-grey/70 bg-white py-16 sm:py-20 lg:py-24"
+      className="relative overflow-hidden border-y border-mist-grey/70 bg-[linear-gradient(180deg,#FFFFFF_0%,#FCF8F0_100%)] py-16 sm:py-20 lg:py-24"
     >
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[42rem]">
         <Image
@@ -96,42 +97,24 @@ export function LocationAdvantage() {
           priority
           className="object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,248,238,0.08)_0%,rgba(255,248,238,0.24)_18%,rgba(255,255,255,0.42)_40%,rgba(255,255,255,0.68)_72%,#FFFFFF_100%)]" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,255,255,0.24)_0%,rgba(255,255,255,0.14)_18%,rgba(255,255,255,0.10)_82%,rgba(255,255,255,0.24)_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(255,255,255,0.32),transparent_30%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,252,245,0.22)_0%,rgba(255,248,238,0.34)_18%,rgba(255,252,246,0.62)_46%,rgba(255,255,255,0.88)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(255,252,245,0.30)_0%,rgba(255,252,245,0.18)_18%,rgba(255,252,245,0.14)_82%,rgba(255,252,245,0.30)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_12%,rgba(255,252,245,0.46),transparent_30%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,252,245,0.34)_0%,rgba(255,252,245,0.22)_22%,rgba(255,255,255,0.78)_68%,rgba(255,255,255,0.96)_100%)]" />
       </div>
 
       <div className="site-container relative max-w-7xl">
         <div
           data-reveal-stagger
           style={revealDelay(0)}
-          className="mx-auto max-w-5xl text-center"
         >
-          <div className="flex items-center justify-center gap-4 text-accent-gold">
-            <span className="hidden h-px w-20 bg-accent-gold sm:block" />
-            <Leaf className="size-5 animate-float-slow" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.5em] text-chinar-red sm:text-sm">
-              Location Advantage
-            </p>
-            <span className="hidden h-px w-20 bg-accent-gold sm:block" />
-          </div>
-
-          <h2 className="mx-auto mt-4 max-w-4xl text-4xl leading-[0.98] text-primary-navy sm:text-6xl lg:text-7xl">
-            Connected, Clean, Green
-            <br />
-            Bypass Living
-          </h2>
-
-          <div aria-hidden="true" className="mx-auto mt-5 flex items-center justify-center gap-3 text-accent-gold">
-            <span className="h-px w-10 bg-accent-gold" />
-            <span className="size-1.5 rotate-45 bg-accent-gold animate-pulse-ring" />
-            <span className="h-px w-10 bg-accent-gold" />
-          </div>
-
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-8 text-charcoal/80 md:text-lg">
-            Residential plots near Sage University, Indore, designed for
-            refined living, natural surroundings, and long-term value.
-          </p>
+          <CenteredSectionHeader
+            eyebrow="Location Advantage"
+            title="Connected, Clean, Green Bypass Living"
+            description="Residential plots near Sage University, Indore, designed for refined living, natural surroundings, and long-term value."
+            titleClassName="max-w-5xl text-4xl leading-[0.98] text-primary-navy sm:text-6xl lg:text-7xl"
+            descriptionClassName="max-w-3xl text-charcoal/80 md:text-lg"
+          />
         </div>
 
         <div className="mx-auto mt-9 grid max-w-6xl gap-4 md:grid-cols-3">

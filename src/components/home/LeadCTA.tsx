@@ -1,5 +1,5 @@
 import { CalendarCheck, FileText, PhoneCall } from "lucide-react";
-import { BrandDivider } from "@/components/brand/BrandDivider";
+import { CenteredSectionHeader } from "@/components/brand/CenteredSectionHeader";
 import { CTAButton } from "@/components/brand/CTAButton";
 import { revealDelay } from "@/lib/reveal";
 
@@ -18,17 +18,16 @@ export function LeadCTA() {
               style={revealDelay(0)}
               className="max-w-2xl"
             >
-              <BrandDivider className="mb-6" />
-              <p className="mb-3 text-sm font-semibold uppercase text-accent">
-                Enquiry
-              </p>
-              <h2 className="text-4xl leading-tight !text-white md:text-5xl">
-                Plan a Refined Site Visit
-              </h2>
-              <p className="mt-5 text-base leading-8 text-white">
-                Speak with the project team once final contact details are
-                confirmed, then experience Chinar Hills in person.
-              </p>
+              <CenteredSectionHeader
+                eyebrow="Enquiry"
+                title="Plan a Refined Site Visit"
+                description="Speak with the project team once final contact details are confirmed, then experience Chinar Hills in person."
+                align="left"
+                className="mx-0 max-w-none"
+                titleClassName="max-w-none text-4xl leading-tight !text-white md:text-5xl"
+                descriptionClassName="mx-0 max-w-none text-white/90"
+                eyebrowClassName="text-accent tracking-[0.35em]"
+              />
             </div>
             <div
               data-reveal-stagger
