@@ -10,11 +10,11 @@ import {
   Compass,
   ShieldCheck,
   Trees,
-  TrendingUp
+  TrendingUp,
 } from "lucide-react";
 import { GoldOrnament } from "@/components/brand/GoldOrnament";
 
-const heroImageAlt = "Chinar Hills township entrance gate — aerial view, Indore Bypass";
+const heroImageAlt = "Chinar Hills township entrance gate - aerial view, Indore Bypass";
 const heroImageSizes = "100vw";
 
 function HeroBackground() {
@@ -24,7 +24,6 @@ function HeroBackground() {
     quality: 92,
   } as const;
 
-  // Desktop: wide landscape shot (1024×576) — shows full gate & greenery panorama
   const {
     props: { srcSet: desktopSrcSet },
   } = getImageProps({
@@ -34,7 +33,6 @@ function HeroBackground() {
     height: 576,
   });
 
-  // Tablet: portrait shot (768×1024) — tighter aerial showing gate & avenue
   const {
     props: { srcSet: tabletSrcSet },
   } = getImageProps({
@@ -44,7 +42,6 @@ function HeroBackground() {
     height: 1024,
   });
 
-  // Mobile: narrow portrait shot (576×1024) — close-up of gate & lion statues
   const { props: mobileImageProps } = getImageProps({
     ...commonImageProps,
     src: "/images/chinar-hills/hero/gate-mobile-cover.jpg",
@@ -87,21 +84,10 @@ export function Hero() {
 
   return (
     <section id="home" className="relative bg-[#FDFBF7] overflow-hidden">
-
-      {/* ═══════════════ DESKTOP LAYOUT (lg+) ═══════════════
-          True split-screen: Left text panel | Right photo
-          Bottom: floating features bar with rounded corners
-      ═══════════════════════════════════════════════════════ */}
       <div className="hidden min-h-[600px] flex-col lg:flex xl:min-h-[620px] 2xl:min-h-[640px]">
-
-        {/* ── Split Row: Content Left + Photo Right ── */}
         <div className="flex flex-1 min-h-0">
-
-          {/* LEFT: Content panel - narrower, clean cream bg */}
           <div className="relative z-10 flex w-[34%] min-w-[360px] shrink-0 items-start bg-[#FDFBF7] px-8 pb-4 pt-3 shadow-[10px_0_26px_rgba(253,251,247,0.72)] xl:w-[33%] xl:px-12 xl:pt-4 2xl:w-[32%]">
             <div className="w-full max-w-sm xl:max-w-md">
-
-              {/* Location pin */}
               <div className="flex items-center gap-2 text-accent-gold">
                 <MapPin className="size-3.5 shrink-0" />
                 <span className="font-semibold text-[10px] tracking-widest uppercase font-body">
@@ -110,35 +96,37 @@ export function Hero() {
               </div>
               <div className="h-px bg-accent-gold/35 w-full mt-1.5 mb-5" />
 
-              {/* Headline */}
               <h1 className="text-[2.2rem] xl:text-[2.5rem] font-medium tracking-wide text-primary leading-[1.15] font-heading">
                 Premium Residential Plots at Chinar Hills
               </h1>
 
-              {/* Gold Ornament Divider */}
               <GoldOrnament className="my-4" />
 
-              {/* Subheadline */}
               <p className="text-[13px] xl:text-sm leading-relaxed text-charcoal/80 font-body">
                 Discover a thoughtfully planned township in a fast-growing Indore location, ideal for families and long-term investment.
               </p>
 
-              {/* 3 Highlight Badges */}
               <div className="mt-5 grid grid-cols-3 gap-2">
                 {[
                   { icon: <Leaf className="size-4 text-accent-gold" />, label: "105.5", sub: "Acres" },
                   { icon: <Home className="size-4 text-accent-gold" />, label: "Residential", sub: "Plots" },
                   { icon: <MapPin className="size-4 text-accent-gold" />, label: "Indore Bypass", sub: "Location" },
                 ].map((b) => (
-                  <div key={b.sub} className="flex flex-col items-center justify-center p-3 rounded-xl border border-[#D9D5CE] bg-white text-center gap-1.5 shadow-[0_2px_8px_rgba(2,19,50,0.04)]">
+                  <div
+                    key={b.sub}
+                    className="flex flex-col items-center justify-center p-3 rounded-xl border border-[#D9D5CE] bg-white text-center gap-1.5 shadow-[0_2px_8px_rgba(2,19,50,0.04)]"
+                  >
                     {b.icon}
-                    <span className="font-bold text-[11px] text-primary font-body leading-none">{b.label}</span>
-                    <span className="text-[9px] text-charcoal/60 font-body leading-none">{b.sub}</span>
+                    <span className="font-bold text-[11px] text-primary font-body leading-none">
+                      {b.label}
+                    </span>
+                    <span className="text-[9px] text-charcoal/60 font-body leading-none">
+                      {b.sub}
+                    </span>
                   </div>
                 ))}
               </div>
 
-              {/* CTA Buttons */}
               <div className="mt-5 flex gap-2.5">
                 <Link
                   href="#contact"
@@ -157,23 +145,17 @@ export function Hero() {
                   WhatsApp
                 </a>
               </div>
-
             </div>
           </div>
 
-          {/* RIGHT: Full-height real photo panel */}
           <div className="relative -ml-14 min-w-0 flex-1 overflow-hidden xl:-ml-24">
             <HeroBackground />
-            {/* Subtle left-edge blend from cream into photo */}
             <div className="pointer-events-none absolute inset-y-0 left-0 w-44 bg-gradient-to-r from-[#FDFBF7]/82 via-[#FDFBF7]/24 to-transparent xl:w-52 2xl:w-56" />
           </div>
-
         </div>
 
-        {/* ── BOTTOM FEATURES BAR — floating card with curved corners ── */}
         <div className="relative z-10 -mt-10 px-6 xl:-mt-12 xl:px-10">
           <div className="bg-white/98 backdrop-blur-sm rounded-2xl xl:rounded-3xl border border-[#E8E4DC] shadow-[0_-4px_30px_rgba(2,19,50,0.06),0_8px_24px_rgba(2,19,50,0.04)] overflow-hidden">
-            {/* Gold accent top line */}
             <div className="h-[3px] bg-gradient-to-r from-transparent via-accent-gold/60 to-transparent" />
             <div className="grid grid-cols-4 divide-x divide-[#EDEAD5] py-1">
               {[
@@ -187,8 +169,12 @@ export function Hero() {
                     {item.icon}
                   </div>
                   <div className="min-w-0">
-                    <h4 className="font-semibold text-primary text-[12px] font-body leading-tight">{item.title}</h4>
-                    <p className="text-[10px] text-charcoal/65 mt-0.5 leading-normal font-body">{item.desc}</p>
+                    <h4 className="font-semibold text-primary text-[12px] font-body leading-tight">
+                      {item.title}
+                    </h4>
+                    <p className="text-[10px] text-charcoal/65 mt-0.5 leading-normal font-body">
+                      {item.desc}
+                    </p>
                   </div>
                 </div>
               ))}
@@ -196,22 +182,19 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Bottom padding so bar doesn't touch next section */}
         <div className="h-7" />
-
       </div>
 
-      {/* 2. Tablet & Mobile Layout (lg:hidden) */}
-      <div className="flex w-full flex-col lg:hidden">
-        {/* Gate Image Banner at top — taller to show more of the stunning aerial */}
+      <div className="relative flex w-full flex-col lg:hidden">
         <div className="relative h-[360px] w-full overflow-hidden sm:h-[500px] md:h-[520px]">
           <HeroBackground />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent via-[#FDFBF7]/78 to-[#FDFBF7]"
+          />
         </div>
 
-        {/* Content Box below */}
         <div className="relative z-10 -mt-12 flex w-full min-w-0 flex-col items-center overflow-hidden rounded-t-[2.25rem] border-t border-accent-gold/20 bg-[#FDFBF7] px-4 pb-7 pt-7 text-center shadow-[0_-18px_38px_rgba(2,19,50,0.12)] sm:-mt-16 sm:rounded-t-[3rem] sm:px-8 sm:pb-8 sm:pt-9">
-
-          {/* Location Badge */}
           <div className="inline-flex flex-col items-center gap-1.5 pb-1">
             <div className="flex items-center gap-2 text-accent-gold">
               <MapPin className="size-4 fill-accent-gold/10" />
@@ -222,42 +205,46 @@ export function Hero() {
             <div className="h-px bg-accent-gold/45 w-full" />
           </div>
 
-          {/* Title */}
           <h1 className="mt-4 w-full max-w-[21.5rem] text-[2rem] font-medium leading-tight tracking-wide text-primary font-heading sm:max-w-2xl sm:text-4xl">
             Premium Residential Plots at Chinar Hills
           </h1>
 
-          {/* Gold Divider */}
           <GoldOrnament className="my-5" />
 
-          {/* Subheadline */}
           <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-charcoal/80 font-body">
             Discover a thoughtfully planned township in a fast-growing Indore location, ideal for families and long-term investment.
           </p>
 
-          {/* 3 Highlights Badges */}
           <div className="mt-6 grid w-full max-w-[22.5rem] grid-cols-3 gap-2.5 sm:mt-8 sm:max-w-lg sm:gap-4">
-            {/* Badge 1 */}
             <div className="flex min-w-0 flex-col items-center justify-center rounded-lg border border-accent-gold/20 bg-white/70 p-2.5 shadow-[0_4px_12px_rgba(2,19,50,0.01)] sm:p-3">
               <Leaf className="size-5 text-accent-gold fill-accent-gold/10 mb-1.5" />
-              <span className="font-bold text-[11px] sm:text-xs text-primary font-body break-words text-center">105.5</span>
-              <span className="text-[9px] sm:text-[10px] text-charcoal/70 font-body">Acres</span>
+              <span className="font-bold text-[11px] sm:text-xs text-primary font-body break-words text-center">
+                105.5
+              </span>
+              <span className="text-[9px] sm:text-[10px] text-charcoal/70 font-body">
+                Acres
+              </span>
             </div>
-            {/* Badge 2 */}
             <div className="flex min-w-0 flex-col items-center justify-center rounded-lg border border-accent-gold/20 bg-white/70 p-2.5 shadow-[0_4px_12px_rgba(2,19,50,0.01)] sm:p-3">
               <Home className="size-5 text-accent-gold fill-accent-gold/10 mb-1.5" />
-              <span className="font-bold text-[11px] sm:text-xs text-primary font-body break-words text-center">Residential</span>
-              <span className="text-[9px] sm:text-[10px] text-charcoal/70 font-body">Plots</span>
+              <span className="font-bold text-[11px] sm:text-xs text-primary font-body break-words text-center">
+                Residential
+              </span>
+              <span className="text-[9px] sm:text-[10px] text-charcoal/70 font-body">
+                Plots
+              </span>
             </div>
-            {/* Badge 3 */}
             <div className="flex min-w-0 flex-col items-center justify-center rounded-lg border border-accent-gold/20 bg-white/70 p-2.5 shadow-[0_4px_12px_rgba(2,19,50,0.01)] sm:p-3">
               <MapPin className="size-5 text-accent-gold fill-accent-gold/10 mb-1.5" />
-              <span className="font-bold text-[11px] sm:text-xs text-primary font-body break-words text-center leading-tight">Indore Bypass</span>
-              <span className="text-[9px] sm:text-[10px] text-charcoal/70 font-body">Location</span>
+              <span className="font-bold text-[11px] sm:text-xs text-primary font-body break-words text-center leading-tight">
+                Indore Bypass
+              </span>
+              <span className="text-[9px] sm:text-[10px] text-charcoal/70 font-body">
+                Location
+              </span>
             </div>
           </div>
 
-          {/* Buttons: side-by-side with a very narrow-screen fallback */}
           <div className="mt-8 grid w-full max-w-[22.5rem] grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 max-[350px]:grid-cols-1 sm:max-w-lg sm:gap-3">
             <Link
               href="#contact"
@@ -276,10 +263,8 @@ export function Hero() {
               <span className="whitespace-nowrap">WhatsApp Brochure</span>
             </a>
           </div>
-
         </div>
       </div>
-
     </section>
   );
 }

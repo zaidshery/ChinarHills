@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Camera, Construction, Images, Map } from "lucide-react";
+import { CenteredSectionHeader } from "@/components/brand/CenteredSectionHeader";
 import { galleryPreview } from "@/data/site-content";
 import { revealDelay } from "@/lib/reveal";
 
@@ -9,20 +10,13 @@ export function GalleryPreview() {
   return (
     <section id="gallery" className="section-y bg-background">
       <div className="site-container">
-        <div className="mx-auto max-w-3xl text-center">
-          <div className="mx-auto max-w-2xl">
-            <p className="mb-3 text-sm font-semibold uppercase text-chinar-red">
-              Gallery Preview
-            </p>
-            <h2 className="text-4xl leading-tight md:text-5xl">
-              Prepared for Future Project Visuals
-            </h2>
-            <p className="mt-5 text-base leading-8 text-muted-foreground">
-              A visual frame for verified project imagery, designed to receive
-              approved site, progress, amenity, and location assets later.
-            </p>
-          </div>
-        </div>
+        <CenteredSectionHeader
+          eyebrow="Gallery Preview"
+          title="Prepared for Future Project Visuals"
+          description="A visual frame for verified project imagery, designed to receive approved site, progress, amenity, and location assets later."
+          titleClassName="text-4xl leading-tight text-primary-navy md:text-5xl"
+          descriptionClassName="text-muted-foreground"
+        />
 
         <div className="mt-12 grid gap-5 lg:grid-cols-4 lg:grid-rows-2">
           {galleryPreview.map((item, index) => {

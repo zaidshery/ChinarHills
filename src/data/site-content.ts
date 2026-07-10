@@ -242,22 +242,23 @@ export const faqPreview = [
   },
   {
     question: "What is the project size?",
-    answer: "The final project size is 105.5 Acres.",
+    answer:
+      "Chinar Hills is a 105.5 Acres residential township planned for premium family living in Indore.",
   },
   {
     question: "What plot size is available?",
     answer:
-      "The confirmed client-provided plot size is 1350 sq.ft. Other sizes are pending client confirmation.",
+      "The confirmed client-provided plot size is 1350 sq.ft. Additional plot sizes can be added once the client confirms the final list.",
   },
   {
     question: "How can I book a site visit?",
     answer:
-      "The site visit CTA is prepared. Final contact and booking details are pending client confirmation.",
+      "You can book a site visit through the enquiry form or CTA once the final contact details are confirmed.",
   },
   {
     question: "Can I get the brochure on WhatsApp?",
     answer:
-      "The WhatsApp brochure CTA is prepared. Final WhatsApp number and brochure PDF are pending client confirmation.",
+      "Yes, the WhatsApp brochure flow is planned. The final WhatsApp number and brochure PDF will be added after client confirmation.",
   },
 ] as const;
 
