@@ -23,7 +23,7 @@ export function FinalCTA() {
             <CenteredSectionHeader
               eyebrow="Plan Your Visit"
               title="See Chinar Hills before you decide."
-              description="If you are looking for a premium plot investment or a future family address in Indore, book a site visit and explore the township in person."
+              description="If you are exploring a residential plot or a future family address in Indore, book a site visit and experience the township in person."
               className="max-w-4xl"
               titleClassName="text-4xl leading-tight !text-white md:text-6xl"
               descriptionClassName="max-w-3xl text-white/[0.78]"
@@ -70,15 +70,15 @@ export function FinalCTA() {
             style={revealDelay(3, 100)}
             className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
-            <CTAButton href="/contact" variant="outline" className="min-w-44">
+            <CTAButton href="/contact?intent=site-visit" className="min-w-44 bg-chinar-red hover:bg-chinar-red/90">
               Book Site Visit
             </CTAButton>
             <CTAButton
-              href="/plots"
-              variant="secondary"
-              className="min-w-44 bg-white text-primary-navy hover:bg-white/95"
+              href="/contact?intent=whatsapp"
+              variant="outline"
+              className="min-w-44 border-white bg-transparent text-white hover:bg-white/10 hover:text-white"
             >
-              View Plot Options
+              WhatsApp Enquiry
             </CTAButton>
           </div>
         </div>

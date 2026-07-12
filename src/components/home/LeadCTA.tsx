@@ -1,4 +1,4 @@
-import { CalendarCheck, FileText, PhoneCall } from "lucide-react";
+import { CalendarCheck, FileText } from "lucide-react";
 import { CenteredSectionHeader } from "@/components/brand/CenteredSectionHeader";
 import { CTAButton } from "@/components/brand/CTAButton";
 import { revealDelay } from "@/lib/reveal";
@@ -32,19 +32,15 @@ export function LeadCTA() {
             <div
               data-reveal-stagger
               style={revealDelay(1, 120)}
-              className="grid gap-3 sm:grid-cols-3 lg:min-w-96 lg:grid-cols-1"
+              className="grid gap-3 sm:grid-cols-2 lg:min-w-96 lg:grid-cols-1"
             >
-              <CTAButton href="/contact" variant="secondary">
+              <CTAButton href="/contact?intent=site-visit">
                 <CalendarCheck className="size-4" aria-hidden="true" />
                 Book Site Visit
               </CTAButton>
-              <CTAButton href="/contact" variant="outline">
+              <CTAButton href="/contact?intent=whatsapp" variant="outline">
                 <FileText className="size-4" aria-hidden="true" />
                 WhatsApp Brochure
-              </CTAButton>
-              <CTAButton href="/contact" variant="secondary">
-                <PhoneCall className="size-4" aria-hidden="true" />
-                Contact Details Pending
               </CTAButton>
             </div>
           </div>

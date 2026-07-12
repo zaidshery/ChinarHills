@@ -59,6 +59,18 @@ const sectionSelectors = [
   ["final-cta", "#final-cta"],
 ];
 
+const publicRoutes = [
+  ["about", "/about"],
+  ["plots-page", "/plots"],
+  ["amenities-page", "/amenities"],
+  ["gallery-page", "/gallery"],
+  ["location-page", "/location"],
+  ["contact-page", "/contact?intent=site-visit&plot=1350-sq-ft"],
+  ["thank-you", "/thank-you"],
+  ["privacy-policy", "/privacy-policy"],
+  ["terms", "/terms"],
+];
+
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -193,6 +205,37 @@ async function verifyProfile(browser, profile) {
   };
 }
 
+async function verifyPublicRoute(browser, profile, [name, route]) {
+  const context = await browser.newContext(profile.options);
+  const page = await context.newPage();
+  const consoleMessages = [];
+  page.on("console", (message) => { if (message.type() === "error") consoleMessages.push(message.text()); });
+  const response = await page.goto(`${siteUrl}${route}`, { waitUntil: "networkidle", timeout: 60000 });
+  await page.waitForLoadState("domcontentloaded");
+  await page.evaluate(async () => {
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    for (let y = 0; y <= maxScroll; y += Math.max(240, window.innerHeight * 0.72)) {
+      window.scrollTo(0, y);
+      await new Promise((resolve) => window.setTimeout(resolve, 90));
+    }
+    window.scrollTo(0, 0);
+  });
+  await sleep(250);
+  const screenshotPath = join(outputDir, `${profile.name}-${name}-full-page.png`);
+  await page.screenshot({ path: screenshotPath, fullPage: true });
+  const metrics = await page.evaluate(() => ({
+    scrollWidth: document.documentElement.scrollWidth,
+    clientWidth: document.documentElement.clientWidth,
+    horizontalOverflow: document.documentElement.scrollWidth > document.documentElement.clientWidth + 1,
+    heading: document.querySelector("h1")?.textContent?.trim() ?? null,
+    h1Count: document.querySelectorAll("h1").length,
+    imageCount: document.querySelectorAll("main img").length,
+    brokenImageCount: Array.from(document.querySelectorAll("main img")).filter((image) => !image.complete || image.naturalWidth === 0).length,
+  }));
+  await context.close();
+  return { profile: profile.name, name, route, status: response?.status() ?? null, screenshot: screenshotPath, consoleMessages, metrics };
+}
+
 const browser = await chromium.launch({
   executablePath,
   headless: true,
@@ -201,12 +244,29 @@ const browser = await chromium.launch({
 
 try {
   const results = [];
+  const routeResults = [];
 
   for (const profile of profiles) {
     results.push(await verifyProfile(browser, profile));
+    for (const route of publicRoutes) {
+      routeResults.push(await verifyPublicRoute(browser, profile, route));
+    }
   }
 
-  console.log(JSON.stringify({ executablePath, siteUrl, outputDir, results }, null, 2));
+  const failures = [
+    ...results.flatMap((result) => [
+      ...(result.metrics.horizontalOverflow ? [{ profile: result.profile, issue: "homepage horizontal overflow" }] : []),
+      ...(result.metrics.hiddenRevealCount ? [{ profile: result.profile, issue: `${result.metrics.hiddenRevealCount} hidden homepage reveals` }] : []),
+    ]),
+    ...routeResults.flatMap((result) => [
+      ...(result.status !== 200 ? [{ profile: result.profile, route: result.route, issue: `HTTP ${result.status}` }] : []),
+      ...(result.metrics.horizontalOverflow ? [{ profile: result.profile, route: result.route, issue: "horizontal overflow" }] : []),
+      ...(result.metrics.h1Count !== 1 ? [{ profile: result.profile, route: result.route, issue: `${result.metrics.h1Count} h1 elements` }] : []),
+      ...(result.metrics.brokenImageCount ? [{ profile: result.profile, route: result.route, issue: `${result.metrics.brokenImageCount} broken images` }] : []),
+    ]),
+  ];
+  console.log(JSON.stringify({ executablePath, siteUrl, outputDir, homepageProfiles: results.length, publicRouteCaptures: routeResults.length, screenshotCount: results.reduce((count, result) => count + result.screenshots.length, 0) + routeResults.length, failures }, null, 2));
+  if (failures.length) process.exitCode = 1;
 } finally {
   await browser.close();
 }

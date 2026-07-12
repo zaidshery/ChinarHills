@@ -8,9 +8,6 @@ import {
   Leaf,
   Home,
   Compass,
-  ShieldCheck,
-  Trees,
-  TrendingUp,
 } from "lucide-react";
 import { GoldOrnament } from "@/components/brand/GoldOrnament";
 
@@ -80,7 +77,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 export function Hero() {
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ?? "";
   const digitsOnly = whatsappNumber.replace(/\D/g, "");
-  const whatsappHref = digitsOnly ? `https://wa.me/${digitsOnly}` : "#contact";
+  const whatsappHref = digitsOnly ? `https://wa.me/${digitsOnly}` : "/contact?intent=whatsapp";
 
   return (
     <section id="home" className="relative bg-[#FDFBF7] overflow-hidden">
@@ -103,7 +100,7 @@ export function Hero() {
               <GoldOrnament className="my-4" />
 
               <p className="text-[13px] xl:text-sm leading-relaxed text-charcoal/80 font-body">
-                Discover a thoughtfully planned township in a fast-growing Indore location, ideal for families and long-term investment.
+                Discover a thoughtfully planned township on Indore Bypass, envisioned for family-focused residential living.
               </p>
 
               <div className="mt-5 grid grid-cols-3 gap-2">
@@ -129,7 +126,7 @@ export function Hero() {
 
               <div className="mt-5 flex gap-2.5">
                 <Link
-                  href="#contact"
+                  href="/contact?intent=site-visit"
                   className="flex-1 bg-chinar-red hover:bg-chinar-red/90 text-white font-semibold uppercase tracking-wider text-[10px] py-3 rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm hover:shadow-md hover:-translate-y-0.5"
                 >
                   <Calendar className="size-3.5 shrink-0" />
@@ -159,10 +156,10 @@ export function Hero() {
             <div className="h-[3px] bg-gradient-to-r from-transparent via-accent-gold/60 to-transparent" />
             <div className="grid grid-cols-4 divide-x divide-[#EDEAD5] py-1">
               {[
-                { icon: <Compass className="size-4.5" />, title: "Thoughtful Planning", desc: "Well-planned plots with wide roads, green spaces & modern infrastructure." },
-                { icon: <ShieldCheck className="size-4.5" />, title: "Secure & Gated", desc: "24x7 security with controlled access for complete peace of mind." },
-                { icon: <Trees className="size-4.5" />, title: "Green Living", desc: "Landscaped parks, open spaces & a healthier lifestyle." },
-                { icon: <TrendingUp className="size-4.5" />, title: "Great Investment", desc: "Fast-growing location with excellent connectivity & future potential." },
+                  { icon: <Compass className="size-4.5" />, title: "Thoughtful Direction", desc: "A township-scale setting for considered residential planning." },
+                  { icon: <Home className="size-4.5" />, title: "Residential Focus", desc: "Plot-led opportunities for buyers planning a future home." },
+                  { icon: <Leaf className="size-4.5" />, title: "Nature-Inspired", desc: "A composed identity shaped around openness and natural surroundings." },
+                  { icon: <Calendar className="size-4.5" />, title: "Site Visit Support", desc: "Explore verified project information through a site-visit enquiry." },
               ].map((item) => (
                 <div key={item.title} className="flex items-start gap-3 px-5 xl:px-6 py-4">
                   <div className="size-9 rounded-lg border border-accent-gold/20 bg-[#FDFBF7] text-accent-gold flex items-center justify-center shrink-0 shadow-[0_2px_6px_rgba(200,162,90,0.10)]">
@@ -212,7 +209,7 @@ export function Hero() {
           <GoldOrnament className="my-5" />
 
           <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-charcoal/80 font-body">
-            Discover a thoughtfully planned township in a fast-growing Indore location, ideal for families and long-term investment.
+            Discover a thoughtfully planned township on Indore Bypass, envisioned for family-focused residential living.
           </p>
 
           <div className="mt-6 grid w-full max-w-[22.5rem] grid-cols-3 gap-2.5 sm:mt-8 sm:max-w-lg sm:gap-4">
@@ -247,7 +244,7 @@ export function Hero() {
 
           <div className="mt-8 grid w-full max-w-[22.5rem] grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 max-[350px]:grid-cols-1 sm:max-w-lg sm:gap-3">
             <Link
-              href="#contact"
+              href="/contact?intent=site-visit"
               className="flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-xl bg-chinar-red px-2.5 text-[9px] font-semibold uppercase tracking-[0.04em] text-white shadow-[0_10px_20px_rgba(230,69,69,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-chinar-red/90 hover:shadow-md sm:gap-2 sm:px-4 sm:text-[11px] sm:tracking-[0.08em]"
             >
               <Calendar className="size-3.5 shrink-0 sm:size-4" />

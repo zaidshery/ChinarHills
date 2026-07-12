@@ -22,6 +22,7 @@ export const siteContent = {
   location:
     "Main Bypass Road, near Sage University, Nihalpur Mundi, Kasturba Gram, Indore, Madhya Pradesh 452020, India",
   contactLabel: "Contact details pending confirmation",
+  legalEntityLabel: "Business/legal entity details pending confirmation",
   legalDisclaimer:
     "Project information is subject to final client confirmation. Pricing, legal details, approvals, and specifications will be added only after verification.",
   seoDescription:
@@ -30,11 +31,11 @@ export const siteContent = {
 
 export const navLinks = [
   { label: "Home", href: "/" },
-  { label: "Project Highlights", href: "#highlights" },
-  { label: "Amenities", href: "#amenities" },
-  { label: "Location", href: "#location" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Contact", href: "#contact" },
+  { label: "Plots", href: "/plots" },
+  { label: "Amenities", href: "/amenities" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about" },
 ] as const;
 
 export const quickLinks = [
@@ -105,26 +106,64 @@ export const projectHighlights = [
   },
 ] as const;
 
+export type PlotOption = {
+  id: string;
+  size: string;
+  title: string;
+  description: string;
+  status: "confirmed" | "pending";
+  statusLabel: string;
+  featured: boolean;
+  benefits: readonly string[];
+};
+
 export const plotOptions = [
   {
+    id: "1000-sq-ft",
     size: "1000 sq.ft",
+    title: "Compact Residential Plot",
     description:
-      "Ideal for compact family living with a refined township address.",
-    status: "Sample option pending client confirmation",
+      "A compact plot option for buyers exploring efficient family-home planning within Chinar Hills.",
+    status: "pending",
+    statusLabel: "Availability to be confirmed",
+    featured: false,
+    benefits: [
+      "Family-focused planning",
+      "Planned township setting",
+      "Site visit assistance",
+    ],
   },
   {
-    size: "1500 sq.ft",
+    id: "1350-sq-ft",
+    size: "1350 sq.ft",
+    title: "Balanced Family Plot",
     description:
-      "Balanced for comfortable residential planning and everyday ease.",
-    status: "Sample option pending client confirmation",
+      "The confirmed Chinar Hills plot size, offering a balanced foundation for comfortable residential planning.",
+    status: "confirmed",
+    statusLabel: "Confirmed plot size",
+    featured: true,
+    benefits: [
+      "Confirmed client-provided size",
+      "Suitable for family-home planning",
+      "Located within the 105.5-acre township",
+    ],
   },
   {
+    id: "1800-sq-ft",
     size: "1800 sq.ft",
+    title: "Spacious Residential Plot",
     description:
-      "Spacious option for premium living with room to plan thoughtfully.",
-    status: "Sample option pending client confirmation",
+      "A spacious enquiry option for buyers exploring additional room for future residential planning.",
+    status: "pending",
+    statusLabel: "Availability to be confirmed",
+    featured: false,
+    benefits: [
+      "Spacious planning potential",
+      "Township surroundings",
+      "Requirement-based assistance",
+    ],
   },
-] as const;
+] as const satisfies readonly PlotOption[];
 
 // Amenities are preview-only until the client confirms the final approved list.
 export const amenitiesPreview = [
