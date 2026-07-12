@@ -22,12 +22,11 @@ const drawerId = "mobile-navigation-drawer";
 
 const mobileNavLinks = [
   { label: "Home", href: "/" },
-  { label: "About Chinar Hills", href: "/about" },
-  { label: "Location", href: "/location" },
+  { label: "Plots", href: "/plots" },
   { label: "Amenities", href: "/amenities" },
   { label: "Gallery", href: "/gallery" },
-  { label: "Plot Details", href: "/plots" },
   { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about" },
 ] as const;
 
 function normalizePhoneNumber(value: string) {
@@ -45,7 +44,7 @@ export function MobileNav() {
   const pathname = usePathname();
   const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "";
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ?? "";
-  const phoneHref = `tel:${normalizePhoneNumber(contactPhone)}`;
+  const phoneHref = contactPhone ? `tel:${normalizePhoneNumber(contactPhone)}` : "/contact";
   const whatsappHref = getWhatsAppHref(whatsappNumber);
   const phoneLabel = contactPhone || siteContent.contactLabel;
   const whatsappLabel = whatsappNumber || "WhatsApp number pending confirmation";

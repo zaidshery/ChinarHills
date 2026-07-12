@@ -9,7 +9,7 @@ export function Header() {
   const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "";
   const phoneHref = contactPhone
     ? `tel:${contactPhone.replace(/[^\d+]/g, "")}`
-    : "#contact";
+    : "/contact";
 
   return (
     <header className="sticky top-0 z-50 border-b border-mist-grey/75 bg-white/98 shadow-[0_6px_18px_rgba(45,46,51,0.04)] backdrop-blur-xl lg:border-accent/30 lg:shadow-[0_8px_22px_rgba(45,46,51,0.05)]">
@@ -47,7 +47,7 @@ export function Header() {
         <div className="hidden shrink-0 items-center gap-2.5 xl:flex">
           {/* Book Site Visit Red CTA */}
           <CTAButton
-            href="#contact"
+            href="/contact?intent=site-visit"
             className="h-10 rounded-lg bg-chinar-red px-5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white shadow-[0_8px_18px_rgba(230,69,69,0.18)] hover:bg-chinar-red/90"
           >
             Book Site Visit

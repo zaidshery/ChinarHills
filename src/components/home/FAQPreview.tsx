@@ -19,7 +19,6 @@ import { revealDelay } from "@/lib/reveal";
 const plotSizeOptions = [
   "1350 sq.ft",
   "1000 sq.ft",
-  "1500 sq.ft",
   "1800 sq.ft",
   "Need guidance",
 ] as const;
@@ -31,13 +30,13 @@ const visitSteps = [
     icon: CalendarDays,
   },
   {
-    title: "We arrange your visit",
-    description: "A comfortable site visit at your convenience.",
+    title: "Request visit coordination",
+    description: "Visit details can be reviewed after contact integration is confirmed.",
     icon: MapPin,
   },
   {
     title: "Explore with confidence",
-    description: "Get expert guidance and all the information you need.",
+    description: "Review the site and ask for verified project information.",
     icon: Handshake,
   },
 ] as const;
@@ -100,7 +99,7 @@ export function FAQPreview() {
                 <div className="mx-auto mt-4 h-px w-16 bg-accent-gold/70 sm:mt-5 sm:w-28" />
                 <p className="mx-auto mt-3 max-w-3xl text-[0.82rem] leading-6 text-charcoal/75 sm:mt-4 sm:text-base sm:leading-8 md:text-xl">
                   Schedule a site visit, explore plot availability, and get
-                  expert guidance tailored to your needs.
+                  project guidance based on verified information.
                 </p>
               </div>
 
@@ -225,8 +224,8 @@ export function FAQPreview() {
                           i
                         </span>
                         {submitted
-                          ? "Thanks. Your enquiry is ready for the next integration step."
-                          : "Your information is secure and will not be shared."}
+                          ? "This form has not sent or stored your details. Backend integration is pending."
+                          : "Online submission is not connected yet, so this form does not send or store your details."}
                       </p>
                     </div>
                   </form>

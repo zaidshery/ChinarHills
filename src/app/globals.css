@@ -91,6 +91,12 @@ h6 {
   letter-spacing: 0;
 }
 
+/* Preserve heading contrast on explicitly white-text brand surfaces. */
+:is(h1, h2, h3, h4, h5, h6).text-white,
+.text-white :is(h1, h2, h3, h4, h5, h6) {
+  color: #FFFFFF;
+}
+
 ::selection {
   background: rgba(230, 69, 69, 0.18);
   color: var(--foreground);

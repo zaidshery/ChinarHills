@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { ChevronDown, GraduationCap, Leaf, MapPin, Route, Signpost } from "lucide-react";
+import { CTAButton } from "@/components/brand/CTAButton";
+import { PageHero } from "@/components/inner/PageHero";
+import { siteContent } from "@/data/site-content";
+
+export const metadata: Metadata = {
+  title: "Chinar Hills Location | Indore Bypass",
+  description: "Find Chinar Hills on Main Bypass Road near Sage University, Nihalpur Mundi, Kasturba Gram, Indore.",
+};
+
+const advantages = [
+  { title: "Main Bypass Road Access", description: "A verified Main Bypass Road address supporting connection toward Indore routes.", icon: Route },
+  { title: "Near Sage University", description: "The project is located near Sage University in the Indore bypass area.", icon: GraduationCap },
+  { title: "Indore Connectivity", description: "A residential location positioned in the wider Indore connectivity context.", icon: Signpost },
+  { title: "Calm Township Environment", description: "A township direction centred on open surroundings and composed residential living.", icon: Leaf },
+  { title: "Residential Corridor Context", description: "A Main Bypass Road setting for buyers exploring a future residential address.", icon: MapPin },
+] as const;
+
+export default function LocationPage() {
+  return <main>
+    <PageHero eyebrow="Location Advantage" title="A Connected Address on Indore Bypass" description="Chinar Hills is located on Main Bypass Road, near Sage University, Nihalpur Mundi, Kasturba Gram, Indore, Madhya Pradesh 452020, India." imageSrc="/images/chinar-hills/location/location-advantage-background-1920x1080.webp" imageAlt="Location approach visual for Chinar Hills near Indore Bypass" actions={<><CTAButton href="/contact?intent=site-visit" size="lg">Book a Site Visit</CTAButton><CTAButton href="/contact?intent=location" variant="outline" size="lg">Contact for Directions</CTAButton></>} />
+
+    <section className="section-y bg-white"><div className="site-container grid gap-8 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold">Verified address</p><h2 className="mt-3 text-4xl text-primary-navy sm:text-5xl">Chinar Hills, Indore</h2><p className="mt-5 text-sm leading-7 text-charcoal sm:text-base">{siteContent.location}</p></div><aside className="rounded-[1.5rem] border border-accent-gold/50 bg-[#f7f2e8] p-6"><MapPin className="size-7 text-accent-gold" aria-hidden="true" /><h2 className="mt-4 text-3xl text-primary-navy">Map Information Pending</h2><p className="mt-3 text-sm leading-7 text-charcoal">The final verified map URL or embed has not yet been supplied. We do not display inferred coordinates or an unverified map.</p><CTAButton href="/contact?intent=location" variant="outline" className="mt-5 border-primary-navy text-primary-navy">Request Directions</CTAButton></aside></div></section>
+
+    <section className="section-y bg-[#faf9f6]"><div className="site-container"><div className="mx-auto max-w-3xl text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold">Core advantages</p><h2 className="mt-3 text-4xl text-primary-navy sm:text-5xl">Location Context, Without Guesswork</h2></div><div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{advantages.map(({ title, description, icon: Icon }) => <article key={title} className="rounded-2xl border border-mist-grey bg-white p-5"><span className="flex size-11 items-center justify-center rounded-full border border-accent-gold/60 text-accent-gold"><Icon className="size-5" aria-hidden="true" /></span><h3 className="mt-4 text-2xl text-primary-navy">{title}</h3><p className="mt-3 text-sm leading-6 text-charcoal">{description}</p></article>)}</div></div></section>
+
+    <section className="section-y bg-white"><div className="site-container grid gap-8 lg:grid-cols-2"><div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold">Approach and connectivity</p><h2 className="mt-3 text-4xl text-primary-navy">Plan Your Visit with Confirmed Directions</h2><p className="mt-5 text-sm leading-7 text-charcoal">The verified location references are Main Bypass Road and Sage University. Exact route guidance should be confirmed by the project team once final contact and map details are supplied.</p></div><div><h2 className="text-4xl text-primary-navy">Location FAQ</h2><div className="mt-4 divide-y divide-mist-grey">{[["Where is Chinar Hills located?",siteContent.location],["Is Chinar Hills near Sage University?","Yes. Near Sage University is part of the verified project location information."],["Are travel distances available?","No exact distance or travel-time claims are published without verified source data."],["How can I get directions?","Send a location-assistance enquiry or request a site visit."]].map(([q,a]) => <details key={q} className="group"><summary className="flex min-h-16 cursor-pointer list-none items-center font-semibold text-primary-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-navy [&::-webkit-details-marker]:hidden">{q}<ChevronDown className="ml-auto size-5 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" /></summary><p className="pb-5 text-sm leading-6 text-charcoal">{a}</p></details>)}</div></div></div></section>
+
+    <section className="bg-primary-navy py-14 text-white"><div className="site-container flex flex-col gap-5 lg:flex-row lg:items-center"><div className="flex-1"><h2 className="text-4xl text-white">Experience the Location in Person</h2><p className="mt-3 text-sm leading-7 text-white/80">Book a site visit or contact the team for confirmed directions.</p></div><div className="flex flex-col gap-3 sm:flex-row"><CTAButton href="/contact?intent=site-visit" className="bg-chinar-red hover:bg-chinar-red/90" size="lg">Book a Site Visit</CTAButton><CTAButton href="/contact?intent=location" variant="outline" className="border-white bg-transparent text-white hover:bg-white/10 hover:text-white" size="lg">Contact for Directions</CTAButton></div></div></section>
+  </main>;
+}
