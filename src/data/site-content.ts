@@ -85,8 +85,9 @@ export const projectHighlights = [
   {
     label: "Nature",
     title: "Nature-Inspired Living",
-    imageSrc: "/images/chinar-hills/gallery/gate-original-enhanced.webp",
-    imageAlt: "Green landscaped surroundings at Chinar Hills",
+    imageSrc:
+      "/images/chinar-hills/project-highlights/chinar-hills-nature-inspired-1200x675.webp",
+    imageAlt: "Aerial view of Chinar Hills and its green landscaped surroundings",
     description:
       "A calm township direction with green open spaces and a premium residential feel.",
   },
