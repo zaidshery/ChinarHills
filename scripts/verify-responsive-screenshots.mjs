@@ -65,7 +65,7 @@ const publicRoutes = [
   ["amenities-page", "/amenities"],
   ["gallery-page", "/gallery"],
   ["location-page", "/location"],
-  ["contact-page", "/contact?intent=site-visit&plot=1350-sq-ft"],
+  ["contact-page", "/contact?intent=site-visit&plot=1500-sq-ft"],
   ["thank-you", "/thank-you"],
   ["privacy-policy", "/privacy-policy"],
   ["terms", "/terms"],

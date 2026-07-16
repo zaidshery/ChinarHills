@@ -154,21 +154,13 @@ export function ProjectHighlights() {
     >
       <div className="absolute inset-0" aria-hidden="true">
         <picture className="absolute inset-0 block">
-          <source
-            media="(min-width: 1024px)"
-            srcSet="/images/project-highlights-bg-desktop.webp"
-          />
-          <source
-            media="(min-width: 640px)"
-            srcSet="/images/project-highlights-bg-tablet.webp"
-          />
           <img
-            src="/images/project-highlights-bg-mobile.webp"
+            src="/images/chinar-hills/project-highlights/chinar-hills-aerial-2400x1350.webp"
             alt=""
             loading="lazy"
             decoding="async"
             className={cn(
-              "h-full w-full object-cover object-center transition-transform duration-[1400ms] ease-out motion-reduce:scale-100",
+              "h-full w-full object-cover object-[center_55%] transition-transform duration-[1400ms] ease-out motion-reduce:scale-100",
               isVisible ? "scale-100" : "scale-[1.04]",
             )}
           />
