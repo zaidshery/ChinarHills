@@ -10,12 +10,12 @@ type Props = { initialIntent: string; initialPlot: string };
 type Errors = Record<string, string>;
 
 const enquiryLabels: Record<(typeof enquiryTypes)[number], string> = { general: "General Enquiry", "site-visit": "Book Site Visit", "plot-enquiry": "Plot Enquiry", brochure: "Brochure Request", location: "Location Assistance" };
-const plotLabels: Record<(typeof plotInterests)[number], string> = { "1000-sq-ft": "1000 sq.ft — availability to be confirmed", "1350-sq-ft": "1350 sq.ft — confirmed plot size", "1800-sq-ft": "1800 sq.ft — availability to be confirmed", other: "Other requirement" };
+const plotLabels: Record<(typeof plotInterests)[number], string> = { "1000-sq-ft": "1000 sq.ft", "1500-sq-ft": "1500 sq.ft", "1800-sq-ft": "1800 sq.ft", other: "Other requirement" };
 const fieldClass = "min-h-12 w-full rounded-xl border border-mist-grey bg-white px-4 text-sm text-charcoal outline-none focus:border-accent-gold focus:ring-2 focus:ring-accent-gold/20";
 
 export function EnquiryForm({ initialIntent, initialPlot }: Props) {
   const intent = enquiryTypes.includes(initialIntent as (typeof enquiryTypes)[number]) ? initialIntent : "general";
-  const plot = plotInterests.includes(initialPlot as (typeof plotInterests)[number]) ? initialPlot : "1350-sq-ft";
+  const plot = plotInterests.includes(initialPlot as (typeof plotInterests)[number]) ? initialPlot : "1500-sq-ft";
   const [errors, setErrors] = useState<Errors>({});
   const [integrationMessage, setIntegrationMessage] = useState(false);
 

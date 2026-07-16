@@ -152,7 +152,7 @@ function MobilePlotAccordion({ plot, index }: { plot: Plot; index: number }) {
           <h3 className="text-[2.5rem] leading-none text-primary-navy">{plot.size}</h3>
           <p className="mt-1 truncate text-sm font-semibold text-charcoal">{plot.title}</p>
         </div>
-        <span className={`hidden rounded-full px-2 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.08em] min-[360px]:block ${plot.featured ? "bg-chinar-red text-brand-white" : "bg-[#f6f4f0] text-charcoal"}`}>{plot.featured ? "Confirmed" : "To confirm"}</span>
+        <span className={`hidden rounded-full px-2 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.08em] min-[360px]:block ${plot.featured ? "bg-chinar-red text-brand-white" : "bg-[#f6f4f0] text-charcoal"}`}>Current option</span>
         <ChevronDown className="size-5 shrink-0 text-primary-navy transition-transform group-open:rotate-180" aria-hidden="true" />
         <span className="sr-only">Toggle details for {plot.size}</span>
       </summary>

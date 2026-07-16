@@ -59,24 +59,26 @@ export const projectHighlights = [
   {
     label: "Scale",
     title: "105.5 Acres Township",
-    imageSrc: "/images/chinar-hills/hero/gate-large-desktop.webp",
-    imageAlt: "Aerial view of Chinar Hills entrance and township landscaping",
+    imageSrc: "/images/chinar-hills/project-highlights/card-one-img.png",
+    imageAlt: "Aerial top view of the 105.5-acre Chinar Hills township",
     description:
       "The primary scale anchor for Chinar Hills, designed to feel open, composed, and township-led.",
   },
   {
     label: "Plots",
     title: "Premium Residential Plots",
-    imageSrc: "/images/chinar-hills/gallery/gate-entrance.webp",
-    imageAlt: "Chinar Hills entrance gate and planned residential approach",
+    imageSrc:
+      "/images/chinar-hills/project-highlights/chinar-hills-aerial-1200x675.webp",
+    imageAlt: "Aerial view of premium residential plots at Chinar Hills",
     description:
       "Plot-led living planned for families seeking a refined address rooted in nature.",
   },
   {
     label: "Access",
     title: "Indore Bypass Connectivity",
-    imageSrc: "/images/chinar-hills/hero/gate-desktop.webp",
-    imageAlt: "Chinar Hills township approach on Indore Bypass",
+    imageSrc:
+      "/images/chinar-hills/project-highlights/Chinar_Hills_Connectivity_1200x675.webp",
+    imageAlt: "Map showing Chinar Hills connectivity to key Indore landmarks",
     description:
       "Positioned on Main Bypass Road with convenient access toward Indore city routes.",
   },
@@ -124,8 +126,8 @@ export const plotOptions = [
     title: "Compact Residential Plot",
     description:
       "A compact plot option for buyers exploring efficient family-home planning within Chinar Hills.",
-    status: "pending",
-    statusLabel: "Availability to be confirmed",
+    status: "confirmed",
+    statusLabel: "Current plot option",
     featured: false,
     benefits: [
       "Family-focused planning",
@@ -134,16 +136,16 @@ export const plotOptions = [
     ],
   },
   {
-    id: "1350-sq-ft",
-    size: "1350 sq.ft",
+    id: "1500-sq-ft",
+    size: "1500 sq.ft",
     title: "Balanced Family Plot",
     description:
-      "The confirmed Chinar Hills plot size, offering a balanced foundation for comfortable residential planning.",
+      "A balanced Chinar Hills plot option offering a thoughtful foundation for comfortable residential planning.",
     status: "confirmed",
-    statusLabel: "Confirmed plot size",
+    statusLabel: "Current plot option",
     featured: true,
     benefits: [
-      "Confirmed client-provided size",
+      "Balanced family-home planning",
       "Suitable for family-home planning",
       "Located within the 105.5-acre township",
     ],
@@ -154,8 +156,8 @@ export const plotOptions = [
     title: "Spacious Residential Plot",
     description:
       "A spacious enquiry option for buyers exploring additional room for future residential planning.",
-    status: "pending",
-    statusLabel: "Availability to be confirmed",
+    status: "confirmed",
+    statusLabel: "Current plot option",
     featured: false,
     benefits: [
       "Spacious planning potential",
@@ -287,7 +289,7 @@ export const faqPreview = [
   {
     question: "What plot size is available?",
     answer:
-      "The confirmed client-provided plot size is 1350 sq.ft. Additional plot sizes can be added once the client confirms the final list.",
+      "The current plot options are 1000, 1500, and 1800 sq.ft. Final availability, inventory, and pricing are subject to client confirmation.",
   },
   {
     question: "How can I book a site visit?",
@@ -306,7 +308,7 @@ export const pendingClientData = [
   "Final WhatsApp number",
   "Final brochure PDF",
   "Final price details",
-  "Final plot sizes apart from 1350 sq.ft",
+  "Final availability, inventory, and pricing for 1000, 1500, and 1800 sq.ft plots",
   "Final amenities list",
   "Final RERA/legal details if applicable",
   "Final gallery images",

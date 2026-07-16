@@ -466,15 +466,12 @@ Include cards for:
 
 Include plot size cards.
 
-Known client-provided plot size:
-- 1350 sq.ft
-
-Optional placeholder sizes until confirmed:
+Current plot sizes:
 - 1000 sq.ft
 - 1500 sq.ft
 - 1800 sq.ft
 
-Add code comments where sizes need client confirmation.
+Use these three plot-size options consistently across the public UI, enquiry forms, validation, database-backed workflows, admin CMS, seed data, filters, and exports. Availability, inventory, and pricing remain subject to client confirmation.
 
 Each plot card should include:
 - Plot size
@@ -888,7 +885,7 @@ Mark these as pending until confirmed:
 - Final WhatsApp number
 - Final brochure PDF
 - Final price details
-- Final plot sizes apart from 1350 sq.ft
+- Final availability, inventory, and pricing for the 1000, 1500, and 1800 sq.ft plot sizes
 - Final amenities list
 - Final RERA/legal details if applicable
 - Final gallery images

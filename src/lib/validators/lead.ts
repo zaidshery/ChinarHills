@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const enquiryTypes = ["general", "site-visit", "plot-enquiry", "brochure", "location"] as const;
-export const plotInterests = ["1000-sq-ft", "1350-sq-ft", "1800-sq-ft", "other"] as const;
+export const plotInterests = ["1000-sq-ft", "1500-sq-ft", "1800-sq-ft", "other"] as const;
 
 export const leadEnquirySchema = z.object({
   name: z.string().trim().min(2, "Enter your full name").max(80, "Name is too long"),

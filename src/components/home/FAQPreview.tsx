@@ -17,8 +17,8 @@ import { Label } from "@/components/ui/label";
 import { revealDelay } from "@/lib/reveal";
 
 const plotSizeOptions = [
-  "1350 sq.ft",
   "1000 sq.ft",
+  "1500 sq.ft",
   "1800 sq.ft",
   "Need guidance",
 ] as const;
@@ -170,7 +170,7 @@ export function FAQPreview() {
                           id="plotSize"
                           name="plotSize"
                           className="w-full bg-transparent text-sm text-charcoal outline-none"
-                          defaultValue="1350 sq.ft"
+                          defaultValue="1500 sq.ft"
                         >
                           {plotSizeOptions.map((size) => (
                             <option key={size} value={size}>
