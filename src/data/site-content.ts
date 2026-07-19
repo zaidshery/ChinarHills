@@ -29,25 +29,6 @@ export const siteContent = {
     "Premium residential township on Indore Bypass near Sage University.",
 } as const;
 
-export const navLinks = [
-  { label: "Home", href: "/" },
-  { label: "Plots", href: "/plots" },
-  { label: "Amenities", href: "/amenities" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
-  { label: "About", href: "/about" },
-] as const;
-
-export const quickLinks = [
-  { label: "About Us", href: "/about" },
-  { label: "Plots", href: "/plots" },
-  { label: "Amenities", href: "/amenities" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
-  { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms", href: "/terms" },
-] as const;
-
 export const heroHighlights = [
   "105.5 Acres Township",
   "Near Sage University",
@@ -94,16 +75,20 @@ export const projectHighlights = [
   {
     label: "Planning",
     title: "Planned Infrastructure",
-    imageSrc: "/images/chinar-hills/hero/gate-tablet.webp",
-    imageAlt: "Planned avenue and entry landscaping at Chinar Hills",
+    imageSrc:
+      "/images/chinar-hills/project-highlights/planned-infrastructure-1200x675.webp",
+    imageAlt:
+      "Tree-lined planned township road with street lights and utility infrastructure",
     description:
       "Infrastructure details will be confirmed as client-approved project data is finalized.",
   },
   {
     label: "Visit",
     title: "Site Visit Assistance",
-    imageSrc: "/images/chinar-hills/gallery/gate-thumbnail.webp",
-    imageAlt: "Chinar Hills site entrance preview for visit enquiries",
+    imageSrc:
+      "/images/chinar-hills/project-highlights/site-visit-option-09-arrival.webp",
+    imageAlt:
+      "Site representative assisting a couple during a planned township visit",
     description:
       "A site visit flow is prepared for the next phase once contact details are confirmed.",
   },
@@ -175,42 +160,42 @@ export const amenitiesPreview = [
     imageSrc: "",
     imageAlt: "Garden and park amenity at Chinar Hills",
     description:
-      "Green space preview for future confirmation in the final amenities list.",
+      "Landscaped outdoor space for relaxation, play, and everyday time in nature.",
   },
   {
     title: "Wide Roads",
     imageSrc: "",
     imageAlt: "Wide internal road amenity at Chinar Hills",
     description:
-      "Internal road details are pending final project confirmation.",
+      "A comfortable internal-road concept focused on clear residential movement.",
   },
   {
     title: "Street Lights",
     imageSrc: "",
     imageAlt: "Street lighting amenity at Chinar Hills",
     description:
-      "Lighting details are shown as a planned amenity preview pending confirmation.",
+      "A lighting concept intended to support visibility across shared township areas.",
   },
   {
     title: "Security / CCTV",
     imageSrc: "",
     imageAlt: "Security and CCTV amenity at Chinar Hills",
     description:
-      "Security features are pending final client-approved specifications.",
+      "A security category focused on considered access and community awareness.",
   },
   {
     title: "Community Hall",
     imageSrc: "",
     imageAlt: "Community hall amenity at Chinar Hills",
     description:
-      "Community space preview pending confirmation from the client.",
+      "A shared-space concept for neighbourhood gatherings and community activities.",
   },
   {
     title: "Walking / Jogging Track",
     imageSrc: "",
     imageAlt: "Walking and jogging track amenity at Chinar Hills",
     description:
-      "Lifestyle amenity preview pending final township amenity confirmation.",
+      "An outdoor movement concept for walking, jogging, and an active routine.",
   },
 ] as const;
 
@@ -242,6 +227,43 @@ export const galleryPreview = [
       "Location and approach visuals will be added after verified assets are available.",
   },
 ] as const;
+
+export const approvedGalleryItems = galleryPreview.filter((item) =>
+  Boolean(item.imageSrc.trim()),
+);
+
+export const hasApprovedGalleryMedia = approvedGalleryItems.length > 0;
+
+const primaryNavLinks = [
+  { label: "Home", href: "/" },
+  { label: "Plots", href: "/plots" },
+  { label: "Amenities", href: "/amenities" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about" },
+] as const;
+
+export const allNavLinks = primaryNavLinks;
+
+export const navLinks = primaryNavLinks.filter(
+  (link) => link.href !== "/gallery" || hasApprovedGalleryMedia,
+);
+
+const footerQuickLinks = [
+  { label: "About Us", href: "/about" },
+  { label: "Plots", href: "/plots" },
+  { label: "Amenities", href: "/amenities" },
+  { label: "Gallery", href: "/gallery" },
+  { label: "Contact", href: "/contact" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms", href: "/terms" },
+] as const;
+
+export const allQuickLinks = footerQuickLinks;
+
+export const quickLinks = footerQuickLinks.filter(
+  (link) => link.href !== "/gallery" || hasApprovedGalleryMedia,
+);
 
 export const locationAdvantages = [
   {

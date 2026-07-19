@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useState } from "react";
 import {
   Calendar,
@@ -87,20 +87,44 @@ function PlotSectionHeader() {
 }
 
 function SharedProjectImage() {
+  const alt =
+    "Chinar Hills current masterplan and future development vision comparison";
+  const mobileImage = getImageProps({
+    src: "/images/chinar-hills/plots/before-to-future-mobile.webp",
+    alt,
+    width: 1200,
+    height: 675,
+    quality: 90,
+    sizes: "calc(100vw - 32px)",
+  }).props;
+  const desktopImage = getImageProps({
+    src: "/images/chinar-hills/plots/before-to-future-desktop.webp",
+    alt: "",
+    width: 2400,
+    height: 750,
+    quality: 90,
+    sizes: "(min-width: 1280px) 1216px, calc(100vw - 48px)",
+  }).props;
+
   return (
     <div
       data-reveal-stagger
       style={revealDelay(0, 100)}
       className="relative mt-7 aspect-video overflow-hidden rounded-2xl border border-[#E5DED2] bg-white shadow-[0_8px_24px_rgba(7,26,61,0.08)] md:mt-9 md:aspect-[16/5]"
     >
-      <Image
-        src="/images/chinar-hills/hero/gate-large-desktop.webp"
-        alt="Chinar Hills township entrance gate and landscaped avenue"
-        fill
-        priority={false}
-        sizes="(min-width: 1280px) 1152px, (min-width: 768px) calc(100vw - 48px), calc(100vw - 32px)"
-        className="object-cover object-center"
-      />
+      <picture className="absolute inset-0 block">
+        <source
+          media="(min-width: 768px)"
+          srcSet={desktopImage.srcSet}
+          sizes={desktopImage.sizes}
+        />
+        {/* getImageProps keeps both art-directed sources on Next.js image optimization. */}
+        <img
+          {...mobileImage}
+          alt={alt}
+          className="size-full object-cover object-center"
+        />
+      </picture>
     </div>
   );
 }
@@ -276,13 +300,13 @@ function PlotActions({ plot }: { plot: Plot }) {
   return (
     <div className="grid gap-2.5">
       <CTAButton
-        href={`/contact?intent=site-visit&plot=${plot.id}`}
+        href={`/contact?intent=plot-enquiry&plot=${plot.id}`}
         size="lg"
         className="min-h-11 w-full bg-primary-navy text-white focus-visible:ring-2 focus-visible:ring-primary-navy focus-visible:ring-offset-2"
-        aria-label={`Book a site visit for the ${plot.size} residential plot`}
+        aria-label={`Enquire about the ${plot.size} residential plot`}
       >
         <Calendar className="size-4" aria-hidden="true" />
-        Book a Site Visit
+        Enquire About This Plot
       </CTAButton>
       <WhatsAppAction plot={plot} />
     </div>
@@ -296,7 +320,7 @@ function WhatsAppAction({ plot, compact = false }: { plot?: Plot; compact?: bool
     : "Hello, I would like help choosing the right plot at Chinar Hills.";
   const href = whatsappNumber
     ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
-    : `/contact?intent=whatsapp${plot ? `&plot=${plot.id}` : ""}`;
+    : `/contact?intent=brochure${plot ? `&plot=${plot.id}` : ""}`;
   const className = cn(
     "min-h-11 w-full border-primary-navy/70 bg-white text-primary-navy focus-visible:ring-2 focus-visible:ring-primary-navy focus-visible:ring-offset-2",
     compact && "sm:w-auto sm:min-w-56",
@@ -316,7 +340,7 @@ function WhatsAppAction({ plot, compact = false }: { plot?: Plot; compact?: bool
   return (
     <CTAButton href={href} variant="outline" size="lg" className={className}>
       <MessageCircle className="size-4" aria-hidden="true" />
-      Enquire on WhatsApp
+      Request Brochure
     </CTAButton>
   );
 }
@@ -337,7 +361,7 @@ function PlotAdvisorCTA() {
           Need Help Choosing the Right Plot?
         </h3>
         <p className="mt-1 text-xs leading-5 text-charcoal/80 sm:text-sm">
-          Our team can help you find the right plot based on your needs and availability.
+          Share your needs so the project team can discuss the most suitable current enquiry option.
         </p>
       </div>
       <WhatsAppAction compact />

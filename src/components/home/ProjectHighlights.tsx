@@ -140,7 +140,9 @@ export function ProjectHighlights() {
     const card = cardRefs.current[nextIndex];
 
     card?.scrollIntoView({
-      behavior: "smooth",
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth",
       block: "nearest",
       inline: "start",
     });
@@ -228,7 +230,6 @@ export function ProjectHighlights() {
                     src={highlight.imageSrc}
                     alt={highlight.imageAlt}
                     fill
-                    priority={index < 3}
                     sizes="(max-width: 640px) 78vw, (max-width: 1024px) 43vw, 16rem"
                     className="object-cover transition duration-500 group-hover:scale-105"
                   />
@@ -292,11 +293,18 @@ export function ProjectHighlights() {
                 aria-current={activeIndex === index ? "true" : undefined}
                 onClick={() => scrollToCard(index)}
                 className={cn(
-                  "size-3 rounded-full bg-mist-grey transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2",
-                  activeIndex === index &&
-                    "scale-110 bg-accent-gold shadow-[0_0_0_4px_rgba(200,162,90,0.16)]",
+                  "grid size-8 place-items-center rounded-full transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 motion-reduce:transition-none",
                 )}
-              />
+              >
+                <span
+                  className={cn(
+                    "size-3 rounded-full bg-mist-grey transition motion-reduce:transition-none",
+                    activeIndex === index &&
+                      "scale-110 bg-accent-gold shadow-[0_0_0_4px_rgba(200,162,90,0.16)]",
+                  )}
+                  aria-hidden="true"
+                />
+              </button>
             ))}
           </div>
 
@@ -345,7 +353,6 @@ export function ProjectHighlights() {
                       src={highlight.imageSrc}
                       alt={highlight.imageAlt}
                       fill
-                      priority={index < 3}
                       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
                       className="object-cover transition duration-500 group-hover:scale-105"
                     />

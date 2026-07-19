@@ -6,3 +6,206 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  EDITOR
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  SITE_VISIT_BOOKED
+  FOLLOW_UP
+  CONVERTED
+  LOST
+}
+
+enum LeadSource {
+  WEBSITE_HOME
+  WEBSITE_CONTACT
+}
+
+enum LeadEnquiryType {
+  GENERAL
+  SITE_VISIT
+  PLOT_ENQUIRY
+  BROCHURE
+  LOCATION
+}
+
+enum PlotStatus {
+  AVAILABLE
+  HOLD
+  BOOKED
+  SOLD
+}
+
+enum GalleryCategory {
+  SITE_PHOTOS
+  CONSTRUCTION_PROGRESS
+  AMENITIES
+  LOCATION
+  LIFESTYLE
+}
+
+enum ConstructionCategory {
+  SITE_PROGRESS
+  ROADS_INFRASTRUCTURE
+  AMENITIES
+  LANDSCAPING
+  GENERAL
+}
+
+enum SettingType {
+  STRING
+  TEXT
+  URL
+  PHONE
+  JSON
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String    @db.VarChar(100)
+  email        String    @unique @db.VarChar(254)
+  passwordHash String    @db.VarChar(255)
+  role         UserRole  @default(ADMIN)
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime? @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @db.Timestamptz(3)
+
+  @@index([role])
+  @@index([isActive])
+}
+
+model Lead {
+  id                 String          @id @default(cuid())
+  name               String          @db.VarChar(80)
+  phone              String          @db.VarChar(20)
+  email              String?         @db.VarChar(254)
+  enquiryType        LeadEnquiryType
+  plotSizeSqFt       Int
+  preferredVisitDate DateTime?       @db.Date
+  message            String?         @db.Text
+  source             LeadSource
+  consentedAt        DateTime        @db.Timestamptz(3)
+  status             LeadStatus      @default(NEW)
+  adminNotes         String?         @db.Text
+  dedupeKey          String          @unique @db.VarChar(64)
+  createdAt          DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@index([phone])
+  @@index([status])
+  @@index([source])
+  @@index([createdAt])
+  @@index([phone, createdAt])
+}
+
+model Plot {
+  id         String     @id @default(cuid())
+  plotNumber String     @unique @db.VarChar(50)
+  block      String     @db.VarChar(50)
+  sizeSqFt   Int
+  facing     String?    @db.VarChar(50)
+  price      Decimal?   @db.Decimal(12, 2)
+  status     PlotStatus @default(AVAILABLE)
+  notes      String?    @db.Text
+  createdAt  DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt  DateTime   @updatedAt @db.Timestamptz(3)
+
+  @@index([status])
+  @@index([block])
+  @@index([sizeSqFt])
+}
+
+model GalleryImage {
+  id        String          @id @default(cuid())
+  title     String          @db.VarChar(150)
+  altText   String          @db.VarChar(250)
+  imageUrl  String          @db.VarChar(2048)
+  objectKey String?         @db.VarChar(1024)
+  category  GalleryCategory
+  sortOrder Int             @default(0)
+  published Boolean         @default(false)
+  createdAt DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime        @updatedAt @db.Timestamptz(3)
+
+  @@index([category])
+  @@index([published])
+  @@index([published, sortOrder])
+}
+
+model ConstructionUpdate {
+  id          String               @id @default(cuid())
+  title       String               @db.VarChar(180)
+  description String               @db.Text
+  imageUrl    String               @db.VarChar(2048)
+  objectKey   String?              @db.VarChar(1024)
+  updateDate  DateTime             @db.Date
+  category    ConstructionCategory @default(GENERAL)
+  published   Boolean              @default(false)
+  createdAt   DateTime             @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime             @updatedAt @db.Timestamptz(3)
+
+  @@index([category])
+  @@index([published])
+  @@index([updateDate])
+}
+
+model Amenity {
+  id          String   @id @default(cuid())
+  title       String   @db.VarChar(120)
+  description String   @db.Text
+  icon        String?  @db.VarChar(100)
+  sortOrder   Int      @default(0)
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([published])
+  @@index([published, sortOrder])
+}
+
+model FAQ {
+  id        String   @id @default(cuid())
+  question  String   @db.VarChar(250)
+  answer    String   @db.Text
+  sortOrder Int      @default(0)
+  published Boolean  @default(false)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([published])
+  @@index([published, sortOrder])
+}
+
+model SiteSetting {
+  id        String      @id @default(cuid())
+  key       String      @unique @db.VarChar(120)
+  value     String      @db.Text
+  type      SettingType @default(STRING)
+  label     String?     @db.VarChar(160)
+  isPublic  Boolean     @default(false)
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime    @updatedAt @db.Timestamptz(3)
+
+  @@index([type])
+  @@index([isPublic])
+}
+
+model RateLimitBucket {
+  id              String   @id @default(cuid())
+  keyHash         String   @db.VarChar(64)
+  action          String   @db.VarChar(60)
+  windowStartedAt DateTime @db.Timestamptz(3)
+  attempts        Int      @default(1)
+  createdAt       DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime @updatedAt @db.Timestamptz(3)
+
+  @@unique([keyHash, action])
+  @@index([action, updatedAt])
+}

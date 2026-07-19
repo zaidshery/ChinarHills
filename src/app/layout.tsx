@@ -1,11 +1,26 @@
 import type { Metadata } from "next";
+import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { siteContent } from "@/data/site-content";
+import { defaultSeoDescription, getSiteUrl, openGraphImage } from "@/lib/seo";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
-const openGraphImage = "/images/chinar-hills/og/chinar-hills-og.webp";
+const siteUrl = getSiteUrl();
+
+const cormorantGaramond = Cormorant_Garamond({
+  variable: "--font-heading",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  display: "swap",
+});
+
+const montserrat = Montserrat({
+  variable: "--font-body",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -13,12 +28,11 @@ export const metadata: Metadata = {
     default: `${siteContent.name} | ${siteContent.projectArea} of Premium Township Living`,
     template: `%s | ${siteContent.name}`,
   },
-  description:
-    "Chinar Hills is a premium residential township on Indore Bypass near Sage University.",
+  description: defaultSeoDescription,
+  alternates: { canonical: "/" },
   openGraph: {
     title: `${siteContent.name} | ${siteContent.projectArea} of Premium Township Living`,
-    description:
-      "Chinar Hills is a premium residential township on Indore Bypass near Sage University.",
+    description: defaultSeoDescription,
     url: siteUrl,
     siteName: siteContent.name,
     images: [
@@ -35,8 +49,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${siteContent.name} | ${siteContent.projectArea} of Premium Township Living`,
-    description:
-      "Chinar Hills is a premium residential township on Indore Bypass near Sage University.",
+    description: defaultSeoDescription,
     images: [openGraphImage],
   },
   icons: {
@@ -84,7 +97,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="flex min-h-screen flex-col" suppressHydrationWarning>
+      <body
+        className={`${montserrat.variable} ${cormorantGaramond.variable} flex min-h-screen flex-col`}
+        suppressHydrationWarning
+      >
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />

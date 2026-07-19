@@ -1,0 +1,15 @@
+import { notFound } from "next/navigation";
+import { getPrismaClient } from "@/lib/prisma";
+import { requireAdminPage } from "@/lib/admin/authorization";
+import { updateLeadAction } from "@/server/actions/admin-cms";
+
+const statuses = ["NEW", "CONTACTED", "SITE_VISIT_BOOKED", "FOLLOW_UP", "CONVERTED", "LOST"] as const;
+
+export default async function LeadDetailPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ saved?: string; error?: string }> }) {
+  await requireAdminPage("leads:view");
+  const { id } = await params;
+  const notice = await searchParams;
+  const lead = await getPrismaClient().lead.findUnique({ where: { id } });
+  if (!lead) notFound();
+  return <main className="p-5 sm:p-7 lg:p-9"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-chinar-red">Lead detail</p><h1 className="mt-2 text-4xl text-primary-navy">{lead.name}</h1>{notice.saved ? <p role="status" className="mt-4 rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">Lead updated.</p> : null}{notice.error ? <p role="alert" className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-800">The lead could not be updated.</p> : null}<div className="mt-6 grid gap-5 lg:grid-cols-2"><section className="rounded-2xl border border-mist-grey bg-white p-5"><h2 className="text-2xl text-primary-navy">Contact and enquiry</h2><dl className="mt-4 grid gap-3 text-sm">{[["Phone", lead.phone], ["Email", lead.email || "Not provided"], ["Enquiry", lead.enquiryType], ["Plot", `${lead.plotSizeSqFt} sq.ft`], ["Source", lead.source], ["Preferred visit", lead.preferredVisitDate?.toLocaleDateString("en-IN") || "Not selected"], ["Consent recorded", lead.consentedAt.toLocaleString("en-IN")]].map(([label, value]) => <div key={label}><dt className="text-xs font-semibold uppercase tracking-wider text-charcoal/55">{label}</dt><dd className="mt-1 text-charcoal">{value}</dd></div>)}</dl>{lead.message ? <div className="mt-5 border-t border-mist-grey pt-4"><p className="text-xs font-semibold uppercase text-charcoal/55">Message</p><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-charcoal">{lead.message}</p></div> : null}</section><form action={updateLeadAction} className="rounded-2xl border border-mist-grey bg-white p-5"><input type="hidden" name="id" value={lead.id} /><h2 className="text-2xl text-primary-navy">Follow-up</h2><label className="mt-4 grid gap-2 text-sm font-semibold text-primary-navy">Status<select name="status" defaultValue={lead.status} className="min-h-11 rounded-lg border border-mist-grey px-3">{statuses.map((status) => <option key={status}>{status}</option>)}</select></label><label className="mt-4 grid gap-2 text-sm font-semibold text-primary-navy">Admin notes<textarea name="adminNotes" defaultValue={lead.adminNotes ?? ""} rows={8} maxLength={4000} className="rounded-lg border border-mist-grey p-3 font-normal text-charcoal" /></label><button className="mt-5 min-h-11 rounded-lg bg-primary-navy px-5 text-sm font-semibold text-white">Save lead</button></form></div></main>;
+}

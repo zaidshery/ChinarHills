@@ -74,11 +74,11 @@ export function FinalCTA() {
               Book Site Visit
             </CTAButton>
             <CTAButton
-              href="/contact?intent=whatsapp"
+              href="/contact?intent=brochure"
               variant="outline"
               className="min-w-44 border-white bg-transparent text-white hover:bg-white/10 hover:text-white"
             >
-              WhatsApp Enquiry
+              Request Brochure
             </CTAButton>
           </div>
         </div>

@@ -20,15 +20,6 @@ import { cn } from "@/lib/utils";
 
 const drawerId = "mobile-navigation-drawer";
 
-const mobileNavLinks = [
-  { label: "Home", href: "/" },
-  { label: "Plots", href: "/plots" },
-  { label: "Amenities", href: "/amenities" },
-  { label: "Gallery", href: "/gallery" },
-  { label: "Contact", href: "/contact" },
-  { label: "About", href: "/about" },
-] as const;
-
 function normalizePhoneNumber(value: string) {
   return value.replace(/[^\d+]/g, "");
 }
@@ -36,18 +27,18 @@ function normalizePhoneNumber(value: string) {
 function getWhatsAppHref(value: string) {
   const digitsOnly = value.replace(/\D/g, "");
 
-  return digitsOnly ? `https://wa.me/${digitsOnly}` : "/contact";
+  return digitsOnly ? `https://wa.me/${digitsOnly}` : "/contact?intent=brochure";
 }
 
-export function MobileNav() {
+export function MobileNav({ links, cmsPhone = "", cmsWhatsApp = "" }: { links: ReadonlyArray<{ label: string; href: string }>; cmsPhone?: string; cmsWhatsApp?: string }) {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "";
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() ?? "";
+  const contactPhone = cmsPhone.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
+  const whatsappNumber = cmsWhatsApp.trim() || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "";
   const phoneHref = contactPhone ? `tel:${normalizePhoneNumber(contactPhone)}` : "/contact";
   const whatsappHref = getWhatsAppHref(whatsappNumber);
   const phoneLabel = contactPhone || siteContent.contactLabel;
-  const whatsappLabel = whatsappNumber || "WhatsApp number pending confirmation";
+  const whatsappLabel = whatsappNumber || "Request project brochure";
   const closeDrawer = () => setOpen(false);
 
   return (
@@ -83,7 +74,7 @@ export function MobileNav() {
 
         <nav aria-label="Mobile primary navigation" className="mt-9">
           <ul className="grid gap-1.5">
-            {mobileNavLinks.map((link) => {
+            {links.map((link) => {
               const isActive =
                 link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
 
@@ -115,7 +106,7 @@ export function MobileNav() {
         </nav>
 
         <div className="mt-8">
-          <CTAButton href="/contact" className="h-11 w-full" onClick={closeDrawer}>
+          <CTAButton href="/contact?intent=site-visit" className="h-11 w-full" onClick={closeDrawer}>
             Book Site Visit
           </CTAButton>
         </div>
@@ -154,7 +145,7 @@ export function MobileNav() {
               </span>
               <span className="min-w-0">
                 <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-primary/55">
-                  WhatsApp
+                  {whatsappNumber ? "WhatsApp" : "Brochure"}
                 </span>
                 <span className="block break-words font-semibold leading-5">
                   {whatsappLabel}

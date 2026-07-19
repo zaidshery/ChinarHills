@@ -2,8 +2,14 @@ import type { Metadata } from "next";
 import { AlertTriangle } from "lucide-react";
 import { PageHero } from "@/components/inner/PageHero";
 import { siteContent } from "@/data/site-content";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Terms and Project Disclaimer", description: "Website terms and project-information disclaimer for Chinar Hills." };
+export const metadata: Metadata = createPageMetadata({
+  title: "Terms and Project Disclaimer",
+  description: "Website terms and project-information disclaimer for Chinar Hills.",
+  path: "/terms",
+  noIndex: process.env.RELEASE_LEGAL_CONTENT_APPROVED !== "true",
+});
 
 const terms = [
   { id: "website-use", title: "Website Use", body: "This website provides general information about Chinar Hills and related enquiry paths. Visitors should independently verify information relevant to a purchase or legal decision." },
@@ -21,9 +27,9 @@ const terms = [
 
 export default function TermsPage() {
   return <main>
-    <PageHero eyebrow="Terms and Disclaimer" title="Clear Information, Subject to Verification" description="These terms explain how Chinar Hills website and project information should be understood while final commercial, legal and specification details remain under confirmation." />
+    <PageHero eyebrow="Draft Terms and Disclaimer" title="Clear Information, Subject to Verification" description="This interim project notice is not approved legal text. Client and qualified legal review are required before production publication." />
     <section className="section-y bg-white"><div className="site-container grid gap-10 lg:grid-cols-[0.32fr_0.68fr]">
-      <aside className="lg:sticky lg:top-28 lg:self-start"><div className="rounded-2xl border border-accent-gold/50 bg-[#f7f2e8] p-5"><AlertTriangle className="size-6 text-accent-gold" aria-hidden="true" /><h2 className="mt-4 text-2xl text-primary-navy">Project Notice</h2><p className="mt-3 text-sm leading-6 text-charcoal">{siteContent.legalDisclaimer}</p><p className="mt-3 text-xs leading-5 text-charcoal/70">{siteContent.legalEntityLabel}.</p></div><nav aria-label="Terms contents" className="mt-5"><ul className="grid gap-1">{terms.map((term) => <li key={term.id}><a href={`#${term.id}`} className="flex min-h-11 items-center text-sm text-charcoal hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-navy">{term.title}</a></li>)}</ul></nav></aside>
+      <aside className="lg:sticky lg:top-28 lg:self-start"><div className="rounded-2xl border border-accent-gold/50 bg-[#f7f2e8] p-5"><AlertTriangle className="size-6 text-accent-gold" aria-hidden="true" /><h2 className="mt-4 text-2xl text-primary-navy">Legal Approval Pending</h2><p className="mt-3 text-sm leading-6 text-charcoal">{siteContent.legalDisclaimer}</p><p className="mt-3 text-xs leading-5 text-charcoal/70">Replace this draft with client-approved legal text, the responsible entity and an effective date before launch. {siteContent.legalEntityLabel}.</p></div><nav aria-label="Terms contents" className="mt-5"><ul className="grid gap-1">{terms.map((term) => <li key={term.id}><a href={`#${term.id}`} className="flex min-h-11 items-center text-sm text-charcoal hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-navy">{term.title}</a></li>)}</ul></nav></aside>
       {/* LEGAL REVIEW REQUIRED: This project disclaimer must be reviewed by qualified counsel before production launch. */}
       <article className="max-w-3xl space-y-9 text-sm leading-7 text-charcoal sm:text-base sm:leading-8">{terms.map((term) => <section key={term.id} id={term.id} className="scroll-mt-28"><h2 className="text-3xl text-primary-navy sm:text-4xl">{term.title}</h2><p className="mt-4">{term.body}</p></section>)}</article>
     </div></section>

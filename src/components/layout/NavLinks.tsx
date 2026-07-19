@@ -2,20 +2,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { navLinks } from "@/data/site-content";
 import { cn } from "@/lib/utils";
 
 type NavLinksProps = {
   className?: string;
+  links: ReadonlyArray<{ label: string; href: string }>;
 };
 
-export function NavLinks({ className }: NavLinksProps) {
+export function NavLinks({ className, links }: NavLinksProps) {
   const pathname = usePathname();
 
   return (
     <nav aria-label="Primary navigation" className={className}>
       <ul className="flex items-center justify-center gap-1 xl:gap-2">
-        {navLinks.map((link) => {
+        {links.map((link) => {
           const isActive =
             link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
 

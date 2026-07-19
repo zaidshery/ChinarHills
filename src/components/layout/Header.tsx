@@ -4,9 +4,13 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { NavLinks } from "@/components/layout/NavLinks";
 import { CTAButton } from "@/components/brand/CTAButton";
 import { GoldOrnament } from "@/components/brand/GoldOrnament";
+import { allNavLinks } from "@/data/site-content";
+import { getPublicCmsContent } from "@/lib/cms/public-content";
 
-export function Header() {
-  const contactPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ?? "";
+export async function Header() {
+  const content = await getPublicCmsContent();
+  const contactPhone = content.settings.contactPhone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
+  const links = allNavLinks.filter((link) => link.href !== "/gallery" || content.gallery.length > 0);
   const phoneHref = contactPhone
     ? `tel:${contactPhone.replace(/[^\d+]/g, "")}`
     : "/contact";
@@ -17,7 +21,7 @@ export function Header() {
       <div className="site-container grid min-h-[64px] grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 py-2 sm:min-h-[68px] xl:flex xl:min-h-[74px] xl:justify-between xl:gap-5 xl:py-2.5">
         {/* Hamburger Menu Trigger (Tablet + Mobile) */}
         <div className="flex justify-start xl:hidden">
-          <MobileNav />
+          <MobileNav links={links} cmsPhone={contactPhone} cmsWhatsApp={content.settings.whatsappNumber} />
         </div>
 
         {/* Logo Left */}
@@ -30,7 +34,7 @@ export function Header() {
         />
 
         {/* Navigation Center (Desktop only) */}
-        <NavLinks className="mx-auto hidden flex-1 justify-center xl:flex" />
+        <NavLinks links={links} className="mx-auto hidden flex-1 justify-center xl:flex" />
 
         {/* Phone CTA (Tablet + Mobile) */}
         <div className="flex justify-end xl:hidden">

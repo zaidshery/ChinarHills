@@ -82,6 +82,20 @@ async function verifyProfile(browser, profile) {
   const revealStates = [];
   const screenshots = [];
 
+  await page.addInitScript(() => {
+    window.__chinarLcpMs = null;
+
+    try {
+      new PerformanceObserver((entryList) => {
+        for (const entry of entryList.getEntries()) {
+          window.__chinarLcpMs = entry.startTime;
+        }
+      }).observe({ type: "largest-contentful-paint", buffered: true });
+    } catch {
+      // Older browsers may not expose LCP; the metric remains null in that case.
+    }
+  });
+
   page.on("console", (message) => {
     if (message.type() === "error") {
       consoleMessages.push(message.text());
@@ -96,6 +110,13 @@ async function verifyProfile(browser, profile) {
     })
     .catch(() => null);
   await sleep(900);
+
+  const initialPageMetrics = await page.evaluate(() => {
+    return {
+      h1Count: document.querySelectorAll("h1").length,
+      lcpMs: window.__chinarLcpMs ?? null,
+    };
+  });
 
   for (const [name, selector] of sectionSelectors) {
     const section = page.locator(selector).first();
@@ -150,12 +171,14 @@ async function verifyProfile(browser, profile) {
     await new Promise((resolve) => window.setTimeout(resolve, 420));
   });
   await sleep(900);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await sleep(400);
 
   const fullPagePath = join(outputDir, `${profile.name}-full-page.png`);
   await page.screenshot({ path: fullPagePath, fullPage: true });
   screenshots.push(fullPagePath);
 
-  const metrics = await page.evaluate(() => {
+  const finalPageMetrics = await page.evaluate(() => {
     const revealNodes = Array.from(document.querySelectorAll(".scroll-reveal"));
     const sections = Array.from(document.querySelectorAll("main section")).map((section) => {
       const rect = section.getBoundingClientRect();
@@ -193,6 +216,7 @@ async function verifyProfile(browser, profile) {
       sections,
     };
   });
+  const metrics = { ...initialPageMetrics, ...finalPageMetrics };
 
   await context.close();
 
@@ -257,15 +281,19 @@ try {
     ...results.flatMap((result) => [
       ...(result.metrics.horizontalOverflow ? [{ profile: result.profile, issue: "homepage horizontal overflow" }] : []),
       ...(result.metrics.hiddenRevealCount ? [{ profile: result.profile, issue: `${result.metrics.hiddenRevealCount} hidden homepage reveals` }] : []),
+      ...(result.metrics.h1Count !== 1 ? [{ profile: result.profile, issue: `${result.metrics.h1Count} homepage h1 elements` }] : []),
+      ...(result.metrics.lcpMs !== null && result.metrics.lcpMs > 2500 ? [{ profile: result.profile, issue: `homepage LCP ${Math.round(result.metrics.lcpMs)}ms` }] : []),
+      ...(result.consoleMessages.length ? [{ profile: result.profile, issue: `${result.consoleMessages.length} homepage console errors` }] : []),
     ]),
     ...routeResults.flatMap((result) => [
       ...(result.status !== 200 ? [{ profile: result.profile, route: result.route, issue: `HTTP ${result.status}` }] : []),
       ...(result.metrics.horizontalOverflow ? [{ profile: result.profile, route: result.route, issue: "horizontal overflow" }] : []),
       ...(result.metrics.h1Count !== 1 ? [{ profile: result.profile, route: result.route, issue: `${result.metrics.h1Count} h1 elements` }] : []),
       ...(result.metrics.brokenImageCount ? [{ profile: result.profile, route: result.route, issue: `${result.metrics.brokenImageCount} broken images` }] : []),
+      ...(result.consoleMessages.length ? [{ profile: result.profile, route: result.route, issue: `${result.consoleMessages.length} console errors` }] : []),
     ]),
   ];
-  console.log(JSON.stringify({ executablePath, siteUrl, outputDir, homepageProfiles: results.length, publicRouteCaptures: routeResults.length, screenshotCount: results.reduce((count, result) => count + result.screenshots.length, 0) + routeResults.length, failures }, null, 2));
+  console.log(JSON.stringify({ executablePath, siteUrl, outputDir, homepageProfiles: results.length, homepageLcpMs: Object.fromEntries(results.map((result) => [result.profile, result.metrics.lcpMs === null ? null : Math.round(result.metrics.lcpMs)])), publicRouteCaptures: routeResults.length, screenshotCount: results.reduce((count, result) => count + result.screenshots.length, 0) + routeResults.length, failures }, null, 2));
   if (failures.length) process.exitCode = 1;
 } finally {
   await browser.close();

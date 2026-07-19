@@ -3,11 +3,13 @@ import Image from "next/image";
 import { ArrowRight, Home, Leaf, MapPin, Route } from "lucide-react";
 import { CTAButton } from "@/components/brand/CTAButton";
 import { PageHero } from "@/components/inner/PageHero";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About Chinar Hills | Premium Residential Township in Indore",
+export const metadata: Metadata = createPageMetadata({
+  title: "Premium Residential Township in Indore",
   description: "Learn about Chinar Hills, a 105.5-acre residential township on Main Bypass Road near Sage University, Indore.",
-};
+  path: "/about",
+});
 
 const values = [
   { title: "Thoughtful Planning", description: "A township-scale residential setting shaped around openness and composed everyday living.", icon: Route },
