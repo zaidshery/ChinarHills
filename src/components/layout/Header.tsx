@@ -6,11 +6,24 @@ import { CTAButton } from "@/components/brand/CTAButton";
 import { GoldOrnament } from "@/components/brand/GoldOrnament";
 import { allNavLinks } from "@/data/site-content";
 import { getPublicCmsContent } from "@/lib/cms/public-content";
+import fs from "fs/promises";
+import path from "path";
 
 export async function Header() {
   const content = await getPublicCmsContent();
   const contactPhone = content.settings.contactPhone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
-  const links = allNavLinks.filter((link) => link.href !== "/gallery" || content.gallery.length > 0);
+  // Check for local gallery images in `public/chinar-hills/gallery` so the
+  // Gallery nav link appears even when CMS has no published items.
+  const publicGalleryDir = path.join(process.cwd(), "public", "chinar-hills", "gallery");
+  let localGalleryCount = 0;
+  try {
+    const files = await fs.readdir(publicGalleryDir);
+    localGalleryCount = files.filter((f) => /\.(jpe?g|png|webp|gif|avif)$/i.test(f)).length;
+  } catch (e) {
+    localGalleryCount = 0;
+  }
+
+  const links = allNavLinks.filter((link) => link.href !== "/gallery" || content.gallery.length > 0 || localGalleryCount > 0);
   const phoneHref = contactPhone
     ? `tel:${contactPhone.replace(/[^\d+]/g, "")}`
     : "/contact";
@@ -19,12 +32,13 @@ export async function Header() {
     <header className="sticky top-0 z-50 border-b border-mist-grey/75 bg-white/98 shadow-[0_6px_18px_rgba(45,46,51,0.04)] backdrop-blur-xl lg:border-accent/30 lg:shadow-[0_8px_22px_rgba(45,46,51,0.05)]">
       {/* Main header row */}
       <div className="site-container grid min-h-[64px] grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-2 py-2 sm:min-h-[68px] xl:flex xl:min-h-[74px] xl:justify-between xl:gap-5 xl:py-2.5">
-        {/* Hamburger Menu Trigger (Tablet + Mobile) */}
+        
+        {/* Mobile menu (Left on Mobile/Tablet) */}
         <div className="flex justify-start xl:hidden">
-          <MobileNav links={links} cmsPhone={contactPhone} cmsWhatsApp={content.settings.whatsappNumber} />
+           <MobileNav links={links} cmsPhone={content.settings.contactPhone || ""} cmsWhatsApp={content.settings.whatsappNumber || ""} />
         </div>
 
-        {/* Logo Left */}
+        {/* Logo Left / Center */}
         <Logo
           variant="horizontal"
           priority
@@ -34,7 +48,7 @@ export async function Header() {
         />
 
         {/* Navigation Center (Desktop only) */}
-        <NavLinks links={links} className="mx-auto hidden flex-1 justify-center xl:flex" />
+        <NavLinks links={links} className="hidden mx-auto xl:flex flex-1 justify-center" />
 
         {/* Phone CTA (Tablet + Mobile) */}
         <div className="flex justify-end xl:hidden">
@@ -46,7 +60,9 @@ export async function Header() {
             >
               <PhoneCall className="size-[21px]" aria-hidden="true" />
             </a>
-          ) : null}
+          ) : (
+            <div className="size-11" />
+          )}
         </div>
 
         {/* Action CTA Right (Desktop only) */}
