@@ -238,7 +238,7 @@ function MobilePlotAccordion({
         >
           <span className="min-w-0 flex-1">
             <span className="flex flex-wrap items-center gap-2">
-              <span className="font-heading text-[2.4rem] font-semibold leading-none text-primary-navy">
+              <span className="font-heading text-3xl font-semibold leading-none text-primary-navy">
                 {plot.size}
               </span>
               {plot.featured && <RecommendedBadge />}

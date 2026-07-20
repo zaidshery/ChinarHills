@@ -37,7 +37,7 @@ export function MobileNav({ links, cmsPhone = "", cmsWhatsApp = "" }: { links: R
   const whatsappNumber = cmsWhatsApp.trim() || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "";
   const phoneHref = contactPhone ? `tel:${normalizePhoneNumber(contactPhone)}` : "/contact";
   const whatsappHref = getWhatsAppHref(whatsappNumber);
-  const phoneLabel = contactPhone || siteContent.contactLabel;
+  const phoneLabel = contactPhone;
   const whatsappLabel = whatsappNumber || "Request project brochure";
   const closeDrawer = () => setOpen(false);
 
@@ -116,23 +116,25 @@ export function MobileNav({ links, cmsPhone = "", cmsWhatsApp = "" }: { links: R
             Contact
           </p>
           <div className="grid gap-2.5">
-            <a
-              href={phoneHref}
-              onClick={closeDrawer}
-              className="flex items-center gap-3 rounded-md bg-white/80 p-3 text-sm text-primary transition-colors hover:bg-white hover:text-[#D7262D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span className="grid size-9 place-items-center rounded-md border border-accent/35 text-primary">
-                <PhoneCall className="size-4.5" aria-hidden="true" />
-              </span>
-              <span className="min-w-0">
-                <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-primary/55">
-                  Call
+            {contactPhone ? (
+              <a
+                href={phoneHref}
+                onClick={closeDrawer}
+                className="flex items-center gap-3 rounded-md bg-white/80 p-3 text-sm text-primary transition-colors hover:bg-white hover:text-[#D7262D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <span className="grid size-9 place-items-center rounded-md border border-accent/35 text-primary">
+                  <PhoneCall className="size-4.5" aria-hidden="true" />
                 </span>
-                <span className="block break-words font-semibold leading-5">
-                  {phoneLabel}
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-primary/55">
+                    Call
+                  </span>
+                  <span className="block break-words font-semibold leading-5">
+                    {phoneLabel}
+                  </span>
                 </span>
-              </span>
-            </a>
+              </a>
+            ) : null}
             <a
               href={whatsappHref}
               target={whatsappNumber ? "_blank" : undefined}

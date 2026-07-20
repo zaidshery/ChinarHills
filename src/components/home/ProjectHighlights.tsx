@@ -33,9 +33,8 @@ export function ProjectHighlights() {
   const cardRefs = useRef<Array<HTMLLIElement | null>>([]);
   const animationFrameRef = useRef<number | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isVisible, setIsVisible] = useState(
-    () => typeof window !== "undefined" && !("IntersectionObserver" in window),
-  );
+  const [isReady, setIsReady] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
   const updateActiveIndex = useCallback(() => {
     const scroller = scrollerRef.current;
@@ -76,13 +75,22 @@ export function ProjectHighlights() {
   }, []);
 
   useEffect(() => {
+    // Avoid synchronous setState in effect to satisfy ESLint
+    const readyTimer = setTimeout(() => setIsReady(true), 0);
+    
     const section = sectionRef.current;
 
-    if (!section) {
+    const fallbackTimeout = setTimeout(() => {
+      setIsVisible(true);
+    }, 2500);
+
+    if (!section || !("IntersectionObserver" in window)) {
+      setTimeout(() => setIsVisible(true), 0);
       return;
     }
 
-    if (!("IntersectionObserver" in window)) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTimeout(() => setIsVisible(true), 0);
       return;
     }
 
@@ -91,6 +99,7 @@ export function ProjectHighlights() {
         if (entry.isIntersecting) {
           setIsVisible(true);
           observer.unobserve(entry.target);
+          clearTimeout(fallbackTimeout);
         }
       },
       {
@@ -103,6 +112,8 @@ export function ProjectHighlights() {
 
     return () => {
       observer.disconnect();
+      clearTimeout(fallbackTimeout);
+      clearTimeout(readyTimer);
     };
   }, []);
 
@@ -163,7 +174,7 @@ export function ProjectHighlights() {
             decoding="async"
             className={cn(
               "h-full w-full object-cover object-[center_55%] transition-transform duration-[1400ms] ease-out motion-reduce:scale-100",
-              isVisible ? "scale-100" : "scale-[1.04]",
+              !isReady || isVisible ? "scale-100" : "scale-[1.04]",
             )}
           />
         </picture>
@@ -171,7 +182,7 @@ export function ProjectHighlights() {
           aria-hidden="true"
           className={cn(
             "absolute inset-0 bg-[linear-gradient(180deg,rgba(255,252,245,0.26)_0%,rgba(255,252,245,0.18)_16%,rgba(255,255,255,0.54)_48%,rgba(255,255,255,0.88)_100%)] transition-opacity duration-[1400ms] ease-out",
-            isVisible ? "opacity-100" : "opacity-82",
+            !isReady || isVisible ? "opacity-100" : "opacity-82",
           )}
         />
       </div>
@@ -185,7 +196,7 @@ export function ProjectHighlights() {
         <div
           className={cn(
             "transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100",
-            isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+            !isReady || isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
           )}
         >
           <CenteredSectionHeader
@@ -201,7 +212,7 @@ export function ProjectHighlights() {
       <div
         className={cn(
           "relative z-10 mt-9 transition-all duration-700 ease-out sm:mt-11 lg:hidden motion-reduce:translate-y-0 motion-reduce:opacity-100",
-          isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
+          !isReady || isVisible ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0",
         )}
       >
         <ul
@@ -219,10 +230,10 @@ export function ProjectHighlights() {
                 }}
                 className={cn(
                   "group min-w-[78%] snap-start overflow-hidden rounded-lg border border-white/65 bg-white/88 shadow-[0_14px_28px_rgba(2,19,50,0.10)] backdrop-blur-md transition-[opacity,transform,border-color,box-shadow] duration-700 ease-out hover:-translate-y-1 hover:border-accent-gold/80 hover:shadow-[0_18px_34px_rgba(2,19,50,0.16)] sm:min-w-[43%] lg:min-w-[15.5rem] xl:min-w-[16rem] 2xl:min-w-[16.5rem] motion-reduce:translate-y-0 motion-reduce:opacity-100",
-                  isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+                  !isReady || isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
                 )}
                 style={{
-                  transitionDelay: isVisible ? `${120 + index * 90}ms` : "0ms",
+                  transitionDelay: !isReady || isVisible ? `${120 + index * 90}ms` : "0ms",
                 }}
               >
                 <div className="relative h-44 overflow-hidden bg-mist-grey sm:h-52 lg:h-40 xl:h-44">
@@ -267,7 +278,7 @@ export function ProjectHighlights() {
       <div
         className={cn(
           "site-container relative z-10 mt-4 flex flex-col items-center gap-7 transition-all duration-700 ease-out sm:mt-5 lg:hidden motion-reduce:translate-y-0 motion-reduce:opacity-100",
-          isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+          !isReady || isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
         )}
       >
         <div className="flex items-center justify-center gap-5">
@@ -335,7 +346,7 @@ export function ProjectHighlights() {
       <div
         className={cn(
           "relative z-10 mt-10 hidden transition-all duration-700 ease-out lg:block motion-reduce:translate-y-0 motion-reduce:opacity-100",
-          isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+          !isReady || isVisible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
         )}
       >
         <div className="site-container">

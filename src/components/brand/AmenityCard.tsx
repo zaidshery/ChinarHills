@@ -40,9 +40,6 @@ export function AmenityCard({
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-3 bg-[linear-gradient(135deg,rgba(2,19,50,0.04),rgba(200,162,90,0.16))] px-6 text-center text-accent-gold">
             <ImageIcon className="size-8 stroke-[1.5]" aria-hidden="true" />
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-primary-navy/70">
-              Amenity visual pending
-            </p>
           </div>
         )}
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-primary-navy/22 to-transparent" />

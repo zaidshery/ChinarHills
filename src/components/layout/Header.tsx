@@ -38,13 +38,15 @@ export async function Header() {
 
         {/* Phone CTA (Tablet + Mobile) */}
         <div className="flex justify-end xl:hidden">
-          <a
-            href={phoneHref}
-            aria-label={contactPhone ? "Call Chinar Hills" : "Contact Chinar Hills"}
-            className="grid size-11 place-items-center rounded-md text-primary transition-colors hover:bg-[#F5F7FA] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:opacity-75"
-          >
-            <PhoneCall className="size-[21px]" aria-hidden="true" />
-          </a>
+          {contactPhone ? (
+            <a
+              href={phoneHref}
+              aria-label="Call Chinar Hills"
+              className="grid size-11 place-items-center rounded-md text-primary transition-colors hover:bg-[#F5F7FA] hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring active:opacity-75"
+            >
+              <PhoneCall className="size-[21px]" aria-hidden="true" />
+            </a>
+          ) : null}
         </div>
 
         {/* Action CTA Right (Desktop only) */}

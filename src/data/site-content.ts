@@ -21,8 +21,7 @@ export const siteContent = {
     "Residential plots near Sage University, Indore, designed for refined living, natural surroundings, and long-term value.",
   location:
     "Main Bypass Road, near Sage University, Nihalpur Mundi, Kasturba Gram, Indore, Madhya Pradesh 452020, India",
-  contactLabel: "Contact details pending confirmation",
-  legalEntityLabel: "Business/legal entity details pending confirmation",
+  legalEntityLabel: "Business/legal entity details to be updated prior to launch",
   legalDisclaimer:
     "Project information is subject to final client confirmation. Pricing, legal details, approvals, and specifications will be added only after verification.",
   seoDescription:
@@ -113,7 +112,7 @@ export const plotOptions = [
     description:
       "A compact plot option for buyers exploring efficient family-home planning within Chinar Hills.",
     status: "confirmed",
-    statusLabel: "Current plot option",
+    statusLabel: "Available for enquiry",
     featured: false,
     benefits: [
       "Family-focused planning",
@@ -128,8 +127,8 @@ export const plotOptions = [
     description:
       "A balanced Chinar Hills plot option offering a thoughtful foundation for comfortable residential planning.",
     status: "confirmed",
-    statusLabel: "Current plot option",
-    featured: true,
+    statusLabel: "Available for enquiry",
+    featured: false,
     benefits: [
       "Balanced family-home planning",
       "Suitable for family-home planning",
@@ -143,7 +142,7 @@ export const plotOptions = [
     description:
       "A spacious enquiry option for buyers exploring additional room for future residential planning.",
     status: "confirmed",
-    statusLabel: "Current plot option",
+    statusLabel: "Available for enquiry",
     featured: false,
     benefits: [
       "Spacious planning potential",
@@ -236,11 +235,12 @@ export const hasApprovedGalleryMedia = approvedGalleryItems.length > 0;
 
 const primaryNavLinks = [
   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Plots", href: "/plots" },
   { label: "Amenities", href: "/amenities" },
+  { label: "Location", href: "/location" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
-  { label: "About", href: "/about" },
 ] as const;
 
 export const allNavLinks = primaryNavLinks;

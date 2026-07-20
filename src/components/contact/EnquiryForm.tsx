@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, CircleAlert, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -35,7 +36,7 @@ const plotLabels: Record<(typeof plotInterests)[number], string> = {
 };
 
 const fieldClass =
-  "min-h-12 w-full rounded-xl border border-mist-grey bg-white px-4 text-sm text-charcoal outline-none transition-colors focus:border-accent-gold focus:ring-2 focus:ring-accent-gold/20 disabled:cursor-wait disabled:opacity-70 motion-reduce:transition-none";
+  "min-h-12 w-full rounded-xl border border-mist-grey bg-white px-4 text-sm text-charcoal outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-wait disabled:opacity-70 aria-[invalid=true]:border-chinar-red aria-[invalid=true]:focus:border-chinar-red aria-[invalid=true]:focus:ring-chinar-red/20 motion-reduce:transition-none";
 
 export function EnquiryForm({ initialIntent, initialPlot, source }: Props) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -55,6 +56,9 @@ export function EnquiryForm({ initialIntent, initialPlot, source }: Props) {
     createInitialLeadFormState(intent, plot),
   );
   const [clientErrors, setClientErrors] = useState<Errors>({});
+  const [currentEnquiryType, setCurrentEnquiryType] = useState(
+    state.values.enquiryType || intent
+  );
   const idPrefix = source === "WEBSITE_HOME" ? "home-lead" : "contact-lead";
   const errors = { ...state.fieldErrors, ...clientErrors };
 
@@ -192,6 +196,7 @@ export function EnquiryForm({ initialIntent, initialPlot, source }: Props) {
             id={`${idPrefix}-enquiryType`}
             name="enquiryType"
             defaultValue={state.values.enquiryType || intent}
+            onChange={(e) => setCurrentEnquiryType(e.target.value)}
             disabled={isPending}
             className={fieldClass}
             aria-invalid={Boolean(errors.enquiryType)}
@@ -227,24 +232,26 @@ export function EnquiryForm({ initialIntent, initialPlot, source }: Props) {
         </div>
       </div>
 
-      <div className="grid gap-2">
-        <Label htmlFor={`${idPrefix}-visitDate`}>
-          Preferred visit date
-          <span className="font-normal text-charcoal/60"> (optional)</span>
-        </Label>
-        <input
-          key={state.values.visitDate}
-          id={`${idPrefix}-visitDate`}
-          name="visitDate"
-          type="date"
-          defaultValue={state.values.visitDate}
-          disabled={isPending}
-          className={fieldClass}
-          aria-invalid={Boolean(errors.visitDate)}
-          aria-describedby={errorDescription("visitDate")}
-        />
-        {error("visitDate")}
-      </div>
+      {currentEnquiryType === "site-visit" && (
+        <div className="grid gap-2">
+          <Label htmlFor={`${idPrefix}-visitDate`}>
+            Preferred visit date
+            <span className="font-normal text-charcoal/60"> (optional)</span>
+          </Label>
+          <input
+            key={state.values.visitDate}
+            id={`${idPrefix}-visitDate`}
+            name="visitDate"
+            type="date"
+            defaultValue={state.values.visitDate}
+            disabled={isPending}
+            className={fieldClass}
+            aria-invalid={Boolean(errors.visitDate)}
+            aria-describedby={errorDescription("visitDate")}
+          />
+          {error("visitDate")}
+        </div>
+      )}
 
       <div className="grid gap-2">
         <Label htmlFor={`${idPrefix}-message`}>
@@ -283,7 +290,10 @@ export function EnquiryForm({ initialIntent, initialPlot, source }: Props) {
             aria-describedby={errorDescription("consent")}
           />
           <span>
-            I consent to being contacted about this enquiry using the details provided.
+            I consent to being contacted about this enquiry using the details provided.{" "}
+            <Link href="/privacy-policy" className="underline hover:text-primary">
+              View Privacy Policy
+            </Link>
           </span>
         </label>
         {error("consent")}

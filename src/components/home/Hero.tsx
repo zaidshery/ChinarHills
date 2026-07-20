@@ -1,4 +1,5 @@
 "use client";
+"use client";
 
 import { getImageProps } from "next/image";
 import Link from "next/link";
@@ -8,6 +9,7 @@ import {
   Leaf,
   Home,
   Compass,
+  FileText,
 } from "lucide-react";
 import { GoldOrnament } from "@/components/brand/GoldOrnament";
 
@@ -146,8 +148,12 @@ export function Hero({ headline, subheadline, whatsappNumber: cmsWhatsApp }: { h
                   rel={digitsOnly ? "noreferrer" : undefined}
                   className="flex-1 bg-white hover:bg-[#FDFBF7] border border-[#D9D5CE] hover:border-accent-gold/50 text-charcoal font-semibold uppercase tracking-wider text-[10px] py-3 rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-navy focus-visible:ring-offset-2 motion-reduce:transition-none"
                 >
-                  <WhatsAppIcon className="size-3.5 text-[#25D366] shrink-0" />
-                  WhatsApp
+                  {digitsOnly ? (
+                    <WhatsAppIcon className="size-3.5 text-[#25D366] shrink-0" />
+                  ) : (
+                    <FileText className="size-3.5 text-accent-gold shrink-0" />
+                  )}
+                  {digitsOnly ? "WhatsApp" : "Brochure"}
                 </a>
               </div>
             </div>
@@ -191,7 +197,7 @@ export function Hero({ headline, subheadline, whatsappNumber: cmsWhatsApp }: { h
       </div>
 
       <div className="relative flex w-full flex-col lg:hidden">
-        <div className="relative h-[360px] w-full overflow-hidden sm:h-[500px] md:h-[520px]">
+        <div className="relative h-[280px] w-full overflow-hidden sm:h-[380px] md:h-[420px]">
           <HeroBackground />
           <div
             aria-hidden="true"
@@ -199,7 +205,7 @@ export function Hero({ headline, subheadline, whatsappNumber: cmsWhatsApp }: { h
           />
         </div>
 
-        <div className="relative z-10 -mt-12 flex w-full min-w-0 flex-col items-center overflow-hidden rounded-t-[2.25rem] border-t border-accent-gold/20 bg-[#FDFBF7] px-4 pb-7 pt-7 text-center shadow-[0_-18px_38px_rgba(2,19,50,0.12)] sm:-mt-16 sm:rounded-t-[3rem] sm:px-8 sm:pb-8 sm:pt-9">
+        <div className="relative z-10 -mt-12 flex w-full min-w-0 flex-col items-center overflow-hidden rounded-t-[2.25rem] border-t border-accent-gold/20 bg-[#FDFBF7] px-4 pb-7 pt-5 text-center shadow-[0_-18px_38px_rgba(2,19,50,0.12)] sm:-mt-16 sm:rounded-t-[3rem] sm:px-8 sm:pb-8 sm:pt-7">
           <div className="inline-flex flex-col items-center gap-1.5 pb-1">
             <div className="flex items-center gap-2 text-accent-gold">
               <MapPin className="size-4 fill-accent-gold/10" />
@@ -210,17 +216,17 @@ export function Hero({ headline, subheadline, whatsappNumber: cmsWhatsApp }: { h
             <div className="h-px bg-accent-gold/45 w-full" />
           </div>
 
-          <p aria-hidden="true" className="mt-4 w-full max-w-[21.5rem] font-heading text-[2rem] font-medium leading-tight tracking-wide text-primary sm:max-w-2xl sm:text-4xl">
+          <p aria-hidden="true" className="mt-3 w-full max-w-[21.5rem] font-heading text-3xl font-medium leading-[1.1] tracking-wide text-primary sm:max-w-2xl sm:text-[40px]">
             {headline}
           </p>
 
-          <GoldOrnament className="my-5" />
+          <GoldOrnament className="my-3.5" />
 
           <p className="max-w-2xl text-sm sm:text-base leading-relaxed text-charcoal/80 font-body">
             {subheadline}
           </p>
 
-          <div className="mt-6 grid w-full max-w-[22.5rem] grid-cols-3 gap-2.5 sm:mt-8 sm:max-w-lg sm:gap-4">
+          <div className="mt-4 grid w-full max-w-[22.5rem] grid-cols-3 gap-2.5 sm:mt-6 sm:max-w-lg sm:gap-4">
             <div className="flex min-w-0 flex-col items-center justify-center rounded-lg border border-accent-gold/20 bg-white/70 p-2.5 shadow-[0_4px_12px_rgba(2,19,50,0.01)] sm:p-3">
               <Leaf className="size-5 text-accent-gold fill-accent-gold/10 mb-1.5" />
               <span className="font-bold text-[11px] sm:text-xs text-primary font-body break-words text-center">
@@ -250,7 +256,7 @@ export function Hero({ headline, subheadline, whatsappNumber: cmsWhatsApp }: { h
             </div>
           </div>
 
-          <div className="mt-8 grid w-full max-w-[22.5rem] grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 max-[350px]:grid-cols-1 sm:max-w-lg sm:gap-3">
+          <div className="mt-5 grid w-full max-w-[22.5rem] grid-cols-[repeat(2,minmax(0,1fr))] gap-2.5 max-[350px]:grid-cols-1 sm:mt-6 sm:max-w-lg sm:gap-3">
             <Link
               href="/contact?intent=site-visit"
               className="flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-xl bg-chinar-red px-2.5 text-[9px] font-semibold uppercase tracking-[0.04em] text-white shadow-[0_10px_20px_rgba(230,69,69,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-chinar-red/90 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-navy focus-visible:ring-offset-2 sm:gap-2 sm:px-4 sm:text-[11px] sm:tracking-[0.08em] motion-reduce:transition-none"
@@ -264,8 +270,12 @@ export function Hero({ headline, subheadline, whatsappNumber: cmsWhatsApp }: { h
               rel={digitsOnly ? "noreferrer" : undefined}
               className="flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-[#D9D5CE] bg-white px-2.5 text-[9px] font-semibold uppercase tracking-[0.04em] text-charcoal shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-gold/50 hover:bg-[#FDFBF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-navy focus-visible:ring-offset-2 sm:gap-2 sm:px-4 sm:text-[11px] sm:tracking-[0.08em] motion-reduce:transition-none"
             >
-              <WhatsAppIcon className="size-3.5 shrink-0 text-[#25D366] sm:size-4" />
-              <span className="whitespace-nowrap">WhatsApp Brochure</span>
+              {digitsOnly ? (
+                <WhatsAppIcon className="size-3.5 shrink-0 text-[#25D366] sm:size-4" />
+              ) : (
+                <FileText className="size-3.5 shrink-0 text-accent-gold sm:size-4" />
+              )}
+              <span className="whitespace-nowrap">{digitsOnly ? "WhatsApp Brochure" : "Request Brochure"}</span>
             </a>
           </div>
         </div>

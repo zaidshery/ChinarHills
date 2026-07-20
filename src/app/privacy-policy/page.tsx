@@ -67,7 +67,7 @@ const policySections = [
   {
     id: "contact",
     title: "Privacy Questions",
-    body: "The final privacy contact and responsible business or legal entity are pending client confirmation. They must be published before production lead collection begins.",
+    body: "The final privacy contact and responsible business or legal entity will be updated prior to launch. They must be published before production lead collection begins.",
   },
   {
     id: "updates",

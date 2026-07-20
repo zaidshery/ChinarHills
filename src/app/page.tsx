@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { AmenitiesPreview } from "@/components/home/AmenitiesPreview";
 import { FAQPreview } from "@/components/home/FAQPreview";
 import { GalleryPreview } from "@/components/home/GalleryPreview";
@@ -26,14 +27,9 @@ export default async function Home() {
       <ScrollReveal variant="hero" rootMargin="0px 0px -8% 0px" threshold={0.08}>
         <Hero headline={content.settings.heroHeadline} subheadline={content.settings.heroSubheadline} whatsappNumber={content.settings.whatsappNumber} />
       </ScrollReveal>
-      <ScrollReveal variant="fade" delay={80}>
-        <ProjectHighlights />
-      </ScrollReveal>
+      <ProjectHighlights />
       <ScrollReveal variant="rise">
         <PlotOptions />
-      </ScrollReveal>
-      <ScrollReveal variant="slide-left">
-        <LocationAdvantage />
       </ScrollReveal>
       <ScrollReveal variant="rise">
         <AmenitiesPreview items={content.amenities} />
@@ -41,13 +37,15 @@ export default async function Home() {
       <ScrollReveal variant="zoom">
         <GalleryPreview items={content.gallery} />
       </ScrollReveal>
-      <ScrollReveal variant="cta">
-        <LeadCTA />
+      <ScrollReveal variant="slide-left">
+        <LocationAdvantage />
       </ScrollReveal>
       <ScrollReveal variant="slide-right">
         <FAQPreview items={content.faqs} />
       </ScrollReveal>
+      <ScrollReveal variant="cta">
+        <LeadCTA />
+      </ScrollReveal>
     </main>
   );
 }
-import type { Metadata } from "next";
