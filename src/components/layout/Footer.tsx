@@ -1,6 +1,5 @@
 import type { ComponentType, SVGProps } from "react";
-import Link from "next/link";
-import { ExternalLink, MapPin } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
 import { FooterNavAccordion } from "@/components/layout/FooterNavAccordion";
 import { siteContent } from "@/data/site-content";

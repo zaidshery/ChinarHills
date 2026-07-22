@@ -56,9 +56,9 @@ export function PlotsClient() {
       <section className="relative overflow-hidden bg-[#FAF8F3] pb-12 pt-6 lg:pb-16 lg:pt-8">
         <div className="site-container max-w-[82rem]">
           <div className="relative overflow-hidden rounded-[1.6rem] border border-[#E8E3DA] bg-white shadow-xl transition-all duration-300">
-            <div className="grid lg:grid-cols-12 lg:items-center">
+            <div className="grid lg:grid-cols-12 lg:items-stretch">
               {/* Left Content Panel (42% approx on desktop) */}
-              <div className="z-10 flex flex-col justify-center p-6 sm:p-8 md:p-10 lg:col-span-5 lg:p-12">
+              <div className="z-10 flex flex-col justify-center p-6 sm:p-8 md:p-10 lg:col-span-5 lg:p-12 xl:p-14">
                 <div className="inline-flex items-center gap-2">
                   <span className="h-px w-6 bg-[#C99A45]" aria-hidden="true" />
                   <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#C99A45]">
@@ -132,7 +132,7 @@ export function PlotsClient() {
               </div>
 
               {/* Right Hero Image (58% approx on desktop) */}
-              <div className="relative aspect-[3/4] w-full sm:aspect-[8/5] lg:col-span-7 lg:aspect-[12/10] xl:aspect-[12/9]">
+              <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:aspect-auto w-full lg:col-span-7 h-full min-h-[300px] sm:min-h-[400px] lg:min-h-[540px] xl:min-h-[580px] overflow-hidden">
                 <ResponsivePicture
                   desktop="/images/plots/hero/hero-family-boulevard-desktop.webp"
                   tablet="/images/plots/hero/hero-family-boulevard-tablet.webp"
@@ -141,7 +141,7 @@ export function PlotsClient() {
                   width={2400}
                   height={1000}
                   eager={true}
-                  className="size-full"
+                  className="size-full block"
                   imgClassName="size-full object-cover object-center"
                 />
               </div>
