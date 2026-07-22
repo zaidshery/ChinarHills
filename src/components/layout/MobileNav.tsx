@@ -85,9 +85,9 @@ export function MobileNav({ links, cmsPhone = "", cmsWhatsApp = "" }: { links: R
                     aria-current={isActive ? "page" : undefined}
                     onClick={closeDrawer}
                     className={cn(
-                      "flex items-center justify-between rounded-md border border-transparent px-3 py-3.5 text-[15px] font-semibold text-primary transition-colors hover:border-accent/35 hover:bg-white/80 hover:text-[#D7262D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "flex items-center justify-between rounded-md border border-transparent px-3 py-3.5 text-[15px] font-semibold text-primary transition-colors hover:border-accent/35 hover:bg-white/80 hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isActive &&
-                        "border-accent/45 bg-white text-[#D7262D] shadow-[0_8px_22px_rgba(45,46,51,0.06)]",
+                        "border-accent/45 bg-white text-chinar-red shadow-[0_8px_22px_rgba(45,46,51,0.06)]",
                     )}
                   >
                     <span>{link.label}</span>
@@ -120,7 +120,7 @@ export function MobileNav({ links, cmsPhone = "", cmsWhatsApp = "" }: { links: R
               <a
                 href={phoneHref}
                 onClick={closeDrawer}
-                className="flex items-center gap-3 rounded-md bg-white/80 p-3 text-sm text-primary transition-colors hover:bg-white hover:text-[#D7262D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex items-center gap-3 rounded-md bg-white/80 p-3 text-sm text-primary transition-colors hover:bg-white hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="grid size-9 place-items-center rounded-md border border-accent/35 text-primary">
                   <PhoneCall className="size-4.5" aria-hidden="true" />
@@ -140,7 +140,7 @@ export function MobileNav({ links, cmsPhone = "", cmsWhatsApp = "" }: { links: R
               target={whatsappNumber ? "_blank" : undefined}
               rel={whatsappNumber ? "noreferrer" : undefined}
               onClick={closeDrawer}
-              className="flex items-center gap-3 rounded-md bg-white/80 p-3 text-sm text-primary transition-colors hover:bg-white hover:text-[#D7262D] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex items-center gap-3 rounded-md bg-white/80 p-3 text-sm text-primary transition-colors hover:bg-white hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <span className="grid size-9 place-items-center rounded-md border border-accent/35 text-primary">
                 <MessageCircle className="size-4.5" aria-hidden="true" />

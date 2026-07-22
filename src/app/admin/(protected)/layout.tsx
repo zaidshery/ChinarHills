@@ -8,11 +8,13 @@ export default async function ProtectedAdminLayout({ children }: { children: Rea
   const user = await requireAdminPage("dashboard:view");
 
   return (
-    <div className="bg-[#f5f6f8] lg:flex">
-      <AdminSidebar role={user.role} />
-      <div className="min-w-0 flex-1">
-        <AdminHeader user={user} />
-        {children}
+    <div className="min-h-screen bg-[#f5f6f8] flex flex-col font-body">
+      <AdminHeader user={user} />
+      <div className="flex flex-1">
+        <AdminSidebar role={user.role} />
+        <main className="min-w-0 flex-1 p-6 lg:p-8">
+          {children}
+        </main>
       </div>
     </div>
   );

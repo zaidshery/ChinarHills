@@ -8,7 +8,7 @@ import { createPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = createPageMetadata({
   title: "Premium Residential Township in Indore",
   description: "Learn about Chinar Hills, a 105.5-acre residential township on Main Bypass Road near Sage University, Indore.",
-  path: "/about",
+  path: "/overview",
 });
 
 const values = [
@@ -18,9 +18,9 @@ const values = [
   { title: "Connected Location", description: "Positioned on Main Bypass Road near Sage University with access toward Indore.", icon: MapPin },
 ] as const;
 
-export default function AboutPage() {
+export default function OverviewPage() {
   return <main>
-    <PageHero eyebrow="About Chinar Hills" title="A Refined Residential Address Rooted in Nature" description="Chinar Hills is a 105.5-acre residential township located on Main Bypass Road near Sage University, Indore, envisioned for thoughtful residential planning, open surroundings and long-term living." imageSrc="/images/chinar-hills/gallery/gate-original-enhanced.webp" imageAlt="Landscaped Chinar Hills entrance and residential approach" actions={<><CTAButton href="/contact?intent=site-visit" size="lg">Book a Site Visit</CTAButton><CTAButton href="/plots" variant="outline" size="lg">Explore Plot Options</CTAButton></>} />
+    <PageHero eyebrow="Project Overview" title="A Refined Residential Address Rooted in Nature" description="Chinar Hills is a 105.5-acre residential township located on Main Bypass Road near Sage University, Indore, envisioned for thoughtful residential planning, open surroundings and long-term living." imageSrc="/images/chinar-hills/gallery/gate-original-enhanced.webp" imageAlt="Landscaped Chinar Hills entrance and residential approach" actions={<><CTAButton href="/contact?intent=site-visit" size="lg">Book a Site Visit</CTAButton><CTAButton href="/plots" variant="outline" size="lg">Explore Plot Options</CTAButton></>} />
 
     <section className="section-y bg-white"><div className="site-container grid items-center gap-9 lg:grid-cols-2 lg:gap-16">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[1.4rem] border border-mist-grey"><Image src="/images/project-highlights-bg-tablet.webp" alt="Chinar Hills township road and landscaped surroundings" fill sizes="(max-width: 1024px) calc(100vw - 32px), 50vw" className="object-cover" /></div>

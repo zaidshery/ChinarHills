@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { HeaderWrapper } from "@/components/layout/HeaderWrapper";
+import { FooterWrapper } from "@/components/layout/FooterWrapper";
 import { siteContent } from "@/data/site-content";
 import { defaultSeoDescription, getSiteUrl, openGraphImage } from "@/lib/seo";
 import "./globals.css";
@@ -101,9 +103,13 @@ export default function RootLayout({
         className={`${montserrat.variable} ${cormorantGaramond.variable} flex min-h-screen flex-col`}
         suppressHydrationWarning
       >
-        <Header />
+        <HeaderWrapper>
+          <Header />
+        </HeaderWrapper>
         <div className="flex-1">{children}</div>
-        <Footer />
+        <FooterWrapper>
+          <Footer />
+        </FooterWrapper>
       </body>
     </html>
   );

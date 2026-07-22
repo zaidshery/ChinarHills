@@ -5,7 +5,7 @@ import { getSiteUrl } from "@/lib/seo";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
   const content = await getPublicCmsContent();
-  const paths = ["", "/about", "/plots", "/amenities", "/location", "/contact"];
+  const paths = ["", "/overview", "/plots", "/amenities", "/location", "/contact"];
 
   if (content.gallery.length || content.construction.length) {
     paths.splice(4, 0, "/gallery");

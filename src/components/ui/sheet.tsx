@@ -71,7 +71,7 @@ function SheetContent({
         {...props}
       >
         {children}
-        <SheetPrimitive.Close className="absolute right-4 top-4 grid size-10 place-items-center rounded-md text-primary transition-colors hover:bg-[#F5F7FA] hover:text-[#D7262D] focus:outline-none focus:ring-2 focus:ring-ring disabled:pointer-events-none">
+        <SheetPrimitive.Close className="absolute right-4 top-4 grid size-10 place-items-center rounded-md text-primary transition-colors hover:bg-[#F5F7FA] hover:text-chinar-red focus:outline-none focus:ring-2 focus:ring-ring disabled:pointer-events-none">
           <X className="size-5" aria-hidden="true" />
           <span className="sr-only">Close navigation menu</span>
         </SheetPrimitive.Close>

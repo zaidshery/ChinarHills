@@ -39,7 +39,7 @@ export const projectHighlights = [
   {
     label: "Scale",
     title: "105.5 Acres Township",
-    imageSrc: "/images/chinar-hills/project-highlights/card-one-img.png",
+    imageSrc: "/images/chinar-hills/project-highlights/card-one-img.webp",
     imageAlt: "Aerial top view of the 105.5-acre Chinar Hills township",
     description:
       "The primary scale anchor for Chinar Hills, designed to feel open, composed, and township-led.",
@@ -97,10 +97,17 @@ export type PlotOption = {
   id: string;
   size: string;
   title: string;
+  tagline: string;
   description: string;
   status: "confirmed" | "pending";
   statusLabel: string;
   featured: boolean;
+  image?: {
+    desktop: string;
+    tablet: string;
+    mobile: string;
+    alt: string;
+  };
   benefits: readonly string[];
 };
 
@@ -108,12 +115,19 @@ export const plotOptions = [
   {
     id: "1000-sq-ft",
     size: "1000 sq.ft",
-    title: "Compact Residential Plot",
+    title: "Residential Plot",
+    tagline: "Ideal for compact living with smart space usage.",
     description:
       "A compact plot option for buyers exploring efficient family-home planning within Chinar Hills.",
     status: "confirmed",
     statusLabel: "Available for enquiry",
     featured: false,
+    image: {
+      desktop: "/images/plots/plots/plot-1000-concept-desktop.webp",
+      tablet: "/images/plots/plots/plot-1000-concept-tablet.webp",
+      mobile: "/images/plots/plots/plot-1000-concept-mobile.webp",
+      alt: "Conceptual compact residential plot with a family home, lawn and parking",
+    },
     benefits: [
       "Family-focused planning",
       "Planned township setting",
@@ -124,11 +138,18 @@ export const plotOptions = [
     id: "1500-sq-ft",
     size: "1500 sq.ft",
     title: "Balanced Family Plot",
+    tagline: "Perfect balance of open space and functional planning.",
     description:
       "A balanced Chinar Hills plot option offering a thoughtful foundation for comfortable residential planning.",
     status: "confirmed",
     statusLabel: "Available for enquiry",
-    featured: false,
+    featured: true,
+    image: {
+      desktop: "/images/plots/plots/plot-1500-concept-desktop.webp",
+      tablet: "/images/plots/plots/plot-1500-concept-tablet.webp",
+      mobile: "/images/plots/plots/plot-1500-concept-mobile.webp",
+      alt: "Conceptual medium residential plot with balanced open space, garden and parking",
+    },
     benefits: [
       "Balanced family-home planning",
       "Suitable for family-home planning",
@@ -139,11 +160,18 @@ export const plotOptions = [
     id: "1800-sq-ft",
     size: "1800 sq.ft",
     title: "Spacious Residential Plot",
+    tagline: "More room to design your dream home and lifestyle.",
     description:
       "A spacious enquiry option for buyers exploring additional room for future residential planning.",
     status: "confirmed",
     statusLabel: "Available for enquiry",
     featured: false,
+    image: {
+      desktop: "/images/plots/plots/plot-1800-concept-desktop.webp",
+      tablet: "/images/plots/plots/plot-1800-concept-tablet.webp",
+      mobile: "/images/plots/plots/plot-1800-concept-mobile.webp",
+      alt: "Conceptual spacious residential plot with generous landscaped open space",
+    },
     benefits: [
       "Spacious planning potential",
       "Township surroundings",
@@ -151,6 +179,132 @@ export const plotOptions = [
     ],
   },
 ] as const satisfies readonly PlotOption[];
+
+export const buyerJourneySteps = [
+  {
+    number: "01",
+    title: "Explore",
+    description:
+      "Discover plot sizes and features that fit your lifestyle and future plans.",
+  },
+  {
+    number: "02",
+    title: "Compare",
+    description:
+      "Compare options and find the perfect match for comfort, flexibility, and growth.",
+  },
+  {
+    number: "03",
+    title: "Enquire",
+    description:
+      "Share your requirements and get availability and details from our team.",
+  },
+  {
+    number: "04",
+    title: "Visit",
+    description:
+      "Walk the plots, feel the surroundings, and make a confident decision.",
+  },
+] as const;
+
+export const trustStripItems = [
+  {
+    title: "105.5 Acres",
+    subtitle: "Total Township",
+  },
+  {
+    title: "Planned Township Layout",
+    subtitle: "Infrastructure",
+  },
+  {
+    title: "Direct Project-Team Guidance",
+    subtitle: "Expert Support",
+  },
+  {
+    title: "Site Visit Assistance",
+    subtitle: "On-site Walkthroughs",
+  },
+] as const;
+
+export const plotComparisonRows = [
+  {
+    feature: "Best For",
+    compact1000: "Compact living",
+    balanced1500: "Growing families",
+    spacious1800: "Large families",
+  },
+  {
+    feature: "Outdoor Space",
+    compact1000: "Essential open space",
+    balanced1500: "Comfortable open space",
+    spacious1800: "Expansive open space",
+  },
+  {
+    feature: "Planning Flexibility",
+    compact1000: "Smart planning",
+    balanced1500: "High flexibility",
+    spacious1800: "Maximum flexibility",
+  },
+  {
+    feature: "Site Experience",
+    compact1000: "Great start",
+    balanced1500: "Well-balanced",
+    spacious1800: "Premium experience",
+  },
+] as const;
+
+export const masterplanVisuals = {
+  overview: {
+    desktop: "/images/plots/masterplan/masterplan-concept-desktop.webp",
+    tablet: "/images/plots/masterplan/masterplan-concept-tablet.webp",
+    mobile: "/images/plots/masterplan/masterplan-concept-mobile.webp",
+    alt: "Conceptual aerial overview of a planned residential plot network",
+    title: "Township overview — conceptual",
+  },
+  entrance: {
+    desktop: "/images/plots/infrastructure/entrance-boulevard-desktop.webp",
+    tablet: "/images/plots/infrastructure/entrance-boulevard-tablet.webp",
+    mobile: "/images/plots/infrastructure/entrance-boulevard-mobile.webp",
+    alt: "Landscaped entrance boulevard leading into a residential township",
+  },
+  internalRoad: {
+    desktop: "/images/plots/infrastructure/internal-road-desktop.webp",
+    tablet: "/images/plots/infrastructure/internal-road-tablet.webp",
+    mobile: "/images/plots/infrastructure/internal-road-mobile.webp",
+    alt: "Wide landscaped internal road in a planned residential township",
+  },
+};
+
+export const plotInfrastructureBadges = [
+  "Wide Internal Roads",
+  "Green Landscaped Pockets",
+  "Future-Ready Infrastructure",
+  "Serene & Secure Environment",
+] as const;
+
+export const plotLifestyleGallery = [
+  {
+    title: "Tree-lined Boulevard",
+    desktop: "/images/plots/lifestyle/tree-lined-boulevard-desktop.webp",
+    tablet: "/images/plots/lifestyle/tree-lined-boulevard-tablet.webp",
+    mobile: "/images/plots/lifestyle/tree-lined-boulevard-mobile.webp",
+    alt: "Green tree-lined boulevard with landscaped plot edges",
+  },
+  {
+    title: "Thoughtful Green Spaces",
+    desktop: "/images/plots/lifestyle/community-green-space-desktop.webp",
+    tablet: "/images/plots/lifestyle/community-green-space-tablet.webp",
+    mobile: "/images/plots/lifestyle/community-green-space-mobile.webp",
+    alt: "Timber pergola and walking path in a landscaped community garden",
+  },
+  {
+    title: "Moments That Matter",
+    desktop: "/images/plots/lifestyle/family-gardening-desktop.webp",
+    tablet: "/images/plots/lifestyle/family-gardening-tablet.webp",
+    mobile: "/images/plots/lifestyle/family-gardening-mobile.webp",
+    alt: "Indian family planting a flowering sapling together in a garden",
+  },
+] as const;
 
 // Amenities are preview-only until the client confirms the final approved list.
 export const amenitiesPreview = [
@@ -235,12 +389,12 @@ export const hasApprovedGalleryMedia = approvedGalleryItems.length > 0;
 
 const primaryNavLinks = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
   { label: "Plots", href: "/plots" },
   { label: "Amenities", href: "/amenities" },
   { label: "Location", href: "/location" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
+  { label: "Overview", href: "/overview" },
 ] as const;
 
 export const allNavLinks = primaryNavLinks;
@@ -250,11 +404,11 @@ export const navLinks = primaryNavLinks.filter(
 );
 
 const footerQuickLinks = [
-  { label: "About Us", href: "/about" },
   { label: "Plots", href: "/plots" },
   { label: "Amenities", href: "/amenities" },
   { label: "Gallery", href: "/gallery" },
   { label: "Contact", href: "/contact" },
+  { label: "Overview", href: "/overview" },
   { label: "Privacy Policy", href: "/privacy-policy" },
   { label: "Terms", href: "/terms" },
 ] as const;

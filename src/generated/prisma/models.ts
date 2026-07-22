@@ -8,13 +8,13 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/User'
-export type * from './models/Lead'
-export type * from './models/Plot'
-export type * from './models/GalleryImage'
-export type * from './models/ConstructionUpdate'
-export type * from './models/Amenity'
-export type * from './models/FAQ'
-export type * from './models/SiteSetting'
-export type * from './models/RateLimitBucket'
-export type * from './commonInputTypes'
+export type * from './models/User.ts'
+export type * from './models/Lead.ts'
+export type * from './models/Plot.ts'
+export type * from './models/GalleryImage.ts'
+export type * from './models/ConstructionUpdate.ts'
+export type * from './models/Amenity.ts'
+export type * from './models/FAQ.ts'
+export type * from './models/SiteSetting.ts'
+export type * from './models/RateLimitBucket.ts'
+export type * from './commonInputTypes.ts'

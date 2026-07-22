@@ -1,49 +1,53 @@
-import { BrandDivider } from "@/components/brand/BrandDivider";
+import React from "react";
+import { GoldOrnament } from "@/components/brand/GoldOrnament";
 import { cn } from "@/lib/utils";
 
-type SectionHeadingProps = {
+export type SectionHeadingProps = {
   eyebrow?: string;
   title: string;
-  description?: string;
-  align?: "left" | "center";
+  subtitle?: string;
+  align?: "center" | "left";
+  showOrnament?: boolean;
   className?: string;
 };
 
 export function SectionHeading({
   eyebrow,
   title,
-  description,
-  align = "left",
+  subtitle,
+  align = "center",
+  showOrnament = true,
   className,
 }: SectionHeadingProps) {
-  const centered = align === "center";
+  const isCenter = align === "center";
 
   return (
-    <div className={cn(centered && "mx-auto text-center", className)}>
-      {eyebrow ? (
-        <p className="mb-3 text-xs font-semibold uppercase text-chinar-red md:text-sm">
+    <div
+      className={cn(
+        "max-w-3xl",
+        isCenter ? "mx-auto text-center" : "text-left",
+        className,
+      )}
+    >
+      {showOrnament && <GoldOrnament className="mb-2.5" />}
+      {eyebrow && (
+        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-accent-gold sm:text-xs">
           {eyebrow}
         </p>
-      ) : null}
+      )}
       <h2
         className={cn(
-          "max-w-4xl text-3xl leading-tight sm:text-4xl md:text-5xl",
-          centered && "mx-auto",
+          "font-heading text-3xl font-semibold leading-[1.12] text-primary-navy sm:text-4xl lg:text-5xl",
+          eyebrow ? "mt-2" : "mt-0",
         )}
       >
         {title}
       </h2>
-      {description ? (
-        <p
-          className={cn(
-            "mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base sm:leading-8",
-            centered && "mx-auto",
-          )}
-        >
-          {description}
+      {subtitle && (
+        <p className="mt-3.5 text-sm leading-7 text-charcoal/80 sm:text-base sm:leading-7">
+          {subtitle}
         </p>
-      ) : null}
-      <BrandDivider className={cn("mt-6", centered && "justify-center")} />
+      )}
     </div>
   );
 }

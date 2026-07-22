@@ -39,7 +39,7 @@ export const getPublicCmsContent = cache(async (): Promise<PublicCmsContent> => 
       construction,
     };
   } catch (error) {
-    console.error("Published CMS content unavailable", { errorType: error instanceof Error ? error.name : "UnknownError" });
+    console.error("Published CMS content unavailable:", error);
     return fallback;
   }
 });

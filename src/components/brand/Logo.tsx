@@ -39,9 +39,9 @@ const logoAssets: Record<
     imageClassName: "w-[150px] sm:w-[190px]",
   },
   footer: {
-    src: "/images/brand/logo/chinar-hills-footer.png",
-    width: 2048,
-    height: 682,
+    src: "/images/brand/logo/footer-logo-420x110.png",
+    width: 420,
+    height: 110,
     imageClassName: "w-[200px] sm:w-[238px]",
   },
   icon: {
