@@ -13,7 +13,14 @@ export type PublicCmsContent = {
 };
 
 const fallback: PublicCmsContent = {
-  settings: { heroHeadline: siteContent.heroHeadline, heroSubheadline: siteContent.heroSubheadline, address: siteContent.location },
+  settings: {
+    heroHeadline: siteContent.heroHeadline,
+    heroSubheadline: siteContent.heroSubheadline,
+    address: siteContent.location,
+    contactPhone: siteContent.contactPhone,
+    whatsappNumber: siteContent.whatsappNumber,
+    instagramUrl: siteContent.instagramUrl,
+  },
   amenities: amenitiesPreview.map(({ title, description }) => ({ title, description, icon: null })),
   faqs: faqPreview.map(({ question, answer }) => ({ question, answer })),
   gallery: approvedGalleryItems.map((item) => ({ title: item.category, category: item.category, imageUrl: item.imageSrc, altText: item.imageAlt })),

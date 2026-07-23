@@ -21,6 +21,9 @@ export const siteContent = {
     "Residential plots near Sage University, Indore, designed for refined living, natural surroundings, and long-term value.",
   location:
     "Main Bypass Road, near Sage University, Nihalpur Mundi, Kasturba Gram, Indore, Madhya Pradesh 452020, India",
+  contactPhone: "+91 98260 28005",
+  whatsappNumber: "+91 95222 37070",
+  instagramUrl: "https://www.instagram.com/chinarhillsofficial?igsh=MXdndm82MzF0MmhraQ==",
   legalEntityLabel: "Business/legal entity details to be updated prior to launch",
   legalDisclaimer:
     "Project information is subject to final client confirmation. Pricing, legal details, approvals, and specifications will be added only after verification.",

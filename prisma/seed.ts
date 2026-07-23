@@ -85,12 +85,33 @@ async function main() {
       label: "Project address",
       isPublic: true,
     },
+    {
+      key: "contactPhone",
+      value: "+91 98260 28005",
+      type: "PHONE" as const,
+      label: "Contact phone",
+      isPublic: true,
+    },
+    {
+      key: "whatsappNumber",
+      value: "+91 95222 37070",
+      type: "PHONE" as const,
+      label: "WhatsApp number",
+      isPublic: true,
+    },
+    {
+      key: "instagramUrl",
+      value: "https://www.instagram.com/chinarhillsofficial?igsh=MXdndm82MzF0MmhraQ==",
+      type: "URL" as const,
+      label: "Instagram URL",
+      isPublic: true,
+    },
   ];
 
   for (const setting of settings) {
     await db.siteSetting.upsert({
       where: { key: setting.key },
-      update: {},
+      update: { value: setting.value },
       create: setting,
     });
   }
