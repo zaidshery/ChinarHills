@@ -7,12 +7,18 @@ export const defaultSeoDescription =
 export const openGraphImage = "/images/chinar-hills/og/chinar-hills-og.webp";
 
 export function getSiteUrl() {
-  const configuredUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const configuredUrl =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "");
 
   try {
-    return new URL(configuredUrl || "http://localhost:3000").toString().replace(/\/$/, "");
+    return new URL(configuredUrl || "https://chinar-hills.vercel.app").toString().replace(/\/$/, "");
   } catch {
-    return "http://localhost:3000";
+    return "https://chinar-hills.vercel.app";
   }
 }
 
