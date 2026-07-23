@@ -13,6 +13,7 @@ import {
   ZoomIn,
 } from "lucide-react";
 import { CTAButton } from "@/components/brand/CTAButton";
+import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 import { SectionHeading } from "@/components/brand/SectionHeading";
 import { ComparisonPanel } from "@/components/plots/ComparisonPanel";
 import { JourneyStep } from "@/components/plots/JourneyStep";
@@ -84,34 +85,16 @@ export function PlotsClient() {
                     <Calendar className="size-4" aria-hidden="true" />
                     Book a Site Visit
                   </CTAButton>
-                  {whatsappNumber ? (
-                    <Button
-                      asChild
-                      variant="outline"
-                      size="lg"
-                      className="min-h-[48px] border-[#071B3D]/30 text-[#071B3D] hover:border-[#071B3D] hover:bg-[#071B3D]/5 font-semibold transition-all px-6"
-                    >
-                      <a
-                        href={heroWhatsAppHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Enquire on WhatsApp about site visit"
-                      >
-                        <MessageCircle className="size-4 text-[#128C4A]" aria-hidden="true" />
-                        Enquire on WhatsApp
-                      </a>
-                    </Button>
-                  ) : (
-                    <CTAButton
-                      href="/contact?intent=plot-enquiry"
-                      variant="outline"
-                      size="lg"
-                      className="min-h-[48px] border-[#071B3D]/30 text-[#071B3D] hover:border-[#071B3D] px-6"
-                    >
-                      <MessageCircle className="size-4 text-[#128C4A]" aria-hidden="true" />
-                      Enquire on WhatsApp
-                    </CTAButton>
-                  )}
+                  <WhatsAppButton
+                    whatsappNumber={whatsappNumber}
+                    message={defaultMessage}
+                    label="Enquire on WhatsApp"
+                    fallbackLabel="Enquire on WhatsApp"
+                    fallbackHref="/contact?intent=plot-enquiry"
+                    size="lg"
+                    className="px-6"
+                    ariaLabel="Enquire on WhatsApp about site visit"
+                  />
                 </div>
 
                 {/* Trust line below buttons */}

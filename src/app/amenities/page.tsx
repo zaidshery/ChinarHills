@@ -1,37 +1,286 @@
 import type { Metadata } from "next";
-import { CircleCheck, Lightbulb, Route, ShieldCheck, Trees, Users } from "lucide-react";
 import { CTAButton } from "@/components/brand/CTAButton";
-import { PageHero } from "@/components/inner/PageHero";
-import { getPublicCmsContent } from "@/lib/cms/public-content";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 import { createPageMetadata } from "@/lib/seo";
+import { ResponsiveAmenityImage } from "@/components/amenities/ResponsiveAmenityImage";
+import { SectionHeading } from "@/components/amenities/SectionHeading";
+import { AmenityExplorer } from "@/components/amenities/AmenityExplorer";
+import { AmenityStoryCard } from "@/components/amenities/AmenityStoryCard";
+import { FeatureItem } from "@/components/amenities/FeatureItem";
+import { SiteVisitCTA } from "@/components/amenities/SiteVisitCTA";
 
 export const metadata: Metadata = createPageMetadata({
   title: "Township Amenities",
-  description: "Explore the amenity direction prepared for the 105.5-acre Chinar Hills residential township in Indore, subject to final confirmation.",
+  description: "Discover landscaped greens, well-planned internal roads and community spaces created to bring comfort, calm and connection into everyday life.",
   path: "/amenities",
 });
 
-const icons = [Trees, Route, Lightbulb, ShieldCheck, Users, CircleCheck];
-const categories = [
-  { title: "Green and Open Spaces", description: "A nature-led direction for outdoor and green-space planning." },
-  { title: "Township Infrastructure", description: "Road and lighting concepts for comfortable everyday movement." },
-  { title: "Community and Lifestyle", description: "Shared-space ideas intended to support everyday residential life." },
-  { title: "Safety and Convenience", description: "Convenience and safety concepts shaped around residential life." },
-] as const;
+export default function AmenitiesPage() {
+  return (
+    <main className="bg-brand-white">
+      {/* SECTION 1 - HERO */}
+      <section className="relative w-full bg-warm-ivory pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-24">
+        <div className="site-container">
+          <div className="flex flex-col-reverse lg:flex-row items-center gap-10 lg:gap-16">
+            <div className="w-full lg:w-[42%] flex flex-col items-start z-10">
+              <ScrollReveal variant="hero">
+                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold block mb-4">
+                  LIFE AT CHINAR HILLS
+                </span>
+                <h1 className="text-4xl sm:text-5xl lg:text-[56px] text-primary-navy font-heading leading-[1.1] mb-6">
+                  Amenities Designed Around Everyday Living
+                </h1>
+                <p className="text-charcoal leading-relaxed text-base sm:text-lg mb-10 max-w-lg">
+                  Discover landscaped greens, well-planned internal roads and community spaces created to bring comfort, calm and connection into everyday life.
+                </p>
+                <div className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+                  <CTAButton
+                    href="/contact?intent=site-visit&focus=amenities"
+                    className="bg-primary-navy hover:bg-primary-navy/90 text-white w-full sm:w-auto text-center justify-center"
+                    size="lg"
+                  >
+                    Book a Site Visit
+                  </CTAButton>
+                  <CTAButton
+                    href="#explore"
+                    variant="outline"
+                    className="w-full sm:w-auto text-center justify-center"
+                    size="lg"
+                  >
+                    Explore Amenities
+                  </CTAButton>
+                </div>
+              </ScrollReveal>
+            </div>
+            <div className="w-full lg:w-[58%]">
+              <ScrollReveal variant="fade" delay={200} className="w-full">
+                <div className="relative w-full aspect-[4/5] sm:aspect-video lg:aspect-auto lg:h-[640px] rounded-[24px] overflow-hidden bg-mist-grey/20">
+                  <ResponsiveAmenityImage
+                    slug="amenities-hero-entrance-family"
+                    alt="Family overlooking the landscaped Chinar Hills entrance and plotted township"
+                    priority={true}
+                  />
+                </div>
+              </ScrollReveal>
+            </div>
+          </div>
+        </div>
+      </section>
 
-export default async function AmenitiesPage() {
-  const { amenities } = await getPublicCmsContent();
-  return <main>
-    <PageHero eyebrow="Township Amenities" title="Spaces Designed Around Everyday Living" description="Explore the outdoor, infrastructure, community, and convenience categories envisioned for a refined township setting." actions={<><CTAButton href="/contact?intent=site-visit&focus=amenities" size="lg">Book an Amenity-Focused Site Visit</CTAButton><CTAButton href="/contact?intent=general" variant="outline" size="lg">Contact Our Team</CTAButton></>} />
+      {/* SECTION 2 - AMENITY EXPLORER */}
+      <section id="explore" className="section-y bg-brand-white">
+        <div className="site-container">
+          <ScrollReveal>
+            <SectionHeading
+              eyebrow="TOWNSHIP FEATURES"
+              title="Explore What Shapes the Chinar Hills Experience"
+              className="mb-12"
+            />
+          </ScrollReveal>
+          <ScrollReveal delay={150}>
+            <AmenityExplorer />
+          </ScrollReveal>
+        </div>
+      </section>
 
-    <section className="section-y bg-white"><div className="site-container"><div className="mx-auto max-w-3xl text-center"><p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold">Amenity overview</p><h2 className="mt-3 text-4xl text-primary-navy sm:text-5xl">A Considered Direction for Township Living</h2><p className="mt-4 text-sm leading-7 text-charcoal">The following items reflect the current preview list and should not be read as final approved project specifications.</p></div>
-      <div className="mt-9 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">{amenities.map((amenity, index) => { const Icon = icons[index] ?? CircleCheck; return <article key={amenity.title} className="rounded-2xl border border-mist-grey bg-[#faf9f6] p-4 sm:p-6"><span className="flex size-11 items-center justify-center rounded-full border border-accent-gold/60 text-accent-gold"><Icon className="size-5" aria-hidden="true" /></span><h3 className="mt-4 text-xl leading-tight text-primary-navy sm:text-2xl">{amenity.title}</h3><p className="mt-3 text-xs leading-5 text-charcoal sm:text-sm sm:leading-6">{amenity.description}</p></article>; })}</div>
-    </div></section>
+      {/* SECTION 3 - AMENITY HIGHLIGHTS */}
+      <section className="section-y bg-light-cream">
+        <div className="site-container">
+          <ScrollReveal>
+            <SectionHeading
+              eyebrow="REFINED SPACES"
+              title="Planned for a Calmer Everyday Rhythm"
+              align="center"
+              className="mb-12 sm:mb-16"
+            />
+          </ScrollReveal>
 
-    <section className="section-y bg-[#faf9f6]"><div className="site-container"><div className="grid gap-5 md:grid-cols-2">{categories.map((category, index) => <article key={category.title} className="rounded-[1.3rem] border border-mist-grey bg-white p-6"><p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-gold">Direction {String(index + 1).padStart(2,"0")}</p><h2 className="mt-3 text-3xl text-primary-navy">{category.title}</h2><p className="mt-3 text-sm leading-7 text-charcoal">{category.description}</p></article>)}</div></div></section>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6 lg:auto-rows-[320px]">
+            <ScrollReveal className="sm:col-span-2 lg:col-span-2 lg:row-span-2">
+              <AmenityStoryCard
+                title="Landscaped Garden"
+                description="A central green space with geometric lawns, paved walking paths and open areas designed for relaxation and outdoor community gatherings."
+                slug="landscaped-garden-overview"
+                alt="Aerial view of a landscaped garden with geometric lawns and paved paths"
+                variant="large"
+              />
+            </ScrollReveal>
+            <ScrollReveal delay={100} className="sm:col-span-1 lg:col-span-1 lg:row-span-1">
+              <AmenityStoryCard
+                title="Community Pavilion"
+                description="An open pavilion set within the landscape, creating a focal point for social interaction."
+                slug="community-pavilion-garden"
+                alt="Open community pavilion set within landscaped lawns and patterned walkways"
+              />
+            </ScrollReveal>
+            <ScrollReveal delay={200} className="sm:col-span-1 lg:col-span-1 lg:row-span-1">
+              <AmenityStoryCard
+                title="Tree-Lined Roads"
+                description="Wide internal roads flanked by natural greenery, ensuring comfortable movement."
+                slug="tree-lined-internal-road-day"
+                alt="Wide internal township road lined with trees, hedges and street lights"
+              />
+            </ScrollReveal>
+            <ScrollReveal delay={100} className="sm:col-span-1 lg:col-span-1 lg:row-span-1">
+              <AmenityStoryCard
+                title="Illuminated Boulevard"
+                description="Carefully planned street lighting providing a safe, warmly lit environment at night."
+                slug="illuminated-boulevard-night"
+                alt="Illuminated internal boulevard with landscaped edges at night"
+              />
+            </ScrollReveal>
+            <ScrollReveal delay={200} className="sm:col-span-1 lg:col-span-1 lg:row-span-1">
+              <AmenityStoryCard
+                title="Walking & Jogging"
+                description="Dedicated pathways throughout the project offering residents a safe space for morning routines."
+                slug="walking-jogging-track-morning"
+                alt="Residents walking and jogging along a landscaped township path in the morning"
+                isRepresentative={true}
+              />
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
 
-    <section className="section-y bg-white"><div className="site-container grid gap-8 lg:grid-cols-[1.1fr_0.9fr]"><div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold">Planning philosophy</p><h2 className="mt-3 text-4xl text-primary-navy sm:text-5xl">Useful Spaces, Presented Honestly</h2><p className="mt-5 text-sm leading-7 text-charcoal sm:text-base">Chinar Hills aims for a residential environment where open spaces, infrastructure and community-oriented ideas can work together around everyday family life.</p></div><aside className="rounded-[1.4rem] border border-accent-gold/50 bg-[#f7f2e8] p-6"><h2 className="text-3xl text-primary-navy">Explore in Context</h2><p className="mt-4 text-sm leading-7 text-charcoal">A site visit helps visitors understand the current township setting and discuss the amenity categories that matter to them.</p></aside></div></section>
+      {/* SECTION 4 - TOWNSHIP CONTEXT */}
+      <section className="section-y bg-brand-white">
+        <div className="site-container">
+          <ScrollReveal>
+            <SectionHeading
+              eyebrow="TOWNSHIP OVERVIEW"
+              title="See the Bigger Picture"
+              description="Explore how green plots, internal roads and shared landscape come together across the township."
+              className="mb-10 sm:mb-14"
+            />
+          </ScrollReveal>
+          
+          <div className="flex flex-col gap-8 lg:gap-12">
+            <ScrollReveal delay={100}>
+              <div className="relative w-full aspect-[4/5] sm:aspect-video lg:aspect-[21/9] rounded-2xl sm:rounded-[24px] overflow-hidden bg-mist-grey/10">
+                <ResponsiveAmenityImage
+                  slug="township-context-overview"
+                  alt="Wide aerial overview of the township layout and surrounding green landscape"
+                />
+              </div>
+            </ScrollReveal>
+            
+            <ScrollReveal delay={200}>
+              <div className="relative w-full aspect-[4/5] sm:aspect-video lg:aspect-[3/1] rounded-2xl sm:rounded-[24px] overflow-hidden bg-mist-grey/10">
+                <ResponsiveAmenityImage
+                  slug="township-aerial-green-layout"
+                  alt="Aerial view of green plotted roads and open land at Chinar Hills"
+                />
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
 
-    <section className="bg-primary-navy py-14 text-white"><div className="site-container flex flex-col gap-5 lg:flex-row lg:items-center"><div className="flex-1"><h2 className="text-4xl text-white">Explore the Township in Person</h2><p className="mt-3 text-sm leading-7 text-white/80">A site visit is the right way to understand the current project setting and verified information.</p></div><CTAButton href="/contact?intent=site-visit&focus=amenities" className="bg-chinar-red hover:bg-chinar-red/90" size="lg">Book a Site Visit</CTAButton></div></section>
-  </main>;
+      {/* SECTION 5 - A DAY AT CHINAR HILLS */}
+      <section className="section-y bg-warm-ivory">
+        <div className="site-container">
+          <ScrollReveal>
+            <SectionHeading
+              eyebrow="LIFESTYLE"
+              title="From Fresh Mornings to Peaceful Evenings"
+              align="center"
+              className="mb-12 sm:mb-16"
+            />
+          </ScrollReveal>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+            <ScrollReveal className="flex flex-col gap-6">
+              <div className="relative w-full aspect-[4/5] sm:aspect-square rounded-[20px] overflow-hidden">
+                <ResponsiveAmenityImage
+                  slug="walking-jogging-track-morning"
+                  alt="Morning walk"
+                />
+              </div>
+              <div>
+                <h3 className="text-xl text-primary-navy font-heading font-semibold">Morning</h3>
+                <p className="mt-2 text-charcoal text-sm leading-relaxed">
+                  Start the day with fresh air and active routines along landscaped walking tracks, designed for a peaceful beginning.
+                </p>
+              </div>
+            </ScrollReveal>
+            
+            <ScrollReveal delay={150} className="flex flex-col gap-6">
+              <div className="relative w-full aspect-[4/5] sm:aspect-square rounded-[20px] overflow-hidden">
+                <ResponsiveAmenityImage
+                  slug="family-pavilion-afternoon"
+                  alt="Family in the afternoon"
+                />
+              </div>
+              <div>
+                <h3 className="text-xl text-primary-navy font-heading font-semibold">Afternoon</h3>
+                <p className="mt-2 text-charcoal text-sm leading-relaxed">
+                  Enjoy quality family time in shared green spaces and community pavilions that offer comfort and connection.
+                </p>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal delay={300} className="flex flex-col gap-6 md:col-span-2 lg:col-span-1">
+              <div className="relative w-full aspect-[4/5] sm:aspect-video md:aspect-[2/1] lg:aspect-square rounded-[20px] overflow-hidden">
+                <ResponsiveAmenityImage
+                  slug="illuminated-boulevard-night"
+                  alt="Evening boulevard"
+                />
+              </div>
+              <div>
+                <h3 className="text-xl text-primary-navy font-heading font-semibold">Evening</h3>
+                <p className="mt-2 text-charcoal text-sm leading-relaxed">
+                  Wind down in a warmly lit environment as illuminated boulevards provide a calm, secure end to the day.
+                </p>
+              </div>
+            </ScrollReveal>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 6 - COMMUNITY AND COMFORT */}
+      <section className="section-y bg-brand-white">
+        <div className="site-container">
+          <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div>
+              <ScrollReveal>
+                <SectionHeading
+                  eyebrow="THE FOUNDATION"
+                  title="Built Around Community and Comfort"
+                  description="We focus on essential features that elevate everyday living without overpromising."
+                  className="mb-8"
+                />
+              </ScrollReveal>
+              <div className="grid sm:grid-cols-2 gap-5 lg:gap-6">
+                <ScrollReveal delay={100}>
+                  <FeatureItem title="Landscaped Green Spaces" />
+                </ScrollReveal>
+                <ScrollReveal delay={150}>
+                  <FeatureItem title="Planned Internal Roads" />
+                </ScrollReveal>
+                <ScrollReveal delay={200}>
+                  <FeatureItem title="Walking-Friendly Environment" />
+                </ScrollReveal>
+                <ScrollReveal delay={250}>
+                  <FeatureItem title="Community Gathering Space" />
+                </ScrollReveal>
+              </div>
+            </div>
+            <div className="w-full relative">
+               <ScrollReveal delay={200}>
+                  <div className="relative w-full aspect-square sm:aspect-video lg:aspect-square rounded-[24px] overflow-hidden">
+                    <ResponsiveAmenityImage
+                      slug="community-pavilion-garden"
+                      alt="Community pavilion"
+                    />
+                  </div>
+               </ScrollReveal>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 7 - SITE VISIT CTA */}
+      <SiteVisitCTA />
+    </main>
+  );
 }

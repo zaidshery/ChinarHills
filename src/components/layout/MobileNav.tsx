@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, MessageCircle, PhoneCall } from "lucide-react";
 import { CTAButton } from "@/components/brand/CTAButton";
+import { WhatsAppIcon } from "@/components/brand/WhatsAppButton";
 import { Logo } from "@/components/brand/Logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -142,8 +143,8 @@ export function MobileNav({ links, cmsPhone = "", cmsWhatsApp = "" }: { links: R
               onClick={closeDrawer}
               className="flex items-center gap-3 rounded-md bg-white/80 p-3 text-sm text-primary transition-colors hover:bg-white hover:text-chinar-red focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="grid size-9 place-items-center rounded-md border border-accent/35 text-primary">
-                <MessageCircle className="size-4.5" aria-hidden="true" />
+              <span className="grid size-9 place-items-center rounded-md border border-accent/35 text-[#25D366]">
+                <WhatsAppIcon className="size-4.5 text-[#25D366]" aria-hidden="true" />
               </span>
               <span className="min-w-0">
                 <span className="block text-[11px] font-semibold uppercase tracking-[0.14em] text-primary/55">

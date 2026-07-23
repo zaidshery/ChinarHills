@@ -1,8 +1,8 @@
 import React from "react";
-import { Check, MessageCircle } from "lucide-react";
+import { Check } from "lucide-react";
 import { CTAButton } from "@/components/brand/CTAButton";
+import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 import { ResponsivePicture } from "@/components/ui/ResponsivePicture";
-import { Button } from "@/components/ui/button";
 import { PlotOption } from "@/data/site-content";
 
 export type PlotCardProps = {
@@ -83,34 +83,16 @@ export function PlotCard({ plot, whatsappNumber = "" }: PlotCardProps) {
         >
           View Plot Details
         </CTAButton>
-        {whatsappNumber ? (
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="w-full border-mist-grey text-primary-navy hover:bg-mist-grey/20 font-semibold min-h-[48px]"
-          >
-            <a
-              href={plotWaHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Enquire on WhatsApp about ${plot.size} plot`}
-            >
-              <MessageCircle className="size-4 text-[#128C4A]" aria-hidden="true" />
-              Enquire on WhatsApp
-            </a>
-          </Button>
-        ) : (
-          <CTAButton
-            href={plotWaHref}
-            variant="outline"
-            size="lg"
-            className="w-full border-mist-grey text-primary-navy hover:bg-mist-grey/20 min-h-[48px]"
-          >
-            <MessageCircle className="size-4 text-[#128C4A]" aria-hidden="true" />
-            Enquire on WhatsApp
-          </CTAButton>
-        )}
+        <WhatsAppButton
+          whatsappNumber={whatsappNumber}
+          message={waMessage}
+          label="Enquire on WhatsApp"
+          fallbackLabel="Enquire on WhatsApp"
+          fallbackHref={plotWaHref}
+          size="lg"
+          className="w-full"
+          ariaLabel={`Enquire on WhatsApp about ${plot.size} plot`}
+        />
       </div>
     </article>
   );

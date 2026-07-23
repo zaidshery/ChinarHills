@@ -30,6 +30,16 @@
   --color-mist-grey: #D9D5CE;
   --color-accent-gold: #C8A25A;
   --color-footer-navy: #021332;
+  
+  --color-deep-navy: #071B3D;
+  --color-dark-navy: #04142D;
+  --color-warm-gold: #C99A45;
+  --color-soft-gold: #E6C98B;
+  --color-warm-ivory: #FAF8F3;
+  --color-light-cream: #F4F0E8;
+  --color-muted-text: #667085;
+  --color-amenity-border: #E8E3DA;
+  --color-whatsapp: #128C4A;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

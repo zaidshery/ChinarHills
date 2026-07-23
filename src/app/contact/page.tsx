@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { MapPin, MessageCircle, PhoneCall } from "lucide-react";
+import { MapPin, PhoneCall } from "lucide-react";
+import { WhatsAppIcon } from "@/components/brand/WhatsAppButton";
 import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { PageHero } from "@/components/inner/PageHero";
 import { siteContent } from "@/data/site-content";
@@ -38,13 +39,18 @@ export default async function ContactPage({ searchParams }: Props) {
                 </div>
               )}
               {whatsappNumber && (
-                <div className="flex items-center gap-3 rounded-xl border border-white/15 p-3">
-                  <MessageCircle className="size-5 text-accent-gold" aria-hidden="true" />
+                <a
+                  href={`https://wa.me/${whatsappNumber.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 rounded-xl border border-white/15 p-3 hover:bg-white/10 transition-colors"
+                >
+                  <WhatsAppIcon className="size-5 text-[#25D366]" aria-hidden="true" />
                   <div>
                     <p className="text-xs uppercase tracking-[0.14em] text-white/60">WhatsApp</p>
                     <p className="mt-1 text-sm text-white">{whatsappNumber}</p>
                   </div>
-                </div>
+                </a>
               )}
             </div>
           </div>

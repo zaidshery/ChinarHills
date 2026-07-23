@@ -12,6 +12,7 @@ import {
   FileText,
 } from "lucide-react";
 import { GoldOrnament } from "@/components/brand/GoldOrnament";
+import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 
 const heroImageAlt = "Chinar Hills township entrance gate - aerial view, Indore Bypass";
 const heroImageSizes = "100vw";
@@ -63,20 +64,6 @@ function HeroBackground() {
   );
 }
 
-function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      className={className}
-      fill="currentColor"
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M12.004 2C6.48 2 2.001 6.477 2.001 12c0 1.892.525 3.66 1.438 5.176l-1.53 5.588 5.727-1.503c1.474.805 3.15 1.262 4.93 1.262 5.524 0 10.003-4.477 10.003-10S17.528 2 12.004 2zm5.72 13.918c-.244.69-1.22 1.262-1.688 1.32-.467.06-1.066.084-3.152-.782-2.67-1.107-4.39-3.83-4.52-4.01-.132-.178-1.076-1.43-1.076-2.73 0-1.298.67-1.937.91-2.203.245-.264.53-.33.707-.33.178 0 .356.006.51.013.16.007.375-.062.59.45.22.527.754 1.84.82 1.97.067.135.112.292.023.473-.09.18-.135.292-.27.45-.133.158-.28.354-.4.475-.135.136-.277.284-.12.553.158.27.7 1.15 1.5 1.86.8.71 1.474.93 1.74 1.066.268.135.426.112.585-.068.158-.18.682-.79.863-1.06.182-.27.364-.225.614-.135.25.09 1.58.745 1.854.88.273.136.455.203.523.318.067.116.067.67-.176 1.36z" />
-    </svg>
-  );
-}
 
 export function Hero({ headline, subheadline, whatsappNumber: cmsWhatsApp }: { headline: string; subheadline: string; whatsappNumber?: string }) {
   const whatsappNumber = cmsWhatsApp?.trim() || process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.trim() || "";
@@ -142,19 +129,15 @@ export function Hero({ headline, subheadline, whatsappNumber: cmsWhatsApp }: { h
                   <Calendar className="size-3.5 shrink-0" />
                   Book Site Visit
                 </Link>
-                <a
-                  href={whatsappHref}
-                  target={digitsOnly ? "_blank" : undefined}
-                  rel={digitsOnly ? "noreferrer" : undefined}
-                  className="flex-1 bg-white hover:bg-[#FDFBF7] border border-[#D9D5CE] hover:border-accent-gold/50 text-charcoal font-semibold uppercase tracking-wider text-[10px] py-3 rounded-lg transition-all duration-200 flex items-center justify-center gap-1.5 shadow-sm hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-navy focus-visible:ring-offset-2 motion-reduce:transition-none"
-                >
-                  {digitsOnly ? (
-                    <WhatsAppIcon className="size-3.5 text-[#25D366] shrink-0" />
-                  ) : (
-                    <FileText className="size-3.5 text-accent-gold shrink-0" />
-                  )}
-                  {digitsOnly ? "WhatsApp" : "Brochure"}
-                </a>
+                <WhatsAppButton
+                  whatsappNumber={whatsappNumber}
+                  message="Hello, I would like the Chinar Hills brochure and project details."
+                  label="WhatsApp"
+                  fallbackLabel="Brochure"
+                  fallbackHref="/contact?intent=brochure"
+                  size="sm"
+                  className="flex-1"
+                />
               </div>
             </div>
           </div>
@@ -264,19 +247,15 @@ export function Hero({ headline, subheadline, whatsappNumber: cmsWhatsApp }: { h
               <Calendar className="size-3.5 shrink-0 sm:size-4" />
               <span className="whitespace-nowrap">Book Site Visit</span>
             </Link>
-            <a
-              href={whatsappHref}
-              target={digitsOnly ? "_blank" : undefined}
-              rel={digitsOnly ? "noreferrer" : undefined}
-              className="flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-xl border border-[#D9D5CE] bg-white px-2.5 text-[9px] font-semibold uppercase tracking-[0.04em] text-charcoal shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-gold/50 hover:bg-[#FDFBF7] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-navy focus-visible:ring-offset-2 sm:gap-2 sm:px-4 sm:text-[11px] sm:tracking-[0.08em] motion-reduce:transition-none"
-            >
-              {digitsOnly ? (
-                <WhatsAppIcon className="size-3.5 shrink-0 text-[#25D366] sm:size-4" />
-              ) : (
-                <FileText className="size-3.5 shrink-0 text-accent-gold sm:size-4" />
-              )}
-              <span className="whitespace-nowrap">{digitsOnly ? "WhatsApp Brochure" : "Request Brochure"}</span>
-            </a>
+            <WhatsAppButton
+              whatsappNumber={whatsappNumber}
+              message="Hello, I would like the Chinar Hills brochure and project details."
+              label="WhatsApp Brochure"
+              fallbackLabel="Request Brochure"
+              fallbackHref="/contact?intent=brochure"
+              size="md"
+              className="h-12 flex-1"
+            />
           </div>
         </div>
       </div>

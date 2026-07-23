@@ -1,8 +1,8 @@
 import React from "react";
-import { Calendar, MessageCircle } from "lucide-react";
+import { Calendar } from "lucide-react";
 import { CTAButton } from "@/components/brand/CTAButton";
+import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 import { ResponsivePicture } from "@/components/ui/ResponsivePicture";
-import { Button } from "@/components/ui/button";
 
 export type SiteVisitCTAProps = {
   whatsappNumber?: string;
@@ -53,34 +53,16 @@ export function SiteVisitCTA({ whatsappNumber = "" }: SiteVisitCTAProps) {
               <Calendar className="size-4" aria-hidden="true" />
               Book a Site Visit
             </CTAButton>
-            {whatsappNumber ? (
-              <Button
-                asChild
-                variant="outline"
-                size="lg"
-                className="min-h-[48px] w-full sm:w-auto border-white/40 bg-transparent text-white hover:border-white hover:bg-white/10 font-semibold px-8"
-              >
-                <a
-                  href={heroWhatsAppHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Enquire on WhatsApp about site visit"
-                >
-                  <MessageCircle className="size-4 text-[#128C4A]" aria-hidden="true" />
-                  Enquire on WhatsApp
-                </a>
-              </Button>
-            ) : (
-              <CTAButton
-                href="/contact?intent=plot-enquiry"
-                variant="outline"
-                size="lg"
-                className="min-h-[48px] w-full sm:w-auto border-white/40 text-white hover:border-white hover:bg-white/10 px-8"
-              >
-                <MessageCircle className="size-4 text-[#128C4A]" aria-hidden="true" />
-                Enquire on WhatsApp
-              </CTAButton>
-            )}
+            <WhatsAppButton
+              whatsappNumber={whatsappNumber}
+              message={defaultMessage}
+              label="Enquire on WhatsApp"
+              fallbackLabel="Enquire on WhatsApp"
+              fallbackHref="/contact?intent=plot-enquiry"
+              size="lg"
+              className="w-full sm:w-auto px-8"
+              ariaLabel="Enquire on WhatsApp about site visit"
+            />
           </div>
         </div>
       </div>

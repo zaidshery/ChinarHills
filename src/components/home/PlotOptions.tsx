@@ -10,6 +10,7 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { CTAButton } from "@/components/brand/CTAButton";
+import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 import { Button } from "@/components/ui/button";
 import { plotOptions } from "@/data/site-content";
 import { revealDelay } from "@/lib/reveal";
@@ -314,34 +315,20 @@ function PlotActions({ plot }: { plot: Plot }) {
 }
 
 function WhatsAppAction({ plot, compact = false }: { plot?: Plot; compact?: boolean }) {
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "") ?? "";
   const message = plot
     ? `Hello, I would like to enquire about the ${plot.size} plot at Chinar Hills.`
     : "Hello, I would like help choosing the right plot at Chinar Hills.";
-  const href = whatsappNumber
-    ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`
-    : `/contact?intent=brochure${plot ? `&plot=${plot.id}` : ""}`;
-  const className = cn(
-    "min-h-11 w-full border-primary-navy/70 bg-white text-primary-navy focus-visible:ring-2 focus-visible:ring-primary-navy focus-visible:ring-offset-2",
-    compact && "sm:w-auto sm:min-w-56",
-  );
-
-  if (whatsappNumber) {
-    return (
-      <Button asChild variant="outline" size="lg" className={className}>
-        <a href={href} target="_blank" rel="noopener noreferrer">
-          <MessageCircle className="size-4" aria-hidden="true" />
-          Enquire on WhatsApp
-        </a>
-      </Button>
-    );
-  }
+  const fallbackHref = `/contact?intent=brochure${plot ? `&plot=${plot.id}` : ""}`;
 
   return (
-    <CTAButton href={href} variant="outline" size="lg" className={className}>
-      <MessageCircle className="size-4" aria-hidden="true" />
-      Request Brochure
-    </CTAButton>
+    <WhatsAppButton
+      message={message}
+      label="Enquire on WhatsApp"
+      fallbackLabel="Request Brochure"
+      fallbackHref={fallbackHref}
+      size="md"
+      className={cn("w-full", compact && "sm:w-auto sm:min-w-56")}
+    />
   );
 }
 

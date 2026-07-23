@@ -16,3 +16,9 @@ pnpm-debug.log*
 *.tsbuildinfo
 .codex-screenshots/
 verification/screenshots/
+
+# Local temporary tools & transcripts
+prompt.txt
+transcript_extract.txt
+push_*.ps1
+
