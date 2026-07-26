@@ -7,11 +7,12 @@ import {
   Check,
   ChevronDown,
   Headphones,
-  MessageCircle,
+  ZoomIn,
 } from "lucide-react";
 import { CTAButton } from "@/components/brand/CTAButton";
 import { WhatsAppButton } from "@/components/brand/WhatsAppButton";
 import { Button } from "@/components/ui/button";
+import { MapViewerModal } from "@/components/map/MapViewerModal";
 import { plotOptions } from "@/data/site-content";
 import { revealDelay } from "@/lib/reveal";
 import { cn } from "@/lib/utils";
@@ -23,6 +24,8 @@ const defaultPlot = plotOptions.find((plot) => plot.featured) ?? plotOptions[1];
 
 export function PlotOptions() {
   const [selectedId, setSelectedId] = useState<PlotId>(defaultPlot.id);
+  const [isMapModalOpen, setIsMapModalOpen] = useState(false);
+
   const selectedPlot =
     plotOptions.find((plot) => plot.id === selectedId) ?? defaultPlot;
 
@@ -30,7 +33,14 @@ export function PlotOptions() {
     <section id="plots" className="section-y overflow-hidden bg-[#F8F4EC]">
       <div className="site-container max-w-[76rem]">
         <PlotSectionHeader />
-        <SharedProjectImage />
+        <SharedProjectImage onClick={() => setIsMapModalOpen(true)} />
+
+        <MapViewerModal
+          isOpen={isMapModalOpen}
+          onClose={() => setIsMapModalOpen(false)}
+          title="Chinar Hills 105.5-Acre Layout Map"
+          subtitle="Plot & Township Masterplan"
+        />
 
         <div className="mt-5 hidden grid-cols-3 items-stretch gap-4 md:grid lg:gap-5">
           {plotOptions.map((plot, index) => (
@@ -87,9 +97,9 @@ function PlotSectionHeader() {
   );
 }
 
-function SharedProjectImage() {
+function SharedProjectImage({ onClick }: { onClick?: () => void }) {
   const alt =
-    "Chinar Hills current masterplan and future development vision comparison";
+    "Chinar Hills current masterplan and future development vision comparison. Click to open 6000px high-resolution layout map.";
   const mobileImage = getImageProps({
     src: "/images/chinar-hills/plots/before-to-future-mobile.webp",
     alt,
@@ -108,10 +118,13 @@ function SharedProjectImage() {
   }).props;
 
   return (
-    <div
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label="Click to open 6000px high-resolution township masterplan map popup"
       data-reveal-stagger
       style={revealDelay(0, 100)}
-      className="relative mt-7 aspect-video overflow-hidden rounded-2xl border border-[#E5DED2] bg-white shadow-[0_8px_24px_rgba(7,26,61,0.08)] md:mt-9 md:aspect-[16/5]"
+      className="group relative mt-7 block w-full aspect-video overflow-hidden rounded-2xl border border-[#E5DED2] bg-white shadow-[0_8px_24px_rgba(7,26,61,0.08)] transition-all duration-300 hover:border-accent-gold hover:shadow-[0_12px_32px_rgba(7,26,61,0.16)] focus:outline-none focus:ring-2 focus:ring-accent-gold focus:ring-offset-2 md:mt-9 md:aspect-[16/5] cursor-pointer"
     >
       <picture className="absolute inset-0 block">
         <source
@@ -123,10 +136,24 @@ function SharedProjectImage() {
         <img
           {...mobileImage}
           alt={alt}
-          className="size-full object-cover object-center"
+          className="size-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
         />
       </picture>
-    </div>
+
+      {/* Overlay gradient on hover */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#021332]/70 via-transparent to-black/20 opacity-60 transition-opacity duration-300 group-hover:opacity-80" />
+
+      {/* Luxury Badge Overlay */}
+      <div className="absolute right-3 top-3 z-10 flex items-center gap-2 rounded-full border border-accent-gold/70 bg-[#021332]/85 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur-md transition-all duration-300 group-hover:scale-105 group-hover:bg-[#021332] group-hover:border-accent-gold sm:right-4 sm:top-4 sm:px-4 sm:py-2 sm:text-sm">
+        <ZoomIn className="size-4 text-accent-gold animate-pulse" />
+        <span>Click for 6000px High-Res Map</span>
+      </div>
+
+      <div className="absolute bottom-3 left-3 z-10 hidden items-center gap-2 rounded-lg bg-[#021332]/80 px-3 py-1.5 text-xs font-medium text-white/90 backdrop-blur-sm sm:flex">
+        <span className="inline-block size-2 rounded-full bg-accent-gold" />
+        <span>Tap to zoom, drag, and inspect 105.5-acre township layout</span>
+      </div>
+    </button>
   );
 }
 

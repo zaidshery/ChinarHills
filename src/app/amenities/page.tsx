@@ -19,21 +19,25 @@ export default function AmenitiesPage() {
   return (
     <main className="bg-brand-white">
       {/* SECTION 1 - HERO */}
-      <section className="relative w-full bg-warm-ivory pt-24 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-24">
+      <section className="relative w-full bg-warm-ivory pt-16 pb-12 sm:pt-24 sm:pb-16 lg:pt-24 lg:pb-20">
         <div className="site-container">
-          <div className="flex flex-col-reverse lg:flex-row items-center gap-10 lg:gap-16">
-            <div className="w-full lg:w-[42%] flex flex-col items-start z-10">
+          <div className="flex flex-col-reverse lg:flex-row items-start gap-10 lg:gap-14">
+            <div className="w-full lg:w-[46%] flex flex-col items-start z-10 pt-2 lg:pt-4">
               <ScrollReveal variant="hero">
-                <span className="text-xs font-semibold uppercase tracking-[0.2em] text-accent-gold block mb-4">
-                  LIFE AT CHINAR HILLS
-                </span>
-                <h1 className="text-4xl sm:text-5xl lg:text-[56px] text-primary-navy font-heading leading-[1.1] mb-6">
+                <div className="flex items-center gap-3 text-accent-gold mb-3.5">
+                  <span className="h-px w-10 bg-accent-gold" aria-hidden="true" />
+                  <span className="size-1.5 rotate-45 bg-accent-gold" aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-accent-gold">
+                    LIFE AT CHINAR HILLS
+                  </span>
+                </div>
+                <h1 className="text-4xl sm:text-5xl lg:text-[52px] text-primary-navy font-heading leading-[1.1] mb-5">
                   Amenities Designed Around Everyday Living
                 </h1>
-                <p className="text-charcoal leading-relaxed text-base sm:text-lg mb-10 max-w-lg">
+                <p className="text-charcoal leading-relaxed text-base sm:text-lg mb-8 max-w-lg">
                   Discover landscaped greens, well-planned internal roads and community spaces created to bring comfort, calm and connection into everyday life.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-5 w-full sm:w-auto">
+                <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                   <CTAButton
                     href="/contact?intent=site-visit&focus=amenities"
                     className="bg-primary-navy hover:bg-primary-navy/90 text-white w-full sm:w-auto text-center justify-center"
@@ -50,11 +54,26 @@ export default function AmenitiesPage() {
                     Explore Amenities
                   </CTAButton>
                 </div>
+
+                <div className="mt-8 grid grid-cols-3 gap-3 w-full border-t border-mist-grey/70 pt-6">
+                  <div className="flex flex-col gap-1">
+                    <span className="text-sm font-semibold text-primary-navy font-heading">105.5 Acres</span>
+                    <span className="text-xs text-charcoal/70">Planned Township</span>
+                  </div>
+                  <div className="flex flex-col gap-1 border-l border-mist-grey/70 pl-3.5">
+                    <span className="text-sm font-semibold text-primary-navy font-heading">Central Greens</span>
+                    <span className="text-xs text-charcoal/70">Parks & Pavilions</span>
+                  </div>
+                  <div className="flex flex-col gap-1 border-l border-mist-grey/70 pl-3.5">
+                    <span className="text-sm font-semibold text-primary-navy font-heading">Wide Roads</span>
+                    <span className="text-xs text-charcoal/70">Tree-Lined Boulevards</span>
+                  </div>
+                </div>
               </ScrollReveal>
             </div>
-            <div className="w-full lg:w-[58%]">
+            <div className="w-full lg:w-[54%]">
               <ScrollReveal variant="fade" delay={200} className="w-full">
-                <div className="relative w-full aspect-[4/5] sm:aspect-video lg:aspect-auto lg:h-[640px] rounded-[24px] overflow-hidden bg-mist-grey/20">
+                <div className="relative w-full aspect-[4/3] sm:aspect-video lg:aspect-[4/3] rounded-[24px] overflow-hidden bg-mist-grey/20 border border-mist-grey/60 shadow-[0_12px_32px_rgba(2,19,50,0.06)]">
                   <ResponsiveAmenityImage
                     slug="amenities-hero-entrance-family"
                     alt="Family overlooking the landscaped Chinar Hills entrance and plotted township"

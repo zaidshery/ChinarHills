@@ -1,7 +1,8 @@
 import type { ComponentType, SVGProps } from "react";
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
 import { FooterNavAccordion } from "@/components/layout/FooterNavAccordion";
+import { FooterScenicBanner } from "@/components/layout/FooterScenicBanner";
 import { siteContent } from "@/data/site-content";
 import { getPublicCmsContent } from "@/lib/cms/public-content";
 import {
@@ -21,7 +22,6 @@ type SocialLink = {
   label: string;
   href: string;
   Icon: SocialIcon;
-  bgClass: string;
 };
 
 const exploreLinks: readonly FooterLink[] = [
@@ -29,13 +29,15 @@ const exploreLinks: readonly FooterLink[] = [
   { label: "Amenities", href: "/amenities" },
   { label: "Location", href: "/location" },
   { label: "Overview", href: "/overview" },
+  { label: "Gallery", href: "/gallery" },
 ];
 
 const supportLinks: readonly FooterLink[] = [
   { label: "Contact", href: "/contact" },
   { label: "Site Visit", href: "/contact?intent=site-visit" },
   { label: "Privacy Policy", href: "/privacy-policy" },
-  { label: "Terms", href: "/terms" },
+  { label: "Terms & Conditions", href: "/terms" },
+  { label: "FAQ's", href: "/#faq" },
 ];
 
 function InstagramIcon(props: SVGProps<SVGSVGElement>) {
@@ -44,7 +46,7 @@ function InstagramIcon(props: SVGProps<SVGSVGElement>) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.2"
+      strokeWidth="2"
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}
@@ -75,20 +77,18 @@ function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
 function LinkedInIcon(props: SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
-      <path d="M5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z"/>
+      <path d="M5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286z" />
     </svg>
   );
 }
 
-
-
 function SocialLinks({ links }: { links: readonly SocialLink[] }) {
   const baseClassName =
-    "group flex size-11 items-center justify-center rounded-full transition-all duration-300 hover:-translate-y-1.5 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold focus-visible:ring-offset-2 focus-visible:ring-offset-primary-navy";
+    "group flex size-11 min-w-[44px] min-h-[44px] items-center justify-center rounded-full border border-accent-gold/40 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-gold hover:bg-accent-gold/10 hover:shadow-[0_0_15px_rgba(200,162,90,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-gold";
 
   return (
-    <ul className="flex flex-wrap gap-4" aria-label="Chinar Hills social media">
-      {links.map(({ label, href, Icon, bgClass }) => (
+    <ul className="flex flex-wrap gap-3.5" aria-label="Chinar Hills social media">
+      {links.map(({ label, href, Icon }) => (
         <li key={label}>
           {href ? (
             <a
@@ -97,9 +97,9 @@ function SocialLinks({ links }: { links: readonly SocialLink[] }) {
               rel="noopener noreferrer"
               aria-label={`Visit Chinar Hills on ${label}`}
               title={label}
-              className={`${baseClassName} ${bgClass}`}
+              className={baseClassName}
             >
-              <Icon className="size-[20px] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" aria-hidden="true" />
+              <Icon className="size-[20px] transition-transform duration-300 group-hover:scale-110" aria-hidden="true" />
             </a>
           ) : (
             <button
@@ -107,7 +107,7 @@ function SocialLinks({ links }: { links: readonly SocialLink[] }) {
               aria-disabled="true"
               aria-label={label}
               title={label}
-              className={`${baseClassName} cursor-not-allowed ${bgClass}`}
+              className={`${baseClassName} cursor-not-allowed opacity-60`}
             >
               <Icon className="size-[20px]" aria-hidden="true" />
             </button>
@@ -127,129 +127,218 @@ export async function Footer() {
     "";
   const whatsappDigits = whatsappNumber.replace(/\D/g, "");
   const mapEmbedUrl = getGoogleMapsEmbedUrl(content.settings.googleMapsEmbedUrl);
+
   const socialLinks: readonly SocialLink[] = [
     {
       label: "Instagram",
       href: normalizeExternalUrl(content.settings.instagramUrl),
       Icon: InstagramIcon,
-      bgClass: "bg-transparent border border-white/40 text-white hover:border-transparent hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] hover:shadow-[0_0_15px_rgba(225,48,108,0.6)]",
     },
     {
       label: "Facebook",
       href: normalizeExternalUrl(content.settings.facebookUrl),
       Icon: FacebookIcon,
-      bgClass: "bg-transparent border border-white/40 text-white hover:border-transparent hover:bg-gradient-to-br hover:from-[#2b88f6] hover:to-[#1466d3] hover:shadow-[0_0_15px_rgba(24,119,242,0.6)]",
     },
     {
       label: "WhatsApp",
       href: whatsappDigits ? `https://wa.me/${whatsappDigits}` : "",
       Icon: WhatsAppIcon,
-      bgClass: "bg-transparent border border-white/40 text-white hover:border-transparent hover:bg-gradient-to-br hover:from-[#30e271] hover:to-[#1cb955] hover:shadow-[0_0_15px_rgba(37,211,102,0.6)]",
     },
     {
       label: "LinkedIn",
       href: normalizeExternalUrl(content.settings.linkedinUrl),
       Icon: LinkedInIcon,
-      bgClass: "bg-transparent border border-white/40 text-white hover:border-transparent hover:bg-gradient-to-br hover:from-[#0e76df] hover:to-[#0855a3] hover:shadow-[0_0_15px_rgba(10,102,194,0.6)]",
     },
   ];
 
   return (
-    <footer className="relative bg-primary-navy text-white overflow-hidden">
-      {/* Ambient Lighting Backgrounds */}
-      <div className="absolute top-0 left-0 h-[600px] w-full max-w-[800px] bg-[radial-gradient(ellipse_at_top_left,rgba(230,69,69,0.06)_0%,transparent_60%)] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 h-[600px] w-full max-w-[800px] bg-[radial-gradient(circle_at_bottom_right,rgba(200,162,90,0.06)_0%,transparent_60%)] pointer-events-none" />
+    <footer className="relative m-0 p-0 bg-[#06182B] text-white overflow-hidden font-body">
+      {/* 1. INTERACTIVE 3D SCENIC MOUNTAIN BANNER WITH GOLDEN SUNRISE GLOW */}
+      <FooterScenicBanner />
 
-      {/* Decorative top border */}
-      <div className="relative h-1.5 w-full bg-gradient-to-r from-accent-gold via-[#e8c886] to-accent-gold opacity-90 z-10" />
-      
-      <div className="relative mx-auto w-full max-w-[1360px] px-5 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-14 lg:px-10 xl:px-12 z-10">
-        <div className="grid gap-y-14 gap-x-8 md:grid-cols-2 lg:grid-cols-[1.2fr_0.6fr_0.6fr_1.4fr] lg:gap-x-12 xl:gap-x-16">
+      {/* 2. MAIN FOOTER CONTENT AREA (FLUID CONTAINER 1200px) */}
+      <div className="relative z-10 w-[min(1200px,calc(100%-40px))] sm:w-[min(1200px,calc(100%-64px))] mx-auto pt-[44px] pb-[42px] sm:pt-[56px] sm:pb-[48px]">
+        <div className="grid gap-8 sm:gap-10 xl:gap-[clamp(32px,4vw,72px)] grid-cols-1 md:grid-cols-2 xl:grid-cols-[minmax(270px,1.15fr)_minmax(130px,0.55fr)_minmax(170px,0.7fr)_minmax(340px,1.25fr)] items-start">
           
-          {/* Brand Column */}
-          <section aria-labelledby="footer-brand-heading" className="flex flex-col">
+          {/* COLUMN 1: BRAND SECTION */}
+          <section aria-labelledby="footer-brand-heading" className="flex flex-col items-start">
             <h2 id="footer-brand-heading" className="sr-only">
               Chinar Hills
             </h2>
+
+            {/* Official Footer Logo (White Text on Dark Navy) */}
             <Logo
               variant="footer"
-              className="max-w-fit"
-              sizes="(max-width: 767px) 176px, 204px"
-              imageClassName="w-[160px] lg:w-[180px]"
+              className="max-w-fit mb-5"
+              sizes="(max-width: 767px) 210px, 260px"
+              imageClassName="w-[clamp(190px,18vw,260px)]"
             />
-            <p className="mt-6 font-heading text-[19px] font-medium text-[#FFFDF7] tracking-wide">
-              {siteContent.brandLine}
-            </p>
-            <address className="mt-4 max-w-[20rem] text-[13.5px] not-italic leading-relaxed text-[#AAB7C9]">
+
+            {/* Serif Title Headline (fluid clamp size) */}
+            <h3 className="font-heading text-[clamp(28px,2.8vw,44px)] font-serif font-normal leading-[1.15] text-white tracking-wide">
+              Premium Living.
+              <br />
+              Timeless Values.
+            </h3>
+
+            {/* Gold Leaf Line Divider */}
+            <div className="flex items-center gap-3 my-4 text-accent-gold" aria-hidden="true">
+              <span className="h-px w-12 bg-accent-gold/40" />
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4 text-accent-gold opacity-90">
+                <path d="M12 21V11" />
+                <path d="M12 14C16 13 18 9 18 4C13 5 9 7.5 9 11.5C9 13.5 10.2 15 12 17Z" fill="currentColor" fillOpacity="0.25" />
+              </svg>
+              <span className="h-px w-12 bg-accent-gold/40" />
+            </div>
+
+            {/* Verified Address */}
+            <address className="not-italic text-[15px] sm:text-[16px] leading-[1.7] text-[#C5D0E0] max-w-sm mb-6">
               {address}
             </address>
-            <div className="mt-8">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-accent-gold/90 mb-4">
-                Connect With Us
+
+            {/* Social Links Section */}
+            <div>
+              <p className="text-[12px] font-semibold uppercase tracking-[0.24em] text-accent-gold/90 mb-3.5">
+                CONNECT WITH US
               </p>
               <SocialLinks links={socialLinks} />
             </div>
           </section>
 
-          {/* Nav Columns */}
-          <div className="pt-2">
+          {/* COLUMN 2: EXPLORE NAVIGATION */}
+          <div className="w-full pt-1">
             <FooterNavAccordion
-              title="Explore"
+              title="EXPLORE"
               links={exploreLinks}
               ariaLabel="Explore Chinar Hills"
             />
           </div>
 
-          <div className="pt-2">
+          {/* COLUMN 3: SUPPORT NAVIGATION */}
+          <div className="w-full pt-1">
             <FooterNavAccordion
-              title="Support"
+              title="SUPPORT"
               links={supportLinks}
               ariaLabel="Chinar Hills support"
             />
           </div>
 
-          {/* Map Column */}
-          <section aria-labelledby="footer-map-heading" className="flex flex-col pt-2">
-            <div className="mb-4 flex items-center justify-between">
+          {/* COLUMN 4: LOCATION MAP CARD */}
+          <section aria-labelledby="footer-map-heading" className="w-full flex flex-col pt-1 md:col-span-2 xl:col-span-1">
+            {/* Top Leaf Icon + Header */}
+            <div className="flex flex-col items-start mb-2">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                className="size-5 text-accent-gold mb-1.5 opacity-90 hidden sm:block"
+                aria-hidden="true"
+              >
+                <path d="M12 21V9" strokeLinecap="round" />
+                <path d="M12 15C17 14 20 9 20 3C14 4 9 7 9 12C9 14.5 10.2 17 12 19Z" fill="currentColor" fillOpacity="0.15" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M12 17C7 16 4 11 4 5C10 6 15 9 15 14C15 15.5 14.2 17 12 18Z" fill="currentColor" fillOpacity="0.15" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+
               <h2
                 id="footer-map-heading"
-                className="font-heading text-[17px] font-semibold uppercase tracking-[0.05em] text-[#FFFDF7]"
+                className="font-heading text-[18px] font-medium tracking-[0.14em] uppercase text-accent-gold"
               >
-                Location
+                LOCATION
               </h2>
+            </div>
+
+            {/* Gold Divider Line (Full width on mobile, 180px on desktop) */}
+            <div className="w-full md:max-w-[180px] h-px bg-accent-gold/40 mb-4" aria-hidden="true" />
+
+            {/* Styled Dark Location Map Card Matching Official Navy & Gold Theme */}
+            <div className="relative w-full overflow-hidden rounded-[22px] border border-accent-gold/65 bg-[#021332] shadow-[0_16px_40px_rgba(2,19,50,0.6)] transition-all duration-500 hover:border-accent-gold hover:shadow-[0_0_35px_rgba(200,162,90,0.28)] group">
+              <div className="relative h-[220px] sm:h-[250px] lg:h-[270px] w-full bg-[#021332]">
+                <iframe
+                  src={mapEmbedUrl}
+                  title="Live Google Map showing Chinar Hills location near Sage University, Indore"
+                  loading="lazy"
+                  allowFullScreen
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="absolute inset-0 block h-full w-full border-0 opacity-90 transition-all duration-500 group-hover:opacity-100"
+                  style={{
+                    filter: "invert(90%) hue-rotate(190deg) brightness(85%) contrast(115%) saturate(130%)",
+                  }}
+                />
+
+                {/* Top Left Brand Location Badge Overlay */}
+                <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-2 rounded-full border border-accent-gold/50 bg-[#021332]/90 px-3.5 py-1.5 text-[11.5px] font-medium text-accent-gold shadow-md backdrop-blur-md">
+                  <span className="relative flex size-2 shrink-0">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-gold opacity-75" />
+                    <span className="relative inline-flex size-2 rounded-full bg-accent-gold" />
+                  </span>
+                  <span>Chinar Hills Township</span>
+                </div>
+
+                {/* Map Target / Compass Icon Top Right */}
+                <a
+                  href={GOOGLE_MAPS_PLACE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Open location in Google Maps"
+                  title="Open in Google Maps"
+                  className="absolute top-3.5 right-3.5 z-10 grid size-9 place-items-center rounded-full border border-accent-gold/70 bg-[#021332]/90 text-accent-gold shadow-md backdrop-blur-md transition-all duration-300 hover:bg-accent-gold hover:text-primary-navy hover:scale-110"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4">
+                    <circle cx="12" cy="12" r="7" />
+                    <circle cx="12" cy="12" r="2" />
+                    <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            {/* Location Pill Badge Below Map */}
+            <div className="mt-3.5 flex items-center justify-between gap-3 rounded-full border border-accent-gold/40 bg-[#06182B]/80 px-4 py-2.5 text-[13px] text-[#C5D0E0] shadow-sm backdrop-blur-sm">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4 shrink-0 text-accent-gold" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span className="truncate">Main Bypass Road, near Sage University, Indore, MP 452020</span>
+              </div>
               <a
                 href={GOOGLE_MAPS_PLACE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.1em] text-accent-gold hover:text-white transition-colors duration-200"
+                className="shrink-0 text-xs font-semibold text-accent-gold hover:text-white underline decoration-accent-gold/60 underline-offset-2"
               >
                 Open Map
-                <ExternalLink className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
-            </div>
-            <span className="mb-5 block h-px w-10 bg-accent-gold/80" aria-hidden="true" />
-            
-            <div className="relative h-[240px] w-full flex-1 overflow-hidden rounded-[1.5rem] border border-white/15 bg-white/5 shadow-2xl transition-all duration-500 hover:border-accent-gold/40 hover:shadow-[0_0_30px_rgba(200,162,90,0.2)] lg:h-auto lg:min-h-[260px]">
-              <div className="absolute inset-0 bg-primary-navy/30 mix-blend-multiply pointer-events-none z-10 transition-opacity duration-500 hover:opacity-0" />
-              <iframe
-                src={mapEmbedUrl}
-                title="Live Google Map showing the Chinar Hills location in Indore"
-                loading="lazy"
-                allowFullScreen
-                referrerPolicy="no-referrer-when-downgrade"
-                className="absolute inset-0 block h-full w-full border-0 filter contrast-[1.1] opacity-90 transition-all duration-500 hover:opacity-100 hover:contrast-100"
-              />
             </div>
           </section>
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-primary-navy/95">
-        <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-4 px-5 py-6 text-[12.5px] leading-5 text-[#8696ad] sm:px-8 md:flex-row md:items-center md:justify-between lg:px-10 xl:px-12">
-          <p>© {new Date().getFullYear()} Chinar Hills. All rights reserved.</p>
-          <p className="md:text-right text-[#6a7b94]">
-            Project information is subject to final client confirmation.
-          </p>
+      {/* 3. BOTTOM LEGAL BAR / FOOTER BASELINE */}
+      <div className="relative z-10 border-t border-white/10 bg-[#030e1b]">
+        <div className="w-[min(1200px,calc(100%-40px))] sm:w-[min(1200px,calc(100%-64px))] mx-auto flex flex-col items-center justify-center gap-3 py-6 text-[13px] text-[#8696ad] text-center md:flex-row md:justify-between md:text-left">
+          
+          {/* Order 1 on mobile: Tagline */}
+          <div className="order-1 md:order-2 flex items-center gap-2 text-accent-gold font-serif italic text-base sm:text-lg tracking-wide">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="size-4 text-accent-gold shrink-0" aria-hidden="true">
+              <path d="M12 21V9" />
+              <path d="M12 15C17 14 20 9 20 3C14 4 9 7 9 12C9 14.5 10.2 17 12 19Z" fill="currentColor" fillOpacity="0.2" />
+            </svg>
+            <span>Rooted in nature. Designed for life.</span>
+          </div>
+
+          {/* Order 2 on mobile: Copyright */}
+          <div className="order-2 md:order-1 flex items-center gap-2">
+            <p>© {new Date().getFullYear()} Chinar Hills. All rights reserved.</p>
+          </div>
+
+          {/* Order 3 on mobile: Disclaimer */}
+          <div className="order-3 flex items-center gap-2 text-center md:text-right">
+            <p className="text-[#6a7b94]">
+              Project information is subject to final client confirmation.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

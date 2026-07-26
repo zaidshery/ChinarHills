@@ -181,7 +181,7 @@ export function ProjectHighlights() {
         <div
           aria-hidden="true"
           className={cn(
-            "absolute inset-0 bg-[linear-gradient(180deg,rgba(255,252,245,0.26)_0%,rgba(255,252,245,0.18)_16%,rgba(255,255,255,0.54)_48%,rgba(255,255,255,0.88)_100%)] transition-opacity duration-[1400ms] ease-out",
+            "absolute inset-0 bg-[linear-gradient(180deg,#FDFBF7_0%,rgba(253,251,247,0.96)_24%,rgba(253,251,247,0.68)_48%,rgba(255,255,255,0.92)_100%)] transition-opacity duration-[1400ms] ease-out",
             !isReady || isVisible ? "opacity-100" : "opacity-82",
           )}
         />
@@ -203,8 +203,8 @@ export function ProjectHighlights() {
             eyebrow="Project Highlights"
             title="Project Highlights"
             description="105.5 acres of thoughtfully planned residential township living near Sage University, Indore."
-            titleClassName="text-4xl leading-[0.98] text-primary-navy sm:text-6xl lg:text-7xl"
-            descriptionClassName="max-w-4xl text-charcoal/78 sm:text-lg sm:leading-9"
+            titleClassName="text-4xl leading-[0.98] text-primary-navy sm:text-6xl lg:text-7xl font-serif"
+            descriptionClassName="max-w-4xl text-charcoal font-medium sm:text-lg sm:leading-9"
           />
         </div>
       </div>

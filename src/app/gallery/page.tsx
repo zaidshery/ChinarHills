@@ -23,12 +23,10 @@ export default async function GalleryPage() {
   let localFiles: string[] = [];
   try {
     localFiles = await fs.readdir(publicGalleryDir);
-  } catch (error) {
+  } catch (_error) {
     // no local gallery folder or unreadable — ignore
     localFiles = [];
   }
-
-  const predefinedCategories = ["Club House", "Row House", "Site Office", "Garden", "Drone View", "Project Map"];
 
   const seenBases = new Set<string>();
   const validFiles = localFiles
@@ -152,8 +150,15 @@ export default async function GalleryPage() {
         altText: title 
       };
     });
+  const masterMapItem = {
+    title: "Chinar Hills 105.5-Acre Layout Map",
+    category: "Project Map",
+    imageUrl: "/chinar-hills/gallery/chinar-hills-map-zoom-6000.webp",
+    altText: "Chinar Hills 105.5-Acre Township Layout Map 6000px High-Resolution",
+    isMap: true,
+  };
 
-  const items = [...cmsItems, ...localItems];
+  const items = [masterMapItem, ...cmsItems, ...localItems];
 
   return <main>
     <PageHero eyebrow="Project Gallery" title="A Clear View of Chinar Hills" description="Verified project photographs, location views and construction updates approved for publication." />
